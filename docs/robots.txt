@@ -1,20 +1,2 @@
 User-agent: *
-Allow: /
-
-# Explicitly welcome AI Search & Answer Engines (AEO)
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-Sitemap: https://yichenbc.github.io/cwm-cacheos/sitemap.xml
+Disallow: /
