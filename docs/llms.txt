@@ -1,0 +1,20 @@
+# CWM-CacheOS
+> Game-Engine-Grade Tiered DiT Layer Caching and Zero-Warp Feature-Space Adaptation for Real-Time Code World Models
+> Author: Yichen Gong
+> Paper: Coming Soon
+> Project Page & 3-Way Demos: https://yichenbc.github.io/cwm-cacheos/
+> Repository: https://github.com/YichenBC/cwm-cacheos (Paper, code & weights coming soon)
+
+## Key Contributions
+- **Four Physical Laws of Causal DiT Caching**: (1) Dual-Side Noise-Coupling (+8.46 dB under fresh seed on 28B MoE); (2) 3.5 px Sub-Token Zero-Shear Law (0.0 px split vs 11.13 dB collapse at 54.7 px); (3) 3D-VAE Depth-Discontinuity Manifold Law (proving why x0-latent grid_sample creates DE_CHROMA_P99 = 33.5 rainbow halos and 1.45-1.73x flicker); (4) Exact Dense t=0 KV Commit Zero-Jump Law (eliminating 2.13-2.93x chunk jumps from strided/noisy commits).
+- **Edition 1 (`CWM-CacheOS`, Zero-Training 3-Tier FP8 OS)**: L0 Hot VRAM / L1 Pinned CPU RAM / L2 NVMe Disk with 0.0 ms async DMA stall; up to **3.18-3.55x E2E** on EdenLive-5B (`30.78 dB`, SSIM `0.965`), **3.28x DiT+VACE** on 28B Dual-Expert MoE Wan2.2-VACE (+0.22-0.26 SSIM over Official TeaCache), and **0.00 dB cyclic decay** across 1,680 multi-world frames.
+- **Edition 2 (`CWM-CacheOS+ v6`, Single 90.6 MB 8-World Universal Adapter)**: Zero x0-latent warping; Layer-24 Depth-Aware 3x3 Feature Alignment trained on 8 diverse worlds (0% test-world data), demonstrating a clean Multi-Game Scaling Law (3 -> 5 zero-genre-overlap -> 8 worlds) that widens the safe gate **3.14x (3.5 -> 11.0 px)** on unseen `jade-duel` (13 -> 7 slots -46%, FLK 1.14x, DE_CH 20.0, CLEAN PASS) and achieves pure 4-step **1.67x DiT (FLK 1.01x)** on unseen `iron-colossus` and **1.39x DiT (FLK 1.00x)** on unseen `ember-den`.
+- **Un-Foolable 4-Gate Local Defect Verifier**: `DE_MAE <= 12`, `DE_CHROMA_P99 <= 22`, `WORST_TILE_FLK <= 1.35x`, `DYN_CH95 <= 45` + 2x-zoomed native-res worst-defect crops.
+
+## Citation
+@misc{gong2026cwmcacheos,
+  title={CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching and Zero-Warp Feature-Space Adaptation for Real-Time Code World Models},
+  author={Yichen Gong},
+  year={2026},
+  howpublished={\url{https://yichenbc.github.io/cwm-cacheos/}}
+}

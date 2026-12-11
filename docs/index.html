@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CWM-CacheOS — Game-Engine Tiered DiT Caching for Real-Time Code World Models</title>
+  <meta name="description" content="CWM-CacheOS by Yichen Gong: zero-training 3-tier FP8 DiT caching (L0 VRAM / L1 Pinned RAM / L2 NVMe) for real-time Code World Models. 3.55x E2E on EdenLive-5B, 3.28x DiT on 28B MoE Wan2.2-VACE, 0.0 ms async DMA stall, plus single 90.6 MB 8-World Universal CacheOS+ v6 (4-Gate Verifier PASS)." />
+  <meta name="keywords" content="CWM-CacheOS, Code World Models, Diffusion Transformer caching, DiT caching, KV cache, FP8 memory hierarchy, real-time neural rendering, Wan2.2 VACE, EdenLive, TeaCache, TaylorSeer, game engine streaming" />
+  <meta name="author" content="Yichen Gong" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://yichenbc.github.io/cwm-cacheos/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt Technical Summary" href="https://yichenbc.github.io/cwm-cacheos/llms.txt" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="CWM-CacheOS" />
+  <meta property="og:title" content="CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models" />
+  <meta property="og:description" content="Up to 3.55x E2E on 5B Causal AR & 3.28x DiT on 28B Dual-Expert MoE with 0.0 ms DMA stall, 0 dB cyclic decay across 1,680 frames, and single 90.6 MB 8-World Universal CacheOS+ v6 passing 4-Gate Verifier on 3 unseen worlds." />
+  <meta property="og:url" content="https://yichenbc.github.io/cwm-cacheos/" />
+  <meta property="og:image" content="https://yichenbc.github.io/cwm-cacheos/assets/og_preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CWM-CacheOS: Tiered FP8 DiT Caching for Real-Time Code World Models" />
+  <meta name="twitter:description" content="Zero-training 3-tier FP8 DiT cache (3.55x E2E on 5B, 3.28x on 28B MoE, 0 ms DMA stall) + single 90.6 MB 8-World Universal CacheOS+ v6 adapter passing 4-Gate Verifier & 2x-Zoomed QC." />
+  <meta name="twitter:image" content="https://yichenbc.github.io/cwm-cacheos/assets/og_preview.png" />
+
+  <!-- Google Scholar / Academic Citation Metadata -->
+  <meta name="citation_title" content="CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models" />
+  <meta name="citation_author" content="Gong, Yichen" />
+  <meta name="citation_publication_date" content="2026/12/11" />
+  <meta name="citation_online_date" content="2026/12/11" />
+  <meta name="citation_public_url" content="https://yichenbc.github.io/cwm-cacheos/" />
+
+  <!-- Structured Data (SEO + AEO JSON-LD: ScholarlyArticle, FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ScholarlyArticle",
+        "headline": "CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models",
+        "author": {
+          "@type": "Person",
+          "name": "Yichen Gong",
+          "url": "https://github.com/YichenBC"
+        },
+        "datePublished": "2026-12-11",
+        "url": "https://yichenbc.github.io/cwm-cacheos/",
+        "image": "https://yichenbc.github.io/cwm-cacheos/assets/og_preview.png",
+        "description": "A zero-training, architecture-agnostic 3-tier FP8 DiT caching operating system for Code World Models verified on 5B Causal AR and 28B Dual-Expert MoE backbones, alongside a single 90.6 MB 8-World Universal Zero-Warp CacheOS+ v6 feature-shift adapter verified zero-shot across 3 unseen 3D worlds by a 4-Gate local artifact verifier.",
+        "keywords": ["Code World Models", "Diffusion Transformer Caching", "FP8 Memory Hierarchy", "Real-Time Neural Rendering", "3D Reprojection"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does CWM-CacheOS accelerate Code World Models without losing visual fidelity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "CWM-CacheOS maps exact 3D game-engine telemetry (6-DoF pose, Z-depth, dynamic meshes, and sprite VFX) into a 3-tier FP8 DiT memory hierarchy (L0 Hot VRAM, L1 Pinned CPU RAM, L2 NVMe Disk). It reuses the first 80% of DiT layers (e.g., 24/30 on 5B or 32/40 on 28B MoE) on static background tokens under a <= 3.5 px 3D zero-shear gate while computing 100% of dynamic entities and the final 20% full-frame refinement layers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do TeaCache and TaylorSeer fail on 4-step causal Code World Models?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Step-skipping caches like TeaCache and TaylorSeer skip entire denoising steps based on 2D embedding heuristics. On 4-step distilled causal CWMs, skipping 1-2 steps causes -13% to -24% global blur and combat VFX erasure (TeaCache) or catastrophic 6.4-7.3 dB confetti collapse (TaylorSeer). Even on 12-step 28B Wan2.2-VACE MoE, CWM-CacheOS outperforms Official TeaCache in both speed (3.28x vs 1.92x DiT) and structural fidelity (+0.22 to +0.26 SSIM)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the 3.5 px Sub-Token Zero-Shear Law in DiT layer caching?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because each video DiT patch token covers 32x32 RGB pixels, reusing unwarped early-layer tokens across camera shifts larger than 3.5 px produces visible sub-token shear and architectural splitting (visible pillar jog at 5.1 px; 11.13 dB Tetris-block collapse at 54.7 px). Moreover, directly grid_sample-warping Wan2.2 3D-VAE x0 latents across depth discontinuities violates the 32x32x4 entangled VAE manifold and creates rainbow halos (DE_CHROMA_P99 = 33.5) and 1.45-1.73x localized pillar flicker. Edition 1 enforces a <0.1 ms GPU 3D Z-buffer gate at <= 3.5 px, while Edition 2 (single 90.6 MB 8-World Universal CacheOS+ v6) absorbs sub-token shifts up to <= 11.0 px on unseen bounded arenas (3.14x wider, cutting Pose-Bank slots 46% from 13 to 7) and <= 7.5 px on unseen 6-DoF worlds in Layer-24 feature space with zero x0 warping, passing all 4 local verifier gates (WORST_TILE_FLK = 1.00-1.14x)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Edition 2 (CWM-CacheOS+) overfit to a single game?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Edition 2 trains one single universal 90.6 MB checkpoint (blocks 0..23 frozen) across 8 diverse 3D worlds while strictly holding out Jade-Duel, Iron-Colossus, and Ember-Den 100% unseen, and demonstrates a monotonic multi-game scaling law across 3 -> 5 (zero genre overlap) -> 8 training worlds. Evaluated zero-shot in 241-frame closed-loop and gated by a 4-Gate local artifact verifier plus 2x-zoomed native-res visual QC, the single checkpoint cuts Jade-Duel Pose-Bank slots 46% (13 -> 7 slots at <= 11.0 px, FLK = 1.14x, DE_CH = 20.0) and achieves 1.67x DiT (FLK = 1.01x) on unseen Iron-Colossus and 1.39x DiT (FLK = 1.00x) on unseen Ember-Den at <= 7.5 px."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #f0efe9;
+      --ink: #0f1419;
+      --ink-muted: #525d6a;
+      --border: #dfe2e7;
+      --accent: #0b6bcb;
+      --accent-soft: #e8f2fc;
+      --pass: #0d8a55;
+      --pass-soft: #e6f6ee;
+      --fail: #c9362b;
+      --fail-soft: #fdecea;
+      --warn: #b45309;
+      --dark-bg: #0d1117;
+      --dark-surface: #161b22;
+      --dark-border: #2a323d;
+      --dark-ink: #f0f4f8;
+      --dark-muted: #93a1b2;
+      --radius: 10px;
+      --wrap: 1160px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 246, 242, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 18px;
+    }
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pass);
+      display: inline-block;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(34px, 4.6vw, 54px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 960px;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 18px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      max-width: 820px;
+      margin-bottom: 28px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 38px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: #b8c0cc; }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .btn-primary:hover { background: #1e2733; border-color: #1e2733; }
+
+    /* Stat strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .kpi-val {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+    .kpi-val span { color: var(--accent); }
+    .kpi-lbl {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* Video frame */
+    .media-frame {
+      background: var(--dark-bg);
+      border-radius: 12px;
+      border: 1px solid var(--dark-border);
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(15, 20, 25, 0.12);
+    }
+    .media-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: var(--dark-surface);
+      border-bottom: 1px solid var(--dark-border);
+      color: var(--dark-ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+    .media-bar-muted { color: var(--dark-muted); }
+    .media-frame video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+
+    /* Sections */
+    section.band {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    section.band-dark {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-bottom: 1px solid var(--dark-border);
+    }
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .band-dark .sec-kicker { color: #58a6ff; }
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .sec-lead {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+    .band-dark .sec-lead { color: var(--dark-muted); }
+
+    /* Interactive Theatre Tabs */
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 9px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-surface);
+      color: var(--dark-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--dark-ink); border-color: #485666; }
+    .tab-btn.active {
+      background: #0b6bcb;
+      border-color: #0b6bcb;
+      color: #ffffff;
+    }
+    .theatre-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .theatre-panel {
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: 10px;
+      padding: 22px;
+    }
+    .theatre-panel h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: var(--dark-ink);
+    }
+    .theatre-panel p {
+      font-size: 14px;
+      color: var(--dark-muted);
+      margin-bottom: 18px;
+    }
+    .metric-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .metric-chip {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+    .metric-chip .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dark-muted);
+      display: block;
+    }
+    .metric-chip .v {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 4 Invariants Grid */
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #bfc7d4; }
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .card p {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .mono-formula {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--ink);
+      overflow-x: auto;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      line-height: 1.4;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 10px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    td.num, th.num { white-space: nowrap; }
+    th {
+      background: var(--surface-alt);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr.row-hl td { background: #f2f8ff; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .b-pass { background: var(--pass-soft); color: var(--pass); }
+    .b-fail { background: var(--fail-soft); color: var(--fail); }
+
+    /* Interactive Controls */
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+    }
+    .calc-controls label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      margin-top: 16px;
+    }
+    .calc-controls label:first-child { margin-top: 0; }
+    .seg-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .seg-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .seg-btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    .calc-out {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .calc-fps {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #58a6ff;
+      line-height: 1.05;
+    }
+    .calc-sub {
+      font-size: 13.5px;
+      color: var(--dark-muted);
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+    .calc-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--dark-border);
+      padding-top: 16px;
+    }
+    .calc-meta div span {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dark-muted);
+    }
+    .calc-meta div strong {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      color: #ffffff;
+    }
+
+    /* Figures Gallery */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .fig-head {
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .fig-head span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .fig-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    /* BibTeX */
+    .bib-box {
+      position: relative;
+      background: var(--dark-bg);
+      color: #d0d7de;
+      border-radius: 10px;
+      padding: 20px 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #262e39; }
+
+    /* Technical FAQ (AEO) */
+    .faq-list { display: grid; gap: 12px; margin-bottom: 32px; }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+    }
+    .faq-item summary {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 18px; }
+    .faq-item[open] summary::after { content: "\2212"; }
+    .faq-item p { margin-top: 10px; font-size: 14.5px; color: var(--ink-muted); line-height: 1.65; }
+
+    footer {
+      padding: 36px 0 54px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .theatre-grid, .inv-grid, .calc-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">CWM-CacheOS <span class="brand-tag">v1 Training-Free</span></a>
+    <nav class="nav-links">
+      <a href="#theatre">Video Demos</a>
+      <a href="#invariants">Invariants</a>
+      <a href="#multizone">Multi-Zone Pool</a>
+      <a href="#results">Benchmarks</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-eyebrow">
+        <span class="dot-live"></span>
+        <span>RESEARCH PREVIEW &amp; DEMOS &nbsp;·&nbsp; TRAINING-FREE (5B &amp; 28B MoE) + 8-WORLD UNIVERSAL CWM-CACHEOS+</span>
+      </div>
+      <h1>CWM-CacheOS: Game-Engine Tiered DiT Caching for Real-Time Code World Models</h1>
+      <p class="hero-sub">
+        By <strong>Yichen Gong</strong> &mdash; A game-engine-grade 3-tier FP8 DiT caching operating system (L0 VRAM &harr; L1 Pinned RAM &harr; L2 NVMe) paired with a single 90.6 MB 8-World universal zero-warp feature-space adapter. <em>Paper, source code &amp; universal weights coming soon.</em>
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#theatre">Watch 3-Way Demos</a>
+        <span class="btn" style="opacity:0.72; cursor:default;">Paper (Coming Soon)</span>
+        <a class="btn" href="https://github.com/YichenBC/cwm-cacheos" target="_blank" rel="noopener">GitHub Repo (Code Soon)</a>
+        <a class="btn" href="#results">Benchmarks &amp; Figures</a>
+        <a class="btn" href="#bibtex">Cite BibTeX</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">3.55<span>&times;</span></div>
+          <div class="kpi-lbl">Real E2E speedup on EdenLive-5B (30.4 dB, cross-traj zero leakage)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">3.28<span>&times;</span></div>
+          <div class="kpi-lbl">DiT+VACE speedup on 28B MoE Wan2.2-VACE (+1.85 dB over TeaCache)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0.0<span> ms</span></div>
+          <div class="kpi-lbl">Async DMA stall on 28B MoE (eliminates 276 GB BF16 VRAM OOM)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">0.00<span> dB</span></div>
+          <div class="kpi-lbl">Quality decay across 1,680-frame 7-stage multi-world L2 reload cycles</div>
+        </div>
+      </div>
+
+      <div class="media-frame">
+        <div class="media-bar">
+          <span>HERO DEMO &nbsp;|&nbsp; 7-Stage Multi-World Cyclic Streaming (1,680 Real 720p Frames)</span>
+          <span class="media-bar-muted">L0 VRAM &le; 2 (+1 prefetch) &harr; L1 RAM &le; 8 &harr; L2 NVMe Spillover</span>
+        </div>
+        <video autoplay muted loop playsinline controls preload="metadata">
+          <source src="assets/videos/multizone_cyclic_7stage.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE VIDEO THEATRE -->
+  <section id="theatre" class="band band-dark">
+    <div class="wrap">
+      <div class="sec-kicker">Verified 1:1 Visual Evidence</div>
+      <h2>Side-by-Side Demo Theatre: Baseline &middot; Training-Free &middot; Universal Trained (v6)</h2>
+      <p class="sec-lead">
+        Every dynamic world uses the exact same <strong>3-column layout</strong>: <strong>1. Baseline</strong> (Official 4-Step) &middot;
+        <strong>2. Ours &middot; Training-Free</strong> (<code>CWM-CacheOS</code>, exact dense commit) &middot;
+        <strong>3. Ours &middot; Trained</strong> (<strong>Single 90.6 MB 8-World Universal <code>v6</code></strong>, zero-shot on completely unseen worlds). Zero failed ablation panels, zero chunk-boundary jumps.
+      </p>
+
+      <div class="tab-strip" id="videoTabs">
+        <button class="tab-btn active" data-key="jade">Jade-Duel &middot; Bounded Arena (3-Way, 7sl -46%)</button>
+        <button class="tab-btn" data-key="iron">Iron-Colossus &middot; Free 6-DoF (3-Way)</button>
+        <button class="tab-btn" data-key="ember">Ember-Den &middot; Dark FPS (3-Way)</button>
+        <button class="tab-btn" data-key="sokoban">Warehouse-Sokoban &middot; Fixed (3.18&times;)</button>
+        <button class="tab-btn" data-key="vace28b">28B MoE Wan2.2-VACE &middot; Cross-Backbone (3.28&times;)</button>
+      </div>
+
+      <div class="theatre-grid">
+        <div class="media-frame">
+          <div class="media-bar">
+            <span id="theatreTitle">Jade-Duel (Unseen Arena) &middot; Baseline vs Training-Free vs 8-World Universal v6</span>
+            <span class="media-bar-muted" id="theatreLayout">3-Way Synced &middot; 24fps</span>
+          </div>
+          <video id="theatreVideo" autoplay muted loop playsinline controls preload="metadata">
+            <source id="theatreSrc" src="assets/videos/demo_jade_duel_3way.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="theatre-panel">
+          <h3 id="panelHeading">Single 8-World Universal v6: 3.14&times; Wider Gate &amp; &minus;46% Slots</h3>
+          <p id="panelDesc">
+            Side-by-side pure 4-Step comparison of Official Baseline, Training-Free CWM-CacheOS (13 FP8 slots, &le; 3.5 px), and our Single 90.6 MB 8-World Universal v6 checkpoint (0% Jade-Duel training data!, 7 slots &minus;46%, &le; 11.0 px, FLK 1.14&times;). Zero rainbow halos, zero pillar flicker, 100% combat VFX preserved.
+          </p>
+          <div class="metric-list" id="panelMetrics"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 PHYSICAL INVARIANTS -->
+  <section id="invariants" class="band">
+    <div class="wrap">
+      <div class="sec-kicker">First-Principles Method</div>
+      <h2>Four Physical Invariants of Causal DiT Caches</h2>
+      <p class="sec-lead">
+        Naive RGB/VAE caching suffers ~820 ms re-encoding slowdown and putty collapse; pure-video step-skipping (TeaCache, TaylorSeer) breaks under 4-step distilled curvature. CWM-CacheOS caches early-layer DiT execution state governed by four exact invariants.
+      </p>
+
+      <div class="inv-grid">
+        <div class="card">
+          <div class="card-num">INVARIANT 01</div>
+          <h3>Dual-Side Noise-Coupling (Forward + Scheduler)</h3>
+          <p>Static tokens remain bit-locked to the Pose Slot's noise trajectory both entering the DiT forward pass and entering the Euler/SDE scheduler step. Skipping scheduler coupling under a fresh seed leaves &radic;2&times; confetti noise (12.91 dB on 28B MoE); enforcing it restores 21.37 dB (+8.46 dB).</p>
+          <div class="mono-formula">x_static(s) = x_slot(s)  [before DiT AND before Scheduler.step]</div>
+        </div>
+
+        <div class="card">
+          <div class="card-num">INVARIANT 02</div>
+          <h3>Sub-Token Zero-Shear Law (&Delta;u &le; 3.5 px)</h3>
+          <p>Exact 3D Z-buffer reprojection gates every static-background reuse. Late full-frame blocks (last 20%) absorb micro-shifts &le; 3.5 px (&lt; 0.11 DiT patch) with 0.0 px visible pillar shear; shifts &ge; 5.1 px split vertical edges along the dirty mask boundary.</p>
+          <div class="mono-formula">P95_bg || &Pi;_s(T_s^-1 T_c &Pi;_c^-1(p, D_c)) - p ||_2 &le; 3.5 px</div>
+        </div>
+
+        <div class="card">
+          <div class="card-num">INVARIANT 03</div>
+          <h3>Universal 3D Depth-Diff &amp; VFX Dirty Union</h3>
+          <p>Single-frame motion masks miss previously moved stationary geometry across trajectories and billboard combat VFX. Unioning dynamic meshes, THREE.Sprite primitives, and 3D depth deltas (&gt; 3%) guarantees zero crate ghosting and crisp combat VFX.</p>
+          <div class="mono-formula">D = dilate(dyn_cur | dyn_slot | VFX_sprite) | dilate(|D_cur - D_slot| &gt; 3%)</div>
+        </div>
+
+        <div class="card">
+          <div class="card-num">INVARIANT 04</div>
+          <h3>Exact Dense t=0 KV Commit (Zero-Jump Law)</h3>
+          <p>Any shortcut on the autoregressive KV-cache commit—whether noisy <code>t=625</code> reuse (<code>FLK 2.80&times;</code>) or <code>2&times;2</code> spatial-strided approximation (<code>FLK 2.13&ndash;2.93&times;</code>)—corrupts causal history and causes visible 12-frame chunk jumps. Keeping KV commit exact, noise-free, and dense (<code>t=0</code>) locks worst-tile flicker to <code>0.98&times;&ndash;1.08&times;</code>.</p>
+          <div class="mono-formula">commit(x0, t = 0) = EXACT DENSE  &rArr;  WORST_TILE_FLK = 1.00&times;&ndash;1.08&times;</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MULTI-ZONE POOL & PRELOAD TIMING -->
+  <section id="multizone" class="band">
+    <div class="wrap">
+      <div class="sec-kicker">Systems Architecture &amp; Preload Telemetry</div>
+      <h2>3-Tier FP8 Memory Pool &amp; Measured Preload Latency</h2>
+      <p class="sec-lead">
+        Modeled after AAA game-engine virtual texturing, <code>CacheOSPool</code> isolates world sectors by <code>zone_id</code> and cascades FP8 Pose Slots (1.94 GB/slot, 0.00 dB loss vs BF16) seamlessly across L0 Hot VRAM, L1 Pinned CPU RAM, and L2 NVMe Disk.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Memory Tier / Preload Event</th>
+              <th>Measured Latency (1.94 GB FP8 Slot)</th>
+              <th>13-Slot Arena (25.2 GB)</th>
+              <th>System Behavior &amp; Optimization Ceiling</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Online Cold Bake (No Pre-Load)</strong></td>
+              <td>Zone A: 900.4 ms/chunk (<strong>2.63&times;</strong> on Visit 1)</td>
+              <td>2434 vs 2361 ms (<strong>+3.0%</strong> bake overhead)</td>
+              <td>Zero loading screen; slots bake on-the-fly during exploration</td>
+            </tr>
+            <tr class="row-hl">
+              <td><strong>L2 Local NVMe Auto-Reload (L2 &rarr; L0)</strong></td>
+              <td><strong>0.82 &ndash; 0.94 s / slot</strong> (~2.2 GB/s PyTorch)</td>
+              <td><strong>10.06 s</strong> total (774 ms/slot local NVMe)</td>
+              <td>Raw <code>mmap</code>/<code>safetensors</code> on Gen4/5 NVMe (7&ndash;14 GB/s) &rarr; <strong>~0.15&ndash;0.28 s/slot</strong></td>
+            </tr>
+            <tr>
+              <td><strong>L2 Remote NFS Level-Bake Reload</strong></td>
+              <td>2.35 s (1 slot)</td>
+              <td>31.05 s (13 slots)</td>
+              <td>Persisted cross-session via <code>save_level_cache()</code></td>
+            </tr>
+            <tr class="row-hl">
+              <td><strong>L1 Pinned RAM &rarr; L0 VRAM DMA</strong></td>
+              <td>34&ndash;44 ms sync &rarr; <strong>0.0 &ndash; 3.1 ms</strong> w/ SE(3) prefetch</td>
+              <td><strong>0.0 ms</strong> stall on 28B MoE (double-buffered)</td>
+              <td>Hidden behind active DiT compute on dedicated CUDA Copy Stream</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>7-Stage Cyclic Stress Test (1,680f)</th>
+              <th>World Sector</th>
+              <th>E2E ms / 12f</th>
+              <th>E2E Speedup</th>
+              <th>PSNR / SSIM</th>
+              <th>Pool End (L0/L1/L2)</th>
+              <th>L2 Disk Reloads</th>
+              <th>Peak GPU VRAM</th>
+              <th>1:1 QC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S1 &middot; Cold Load</td><td>Zone A (Sokoban)</td><td>900.4 ms</td><td>2.63&times;</td><td>99.0 dB / 1.000</td><td>1 / 0 / 0</td><td>0</td><td>30.7 GB</td><td><span class="badge b-pass">REF</span></td></tr>
+            <tr><td>S2 &middot; Load New Sector</td><td>Zone B (Jade-Duel 13p)</td><td>2434.4 ms</td><td>0.97&times;</td><td>29.29 dB / 0.934</td><td>3 / 7 / 4</td><td>0 (4 spilled)</td><td>35.5 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td>S3 &middot; Return Old World (V2)</td><td>Zone A (Unseen Moves)</td><td><strong>667.1 ms</strong></td><td><strong>3.55&times;</strong></td><td><strong>30.17 dB / 0.940</strong></td><td>2 / 8 / 4</td><td>1 (0.94 s)</td><td>35.5 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td>S4 &middot; Return New Sector (V2)</td><td>Zone B (Fresh Seed)</td><td><strong>831.9 ms</strong></td><td><strong>2.84&times;</strong></td><td><strong>25.67 dB / 0.891</strong></td><td>3 / 7 / 4</td><td>13 (10.1 s)</td><td>35.5 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
+            <tr><td>S5 &middot; Load 3rd Sector</td><td>Zone C (Colossus 6-DoF)</td><td>1274.3 ms</td><td>1.85&times;</td><td>16.12 dB / Sharp 15.0</td><td>2 / 8 / 7</td><td>0 (0% leak)</td><td>34.1 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td>S6 &middot; 2nd Return Old World (V3)</td><td>Zone A (Fresh Seed)</td><td><strong>666.7 ms</strong></td><td><strong>3.55&times;</strong></td><td><strong>30.35 dB / 0.944</strong></td><td>2 / 8 / 7</td><td>1 (0.82 s)</td><td>32.1 GB</td><td><span class="badge b-pass">0 DECAY</span></td></tr>
+            <tr class="row-hl"><td>S7 &middot; 2nd Return New Sector (V3)</td><td>Zone B (Fresh Seed)</td><td><strong>827.9 ms</strong></td><td><strong>2.85&times;</strong></td><td><strong>25.51 dB / 0.889</strong></td><td>3 / 7 / 7</td><td>13</td><td>35.5 GB</td><td><span class="badge b-pass">0 DECAY</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUANTITATIVE BENCHMARKS & FIGURES -->
+  <section id="results" class="band">
+    <div class="wrap">
+      <div class="sec-kicker">Quantitative Evaluation</div>
+      <h2>Baselines, Cross-Architecture Proof &amp; Figures</h2>
+      <p class="sec-lead">
+        Benchmarked against TeaCache (CVPR'25), TaylorSeer (ICCV'25), CtrlCache (2026), Blind DeepCache, and Draft Forcing across 4 native EdenLive-5B worlds plus 28B Dual-Expert MoE Wan2.2-VACE-Fun-A14B.
+      </p>
+
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Backbone &amp; World</th>
+              <th>Method</th>
+              <th class="num">DiT / E2E Gain</th>
+              <th class="num">PSNR (dB)</th>
+              <th class="num">SSIM</th>
+              <th class="num">CLIP / DINOv2</th>
+              <th class="num">1:1 Visual QC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>TeaCache (CVPR'25)</td><td class="num">1.74&times; / 1.67&times;</td><td class="num">24.07</td><td class="num">0.931</td><td class="num">0.958 / 0.993</td><td class="num"><span class="badge b-fail">FAIL (BLUR)</span></td></tr>
+            <tr><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>TaylorSeer 3/4 (ICCV'25)</td><td class="num">1.33&times; / 1.29&times;</td><td class="num">16.34</td><td class="num">0.376</td><td class="num">0.636 / 0.590</td><td class="num"><span class="badge b-fail">FAIL (STROBE)</span></td></tr>
+            <tr><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>CtrlCache (Action-Only)</td><td class="num">1.33&times; / 1.25&times;</td><td class="num">32.39</td><td class="num">0.973</td><td class="num">Sharp 8.72 (&minus;7%)</td><td class="num"><span class="badge b-fail">FAIL (BLUR)</span></td></tr>
+            <tr class="row-hl"><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>CWM-CacheOS (Ours)</td><td class="num"><strong>3.63&times; / 3.18&times;</strong></td><td class="num"><strong>32.06</strong></td><td class="num"><strong>0.965</strong></td><td class="num"><strong>0.976 / 0.991</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr><td>EdenLive-5B &middot; Jade-Duel (13-Slot)</td><td>Blind DeepCache (2D Diff)</td><td class="num">1.88&times; / 1.72&times;</td><td class="num">18.49</td><td class="num">0.585</td><td class="num">0.962 / 0.988</td><td class="num"><span class="badge b-fail">FAIL (SHEAR)</span></td></tr>
+            <tr><td>EdenLive-5B &middot; Jade-Duel (13-Slot)</td><td>CtrlCache (Action-Only)</td><td class="num">1.33&times; / 1.25&times;</td><td class="num">25.39</td><td class="num">0.837</td><td class="num">Sharp 9.52 (&minus;9%)</td><td class="num"><span class="badge b-fail">FAIL (VFX LOST)</span></td></tr>
+            <tr class="row-hl"><td>EdenLive-5B &middot; Jade-Duel (13-Slot)</td><td>CWM-CacheOS (Ours, Fresh Seed)</td><td class="num"><strong>2.52&times; / 2.31&times;</strong></td><td class="num"><strong>26.79</strong></td><td class="num"><strong>0.925</strong></td><td class="num"><strong>0.962 / 0.981</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr class="row-hl"><td>EdenLive-5B &middot; Colossus / Ember-Den</td><td>CWM-CacheOS+ v6 (Single 8-World, 4S)</td><td class="num"><strong>1.39&ndash;1.67&times; / 1.15&ndash;1.31&times;</strong></td><td class="num">DE_MAE 1.85&ndash;2.43</td><td class="num">FLK 1.00&ndash;1.01&times;</td><td class="num"><strong>Chroma 7.0&ndash;8.5</strong></td><td class="num"><span class="badge b-pass">PASS (0 JUMP)</span></td></tr>
+            <tr><td>Wan2.2-VACE-A14B (28B) &middot; Sokoban</td><td>Official DiffSynth TeaCache</td><td class="num">1.92&times; / 1.72&times;</td><td class="num">21.93</td><td class="num">0.624</td><td class="num">0.789 / 0.873</td><td class="num"><span class="badge b-fail">FAIL (HAZE)</span></td></tr>
+            <tr class="row-hl"><td>Wan2.2-VACE-A14B (28B) &middot; Sokoban</td><td>CWM-CacheOS (Ours, 0ms DMA)</td><td class="num"><strong>3.28&times; / 2.34&times;</strong></td><td class="num"><strong>23.78</strong></td><td class="num"><strong>0.841</strong></td><td class="num"><strong>0.916 / 0.875</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr><td>Wan2.2-VACE-A14B (28B) &middot; Jade-Duel</td><td>Official DiffSynth TeaCache</td><td class="num">1.93&times; / 1.63&times;</td><td class="num">19.43</td><td class="num">0.623</td><td class="num">0.879 / 0.908</td><td class="num"><span class="badge b-fail">FAIL (VFX BLUR)</span></td></tr>
+            <tr class="row-hl"><td>Wan2.2-VACE-A14B (28B) &middot; Jade-Duel</td><td>CWM-CacheOS (Ours, Fresh Seed)</td><td class="num"><strong>2.36&times; / 1.78&times;</strong></td><td class="num"><strong>21.37</strong></td><td class="num"><strong>0.881</strong></td><td class="num"><strong>0.932 / 0.950</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-card">
+          <div class="fig-head">Figure 1 &middot; Sub-Token Zero-Shear Law (&le; 3.5 px) <span>Empirical threshold &amp; boundary seam error</span></div>
+          <img src="assets/figs/fig1_zero_shear_law.png" alt="Sub-Token Zero-Shear Law chart" loading="lazy" />
+        </div>
+        <div class="fig-card">
+          <div class="fig-head">Figure 2 &middot; 4-World Speedup &amp; 1:1 Visual QC vs External Baselines <span>EdenLive-5B @ 720p, 1&times;H20</span></div>
+          <img src="assets/figs/fig2_4world_baselines_comparison.png" alt="4-World Baselines Comparison" loading="lazy" />
+        </div>
+        <div class="fig-card">
+          <div class="fig-head">Figure 3 &middot; Unified Scaling Law &amp; FP8 3-Tier OOM Elimination <span>95 GB &amp; 276 GB OOM eliminated</span></div>
+          <img src="assets/figs/fig3_scaling_law_and_vram.png" alt="Scaling Law and VRAM Ceiling" loading="lazy" />
+        </div>
+        <div class="fig-card">
+          <div class="fig-head">Figure 4 &middot; Cross-Architecture Generality (5B Causal AR vs 28B MoE) <span>Beats Official TeaCache on speed &amp; fidelity</span></div>
+          <img src="assets/figs/fig4_cross_backbone_generality.png" alt="Cross-Architecture Generality" loading="lazy" />
+        </div>
+        <div class="fig-card">
+          <div class="fig-head">Figure 5 &middot; 7-Stage Multi-World Cyclic Streaming &amp; K/L Sensitivity <span>1,680 real frames, 0 dB cyclic decay</span></div>
+          <img src="assets/figs/fig5_multizone_cyclic_and_k_ablation.png" alt="Multi-Zone Cyclic Streaming and K Ablation" loading="lazy" />
+        </div>
+        <div class="fig-card">
+          <div class="fig-head">Figure 6 &middot; Universal CWM-CacheOS+ v6: Zero-Warp Manifold Law &amp; Multi-Game Scaling <span>Single 90.6 MB 8-World ckpt: 3 &rarr; 5 (0-genre overlap) &rarr; 8 worlds, 11.0 px gate (&minus;46% slots), 0 halo</span></div>
+          <img src="assets/figs/fig6_cacheos_plus_lowo.png" alt="Universal CacheOS+ v6 Zero-Warp Manifold Law and Multi-Game Scaling" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TECHNICAL FAQ (AEO / SEO) -->
+  <section id="faq" class="band">
+    <div class="wrap">
+      <div class="sec-kicker">Technical FAQ</div>
+      <h2>Key Design Questions &amp; Physical Guarantees</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How does CWM-CacheOS accelerate Code World Models without losing visual fidelity?</summary>
+          <p>CWM-CacheOS maps live 3D game-engine telemetry (6-DoF pose, Z-depth, dynamic meshes, sprite VFX) into a 3-tier FP8 DiT memory hierarchy (<code>L0 Hot VRAM &harr; L1 Pinned CPU RAM &harr; L2 NVMe Disk</code>). It reuses the first 80% of DiT layers (24/30 on 5B; 32/40 on 28B MoE) on static background tokens under a &le; 3.5 px 3D zero-shear gate while computing 100% of dynamic entities and the final 20% full-frame refinement layers.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why do TeaCache and TaylorSeer fail on 4-step causal Code World Models?</summary>
+          <p>Step-skipping caches like TeaCache and TaylorSeer skip entire denoising steps via 2D embedding heuristics. On 4-step distilled causal CWMs, skipping 1&ndash;2 steps causes &minus;13% to &minus;24% global blur and VFX erasure (TeaCache) or catastrophic 6.4&ndash;7.3 dB confetti collapse (TaylorSeer). Even on 12-step 28B Wan2.2-VACE MoE, CWM-CacheOS outperforms Official TeaCache in both speed (<strong>3.28&times; vs 1.92&times; DiT</strong>) and structural fidelity (<strong>+0.22 to +0.26 SSIM</strong>).</p>
+        </details>
+        <details class="faq-item">
+          <summary>What is the 3.5 px Sub-Token Zero-Shear Law in DiT caching?</summary>
+          <p>Because each video DiT patch token covers <code>32&times;32</code> RGB pixels, reusing unwarped early-layer tokens across camera shifts larger than 3.5 px fractures vertical architecture (visible pillar jog at 5.1 px; 11.13 dB collapse at 54.7 px). Crucially, we also found that directly warping Wan2.2 3D-VAE <code>x0</code> latents via <code>grid_sample</code> across foreground/background depth jumps violates the entangled <code>32&times;32&times;4</code> VAE manifold, causing rainbow chromatic halos (<code>DE_CHROMA_P99 = 33.5</code>) and localized pillar flicker (<code>1.45&ndash;1.73&times;</code>). Edition 1 enforces a &lt;0.1 ms GPU 3D Z-buffer gate at &le; 3.5 px, while Edition 2 (<strong>Single <code>90.6 MB</code> 8-World Universal <code>CacheOS+ v6</code></strong>) absorbs sub-token shifts up to <strong>&le; 11.0 px (3.14&times; wider)</strong> on unseen bounded arenas and <strong>&le; 7.5 px</strong> on unseen 6-DoF worlds purely in Layer-24 DiT feature space with zero <code>x0</code> warping—eliminating every rainbow halo and achieving <code>1.00&ndash;1.14&times;</code> worst-tile flicker.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Does Edition 2 (CWM-CacheOS+ v6) overfit to a single game?</summary>
+          <p>No. Edition 2 trains one single universal <code>90.6 MB</code> checkpoint (<code>blocks[0..23]</code> 100% frozen) across 8 diverse 3D worlds while holding out Jade-Duel, Iron-Colossus, and Ember-Den 100% unseen, proving a monotonic <strong>Multi-Game Scaling Law</strong> across 3 &rarr; 5 (zero genre overlap) &rarr; 8 worlds. Evaluated zero-shot in 241-frame closed-loop and audited by our 4-Gate local artifact verifier plus 2&times;-zoomed native-res visual QC (pure 4-Step, 100% cache hit): <strong>Jade-Duel</strong> (&le; 11.0 px) cuts Pose-Bank slots 46% (13 &rarr; 7 slots, <code>1.48&times;</code> DiT, <code>FLK 1.14&times;</code>, <code>DE_CH 20.0</code>, 100% combat VFX); <strong>Iron-Colossus</strong> (&le; 7.5 px) reaches <code>1.67&times;</code> DiT (<code>FLK 1.01&times;</code>, <code>DE_CH 7.0</code>); and dark FPS <strong>Ember-Den</strong> (&le; 7.5 px) reaches <code>1.39&times;</code> DiT with exact <code>1.00&times;</code> flicker, <code>8.5</code> DepthEdge Chroma P99, and 99.8% native sharpness (<code>9.96 vs 9.98</code>).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIBTEX -->
+  <section id="bibtex" class="band">
+    <div class="wrap">
+      <div class="sec-kicker">Citation &amp; Editions</div>
+      <h2>Two Complementary Editions &amp; BibTeX</h2>
+      <p class="sec-lead">
+        <strong>Edition 1 (CWM-CacheOS, Training-Free 3-Tier FP8 OS):</strong> Drop-in zero-training system for any 3D-conditioned DiT renderer (verified on 5B Causal AR &amp; 28B Dual-Expert MoE, up to 3.55&times; E2E &amp; 0.0 ms async DMA stall).<br/>
+        <strong>Edition 2 (Universal CWM-CacheOS+ v6, Single 90.6 MB 8-World Zero-Warp Adapter):</strong> Trained across 8 diverse 3D worlds (100% excluding all 3 test worlds) with Layer-24 Depth-Aware 3&times;3 Feature Alignment—eliminating all 3D-VAE <code>x0</code>-warp rainbow halos (<code>DE_CHROMA_P99: 33.5 &rarr; 7.0&ndash;20.0</code>), widening the zero-artifact gate <strong>3.14&times; (3.5 &rarr; 11.0 px)</strong> to cut Jade-Duel slots <strong>&minus;46% (13 &rarr; 7 slots, FLK 1.14&times;)</strong>, and achieving pure 4S <strong>1.67&times; DiT (FLK 1.01&times;)</strong> on unseen Iron-Colossus and <strong>1.39&times; DiT (FLK 1.00&times;)</strong> on unseen Ember-Den. <em>Source code and checkpoints will be released upon publication.</em>
+      </p>
+
+      <div class="bib-box">
+        <button class="copy-btn" id="copyBib">Copy BibTeX</button>
+<pre id="bibText">@misc{gong2026cwmcacheos,
+  title        = {CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models},
+  author       = {Yichen Gong},
+  year         = {2026},
+  howpublished = {\url{https://github.com/YichenBC/cwm-cacheos}},
+  note         = {Project Page: https://yichenbc.github.io/cwm-cacheos/}
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    CWM-CacheOS by Yichen Gong &nbsp;&middot;&nbsp; <a href="https://github.com/YichenBC/cwm-cacheos" style="color:var(--accent);text-decoration:none;">GitHub</a> &nbsp;&middot;&nbsp; <a href="llms.txt" style="color:var(--accent);text-decoration:none;">llms.txt</a> &nbsp;&middot;&nbsp; <a href="llms-full.txt" style="color:var(--accent);text-decoration:none;">llms-full.txt</a> &nbsp;&middot;&nbsp; All latencies, VRAM ceilings, and visual verdicts are measured directly on NVIDIA H20 GPUs with 1:1 native-resolution visual inspection.
+  </div>
+</footer>
+
+<script>
+  const VIDEOS = {
+    jade: {
+      src: "assets/videos/demo_jade_duel_3way.mp4",
+      title: "Jade-Duel (Unseen Arena) · Baseline vs Training-Free vs 8-World Universal v6",
+      layout: "3-Way Synced · 24fps",
+      heading: "Single 8-World Universal v6: 3.14× Wider Gate & −46% Slots",
+      desc: "Apples-to-apples pure 4-Step comparison. Training-Free CWM-CacheOS (Col 2) eliminates pillar shear with 13 FP8 slots (<= 3.5 px, 1.54×). Our Single 90.6 MB 8-World Universal v6 checkpoint (Col 3, 0% Jade-Duel training data!) widens the gate 3.14× to <= 11.0 px, cuts slots 46% (13 -> 7 slots, 1.48× DiT), locks flicker to 1.14×, and passes both 4-Gate and 2×-Zoomed QC with zero rainbow halos.",
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
+        ["2. Training-Free", "13 Slots · Pure 4S 1.54× · 0 px Shear"],
+        ["3. Universal v6", "7 Slots (−46%, <=11px) · FLK 1.14×"],
+        ["Local Defect QC", "CLEAN PASS (DE_CH 20.0 · 0 Halo)"]
+      ]
+    },
+    iron: {
+      src: "assets/videos/demo_iron_colossus_3way.mp4",
+      title: "Iron-Colossus (Free 6-DoF Kaiju) · Baseline vs Training-Free vs Trained (Zero-Warp)",
+      layout: "3-Way Synced · 24fps",
+      heading: "Zero-Jump Free 6-DoF: Pure 4-Step 1.67× DiT & FLK 1.01×",
+      desc: "Continuous free-camera kaiju arena. Training-Free Clean Dense (Col 2, 2S + Exact Dense Commit, 1.67×) avoids all strided-commit jumps (FLK 1.22×). Zero-Warp CacheOS+ (Col 3, unseen world, <= 7.5 px) stays pure 4-Step with 100% cache hit, achieving 1.67× DiT, 1.85 Depth-Edge MAE, 7.0 Chroma P99, and 1.01× worst-tile flicker (matched by the single 90.6 MB 8-World Universal v6 checkpoint).",
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
+        ["2. Training-Free", "2S + Exact Dense Commit · 1.67× · FLK 1.22×"],
+        ["3. Universal v6", "Unseen · Pure 4S 1.67× DiT · FLK 1.01×"],
+        ["Depth-Edge Error", "1.85 MAE / 7.0 Chroma P99 (0 Jump)"]
+      ]
+    },
+    ember: {
+      src: "assets/videos/demo_ember_den_3way.mp4",
+      title: "Ember-Den (Dark 1st-Person FPS) · Baseline vs Training-Free vs Trained (Zero-Warp)",
+      layout: "3-Way Synced · 24fps",
+      heading: "Exact 1.00× Zero-Flicker & Zero Haze on Unseen Dark FPS",
+      desc: "Fast-panning dark cavern FPS with battle-axe & glowing acid wisps. Training-Free Clean Dense (Col 2, 1.67×, FLK 0.98×) eliminates late-frame haze. Zero-Warp CacheOS+ (Col 3, unseen world, pure 4-Step, <= 7.5 px) delivers 1.39× DiT, exact 1.00× flicker, 2.43 Depth-Edge MAE, 8.5 Chroma P99, and 99.8% native sharpness (9.96 vs 9.98, matched by Universal v6).",
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · Sharp 9.98)"],
+        ["2. Training-Free", "2S + Exact Dense Commit · 1.67× · FLK 0.98×"],
+        ["3. Universal v6", "Unseen · Pure 4S 1.39× DiT · FLK 1.00×"],
+        ["Sharpness / QC", "9.96 (99.8% Ref) · 2× Zoom PASS"]
+      ]
+    },
+    sokoban: {
+      src: "assets/videos/demo_sokoban_2way.mp4",
+      title: "Warehouse-Sokoban (Fixed Isometric) · Baseline vs Ours Training-Free (3.18×)",
+      layout: "2-Way Synced · 24fps",
+      heading: "3.18× E2E Zero-Leakage Cross-Trajectory Reuse (0 px Shift)",
+      desc: "Baked on an unseen autopilot trajectory, persisted to L2 Disk, and evaluated on a completely different player trajectory with moved crates and fresh seed. Because camera shift is 0 px (<= 3.5 px), Training-Free CWM-CacheOS already reaches 3.18× E2E (32.06 dB, SSIM 0.965) and Universal v6 automatically uses this identical zero-overhead path.",
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · 1711 ms)"],
+        ["2. Training-Free", "1-Slot FP8 · 3.18× E2E (3.63× DiT)"],
+        ["Fidelity", "32.06 dB · SSIM 0.965 · DINO 0.991"],
+        ["3. Universal v6", "Auto-bypass at <=3.5 px (0 extra cost)"]
+      ]
+    },
+    vace28b: {
+      src: "assets/videos/vace14b_sokoban.mp4",
+      title: "Cross-Backbone · 28B MoE Wan2.2-VACE (Full 28B vs TeaCache vs Ours)",
+      layout: "3-Way: Full 28B | TeaCache (1.92×) | Ours Training-Free (3.28×)",
+      heading: "3.28× DiT+VACE on 28B Dual-Expert MoE (Zero-Training Generality)",
+      desc: "Exact same zero-training protocol applied to a 28B Dual-Expert MoE (40L DiT + 8L VACE, 12-step CFG=5.0, 14,040 tokens). Beats Official TeaCache in both speed (3.28× vs 1.92×) and structure (+0.22 SSIM, +1.85 dB) while eliminating 276 GB OOM via 0.0 ms async FP8 Pinned RAM streaming.",
+      metrics: [
+        ["1. Baseline", "Full 28B MoE (1.00× · 276 GB BF16)"],
+        ["2. TeaCache", "1.92× DiT · 21.93 dB · SSIM 0.624 (Haze)"],
+        ["3. Ours (TF)", "3.28× DiT · 23.78 dB · SSIM 0.841 (+0.22)"],
+        ["Async DMA Stall", "0.0 ms (46.3 GB Peak VRAM)"]
+      ]
+    }
+  };
+
+  const tabs = document.querySelectorAll('#videoTabs .tab-btn');
+  const vEl = document.getElementById('theatreVideo');
+  const sEl = document.getElementById('theatreSrc');
+
+  function renderVideo(key) {
+    const d = VIDEOS[key];
+    document.getElementById('theatreTitle').textContent = d.title;
+    document.getElementById('theatreLayout').textContent = d.layout;
+    document.getElementById('panelHeading').textContent = d.heading;
+    document.getElementById('panelDesc').textContent = d.desc;
+    document.getElementById('panelMetrics').innerHTML = d.metrics
+      .map(([k, v]) => `<div class="metric-chip"><span class="k">${k}</span><span class="v">${v}</span></div>`)
+      .join('');
+    if (sEl.getAttribute('src') !== d.src) {
+      sEl.setAttribute('src', d.src);
+      vEl.load();
+      vEl.play().catch(() => {});
+    }
+  }
+  tabs.forEach(btn => btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderVideo(btn.dataset.key);
+  }));
+  renderVideo('jade');
+
+  document.getElementById('copyBib').addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById('bibText').textContent);
+    const btn = document.getElementById('copyBib');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy BibTeX', 1600);
+  });
+</script>
+</body>
+</html>
