@@ -68,6 +68,10 @@
   <img src="docs/assets/figs/fig5_multizone_cyclic_and_k_ablation.png" alt="Figure 5: 7-Stage Multi-Zone Cyclic Streaming" width="96%">
 </p>
 
+<p align="center">
+  <img src="docs/assets/figs/fig3_memory_and_latency.svg" alt="Figure 3: 3-Tier FP8 Memory Compression and Latency Breakdown" width="96%">
+</p>
+
 ### 4. Edition 2 (Universal `CWM-CacheOS+`): Zero-Shot Unseen Worlds & Multi-Game Scaling
 
 | Unseen World (`0%` in Training) | Operating Gate | Pose-Bank Slots / Hit | Pure 4-Step DiT / E2E | `DE_MAE` (`≤12`) | `DE_CH99` (`≤22`) | `WORST_FLK` (`≤1.35×`) | 4-Gate + 2× QC |
@@ -77,7 +81,7 @@
 | **`ember-den`** (Dark 1st-Person FPS) | `≤ 7.5 px` | **15 / 100%** | **1.39× / 1.15×** | **2.43** | **8.5** | **1.00×** | ✅ **PASS** |
 
 <p align="center">
-  <img src="docs/assets/figs/fig6_cacheos_plus_lowo.png" alt="Figure 6: Zero-Warp Feature-Space Adaptation and Multi-Game Scaling Law" width="96%">
+  <img src="docs/assets/figs/fig6_universal_scaling_clean.svg" alt="Figure 6: Multi-World Generalization Scaling and Zero-Shot Performance" width="96%">
 </p>
 
 ---

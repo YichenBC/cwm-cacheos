@@ -372,16 +372,151 @@
       color: #ffffff;
     }
     .theatre-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .theatre-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--dark-surface);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--dark-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .mode-btn:hover { color: #ffffff; }
+    .mode-btn.active {
+      background: #0a7ea4;
+      color: #ffffff;
+    }
+    .race-actions {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .race-ctrl-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--dark-border);
+      background: var(--dark-surface);
+      color: var(--dark-ink);
+      cursor: pointer;
+    }
+    .race-ctrl-btn:hover { border-color: #38bdf8; color: #ffffff; }
+    .race-canvas-wrap {
+      position: relative;
+      width: 100%;
+      background: #05070a;
+    }
+    #raceCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+    }
+    .race-hud {
       display: grid;
-      grid-template-columns: 1.65fr 1fr;
-      gap: 24px;
-      align-items: start;
+      gap: 10px;
+      padding: 14px 16px 16px;
+      background: #0d131a;
+      border-top: 1px solid var(--dark-border);
+    }
+    .race-col {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--dark-border);
+      border-radius: 8px;
+      padding: 11px 13px;
+    }
+    .race-col.is-ours { border-color: rgba(10, 126, 164, 0.55); }
+    .race-col.is-done { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+    .race-col-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12.5px;
+    }
+    .race-col-name {
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .race-speed-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+    .race-speed-pill.fast {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+    .race-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: hidden;
+      margin-bottom: 7px;
+    }
+    .race-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #64748b;
+      transition: width 0.06s linear;
+    }
+    .race-bar-fill.tf { background: #38bdf8; }
+    .race-bar-fill.tr { background: #10b981; }
+    .race-col-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dark-muted);
+    }
+    .race-status-done {
+      color: #34d399;
+      font-weight: 700;
     }
     .theatre-panel {
       background: var(--dark-surface);
       border: 1px solid var(--dark-border);
       border-radius: 10px;
-      padding: 22px;
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .theatre-panel { grid-template-columns: 1fr; }
     }
     .theatre-panel h3 {
       font-family: 'Space Grotesk', sans-serif;
@@ -763,38 +898,58 @@
   <!-- INTERACTIVE VIDEO THEATRE -->
   <section id="theatre" class="band band-dark">
     <div class="wrap">
-      <div class="sec-kicker">Verified 1:1 Visual Evidence</div>
-      <h2>Side-by-Side Demo Theatre: Baseline &middot; Training-Free &middot; Universal Trained (v6)</h2>
+      <div class="sec-kicker">Verified Speedup &amp; 1:1 Visual Evidence</div>
+      <h2>Interactive Demo Theatre: Real-Time Speedup Race &amp; 1:1 Quality Sync</h2>
       <p class="sec-lead">
-        Every dynamic world uses the exact same <strong>3-column layout</strong>: <strong>1. Baseline</strong> (Official 4-Step) &middot;
-        <strong>2. Ours &middot; Training-Free</strong> (<code>CWM-CacheOS</code>, exact dense commit) &middot;
-        <strong>3. Ours &middot; Trained</strong> (<strong>Single 90.6 MB 8-World Universal <code>v6</code></strong>, zero-shot on completely unseen worlds). Zero failed ablation panels, zero chunk-boundary jumps.
+        Toggle between <strong>Real-Time Speedup Race</strong> (plays each column at its exact measured H20 wall-clock speedup so you can watch Ours finish <strong>1.5&times;&ndash;3.28&times; faster</strong> live) and <strong>1:1 Quality Sync</strong> (frame-locked scrubber to verify pixel-accurate fidelity).
       </p>
 
-      <div class="tab-strip" id="videoTabs">
-        <button class="tab-btn active" data-key="jade">Jade-Duel &middot; Bounded Arena (3-Way, 7sl -46%)</button>
-        <button class="tab-btn" data-key="iron">Iron-Colossus &middot; Free 6-DoF (3-Way)</button>
-        <button class="tab-btn" data-key="ember">Ember-Den &middot; Dark FPS (3-Way)</button>
-        <button class="tab-btn" data-key="sokoban">Warehouse-Sokoban &middot; Fixed (3.18&times;)</button>
-        <button class="tab-btn" data-key="vace28b">28B MoE Wan2.2-VACE &middot; Cross-Backbone (3.28&times;)</button>
+      <div class="theatre-toolbar">
+        <div class="tab-strip" id="videoTabs" style="margin-bottom: 0;">
+          <button class="tab-btn active" data-key="sokoban">Warehouse-Sokoban &middot; 3.18&times; E2E</button>
+          <button class="tab-btn" data-key="jade">Jade-Duel &middot; 3-Way (&minus;46% Slots)</button>
+          <button class="tab-btn" data-key="iron">Iron-Colossus &middot; 3-Way (1.68&times; DiT)</button>
+          <button class="tab-btn" data-key="ember">Ember-Den &middot; 3-Way (1.67&times;)</button>
+          <button class="tab-btn" data-key="vace28b">28B MoE Wan2.2-VACE &middot; 3.28&times; DiT</button>
+        </div>
+        <div class="mode-switch" id="modeSwitch">
+          <button class="mode-btn active" data-mode="race">&#9889; Real-Time Speedup Race</button>
+          <button class="mode-btn" data-mode="sync">&#128269; 1:1 Quality Sync</button>
+        </div>
       </div>
 
       <div class="theatre-grid">
         <div class="media-frame">
           <div class="media-bar">
-            <span id="theatreTitle">Jade-Duel (Unseen Arena) &middot; Baseline vs Training-Free vs 8-World Universal v6</span>
-            <span class="media-bar-muted" id="theatreLayout">3-Way Synced &middot; 24fps</span>
+            <span id="theatreTitle">Warehouse-Sokoban (Fixed Isometric) &middot; Baseline vs Ours Training-Free (3.18&times;)</span>
+            <div class="race-actions">
+              <span class="media-bar-muted" id="theatreLayout">Real-Time Speedup Race</span>
+              <button class="race-ctrl-btn" id="raceRestartBtn">&#8635; Restart Race</button>
+              <button class="race-ctrl-btn" id="racePauseBtn">&#10074;&#10074; Pause</button>
+            </div>
           </div>
-          <video id="theatreVideo" autoplay muted loop playsinline controls preload="metadata">
-            <source id="theatreSrc" src="assets/videos/demo_jade_duel_3way.mp4" type="video/mp4" />
+
+          <!-- Mode 1: Real-Time Speedup Race Canvas -->
+          <div id="raceStage">
+            <div class="race-canvas-wrap">
+              <canvas id="raceCanvas" width="1284" height="404"></canvas>
+            </div>
+            <div class="race-hud" id="raceHud"></div>
+          </div>
+
+          <!-- Mode 2: 1:1 Frame-Locked Quality Sync Video -->
+          <video id="theatreVideo" style="display:none;" muted loop playsinline controls preload="metadata">
+            <source id="theatreSrc" src="assets/videos/demo_sokoban_2way.mp4?v=3" type="video/mp4" />
           </video>
         </div>
 
         <div class="theatre-panel">
-          <h3 id="panelHeading">Single 8-World Universal v6: 3.14&times; Wider Gate &amp; &minus;46% Slots</h3>
-          <p id="panelDesc">
-            Side-by-side pure 4-Step comparison of Official Baseline, Training-Free CWM-CacheOS (13 FP8 slots, &le; 3.5 px), and our Single 90.6 MB 8-World Universal v6 checkpoint (0% Jade-Duel training data!, 7 slots &minus;46%, &le; 11.0 px, FLK 1.14&times;). Zero rainbow halos, zero pillar flicker, 100% combat VFX preserved.
-          </p>
+          <div>
+            <h3 id="panelHeading">3.18&times; E2E Zero-Leakage Cross-Trajectory Reuse (0 px Shift)</h3>
+            <p id="panelDesc" style="margin-bottom: 0;">
+              Baked on an unseen autopilot trajectory, persisted to L2 Disk, and evaluated on a completely different player trajectory with moved crates and fresh seed.
+            </p>
+          </div>
           <div class="metric-list" id="panelMetrics"></div>
         </div>
       </div>
@@ -968,8 +1123,8 @@
           <img src="assets/figs/fig2_4world_baselines_comparison.png" alt="4-World Baselines Comparison" loading="lazy" />
         </div>
         <div class="fig-card">
-          <div class="fig-head">Figure 3 &middot; Unified Scaling Law &amp; FP8 3-Tier OOM Elimination <span>95 GB &amp; 276 GB OOM eliminated</span></div>
-          <img src="assets/figs/fig3_scaling_law_and_vram.png" alt="Scaling Law and VRAM Ceiling" loading="lazy" />
+          <div class="fig-head">Figure 3 &middot; 3-Tier FP8 Memory Compression &amp; Zero-Stall DMA <span>95 GB &amp; 276 GB VRAM ceilings eliminated (H20 measured)</span></div>
+          <img src="assets/figs/fig3_memory_and_latency.svg" alt="3-Tier FP8 Memory Compression and Latency Breakdown" loading="lazy" />
         </div>
         <div class="fig-card">
           <div class="fig-head">Figure 4 &middot; Cross-Architecture Generality (5B Causal AR vs 28B MoE) <span>Beats Official TeaCache on speed &amp; fidelity</span></div>
@@ -980,8 +1135,8 @@
           <img src="assets/figs/fig5_multizone_cyclic_and_k_ablation.png" alt="Multi-Zone Cyclic Streaming and K Ablation" loading="lazy" />
         </div>
         <div class="fig-card">
-          <div class="fig-head">Figure 6 &middot; Universal CWM-CacheOS+ v6: Zero-Warp Manifold Law &amp; Multi-Game Scaling <span>Single 90.6 MB 8-World ckpt: 3 &rarr; 5 (0-genre overlap) &rarr; 8 worlds, 11.0 px gate (&minus;46% slots), 0 halo</span></div>
-          <img src="assets/figs/fig6_cacheos_plus_lowo.png" alt="Universal CacheOS+ v6 Zero-Warp Manifold Law and Multi-Game Scaling" loading="lazy" />
+          <div class="fig-head">Figure 6 &middot; Universal CWM-CacheOS+: Multi-World Generalization Scaling &amp; Zero-Shot <span>3 &rarr; 5 (0-genre overlap) &rarr; 8 worlds, 11.0 px gate (&minus;46% slots)</span></div>
+          <img src="assets/figs/fig6_universal_scaling_clean.svg" alt="Universal CacheOS+ Multi-World Scaling and 3-World Zero-Shot" loading="lazy" />
         </div>
       </div>
     </div>
@@ -1045,67 +1200,96 @@
 
 <script>
   const VIDEOS = {
-    jade: {
-      src: "assets/videos/demo_jade_duel_3way.mp4",
-      title: "Jade-Duel (Unseen Arena) · Baseline vs Training-Free vs 8-World Universal v6",
-      layout: "3-Way Synced · 24fps",
-      heading: "Single 8-World Universal v6: 3.14× Wider Gate & −46% Slots",
-      desc: "Apples-to-apples pure 4-Step comparison. Training-Free CWM-CacheOS (Col 2) eliminates pillar shear with 13 FP8 slots (<= 3.5 px, 1.54×). Our Single 90.6 MB 8-World Universal v6 checkpoint (Col 3, 0% Jade-Duel training data!) widens the gate 3.14× to <= 11.0 px, cuts slots 46% (13 -> 7 slots, 1.48× DiT), locks flicker to 1.14×, and passes both 4-Gate and 2×-Zoomed QC with zero rainbow halos.",
-      metrics: [
-        ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
-        ["2. Training-Free", "13 Slots · Pure 4S 1.54× · 0 px Shear"],
-        ["3. Universal v6", "7 Slots (−46%, <=11px) · FLK 1.14×"],
-        ["Local Defect QC", "CLEAN PASS (DE_CH 20.0 · 0 Halo)"]
-      ]
-    },
-    iron: {
-      src: "assets/videos/demo_iron_colossus_3way.mp4",
-      title: "Iron-Colossus (Free 6-DoF Kaiju) · Baseline vs Training-Free vs Trained (Zero-Warp)",
-      layout: "3-Way Synced · 24fps",
-      heading: "Zero-Jump Free 6-DoF: Pure 4-Step 1.67× DiT & FLK 1.01×",
-      desc: "Continuous free-camera kaiju arena. Training-Free Clean Dense (Col 2, 2S + Exact Dense Commit, 1.67×) avoids all strided-commit jumps (FLK 1.22×). Zero-Warp CacheOS+ (Col 3, unseen world, <= 7.5 px) stays pure 4-Step with 100% cache hit, achieving 1.67× DiT, 1.85 Depth-Edge MAE, 7.0 Chroma P99, and 1.01× worst-tile flicker (matched by the single 90.6 MB 8-World Universal v6 checkpoint).",
-      metrics: [
-        ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
-        ["2. Training-Free", "2S + Exact Dense Commit · 1.67× · FLK 1.22×"],
-        ["3. Universal v6", "Unseen · Pure 4S 1.67× DiT · FLK 1.01×"],
-        ["Depth-Edge Error", "1.85 MAE / 7.0 Chroma P99 (0 Jump)"]
-      ]
-    },
-    ember: {
-      src: "assets/videos/demo_ember_den_3way.mp4",
-      title: "Ember-Den (Dark 1st-Person FPS) · Baseline vs Training-Free vs Trained (Zero-Warp)",
-      layout: "3-Way Synced · 24fps",
-      heading: "Exact 1.00× Zero-Flicker & Zero Haze on Unseen Dark FPS",
-      desc: "Fast-panning dark cavern FPS with battle-axe & glowing acid wisps. Training-Free Clean Dense (Col 2, 1.67×, FLK 0.98×) eliminates late-frame haze. Zero-Warp CacheOS+ (Col 3, unseen world, pure 4-Step, <= 7.5 px) delivers 1.39× DiT, exact 1.00× flicker, 2.43 Depth-Edge MAE, 8.5 Chroma P99, and 99.8% native sharpness (9.96 vs 9.98, matched by Universal v6).",
-      metrics: [
-        ["1. Baseline", "Official 4-Step (1.00× · Sharp 9.98)"],
-        ["2. Training-Free", "2S + Exact Dense Commit · 1.67× · FLK 0.98×"],
-        ["3. Universal v6", "Unseen · Pure 4S 1.39× DiT · FLK 1.00×"],
-        ["Sharpness / QC", "9.96 (99.8% Ref) · 2× Zoom PASS"]
-      ]
-    },
     sokoban: {
-      src: "assets/videos/demo_sokoban_2way.mp4",
-      title: "Warehouse-Sokoban (Fixed Isometric) · Baseline vs Ours Training-Free (3.18×)",
-      layout: "2-Way Synced · 24fps",
-      heading: "3.18× E2E Zero-Leakage Cross-Trajectory Reuse (0 px Shift)",
-      desc: "Baked on an unseen autopilot trajectory, persisted to L2 Disk, and evaluated on a completely different player trajectory with moved crates and fresh seed. Because camera shift is 0 px (<= 3.5 px), Training-Free CWM-CacheOS already reaches 3.18× E2E (32.06 dB, SSIM 0.965) and Universal v6 automatically uses this identical zero-overhead path.",
+      src: "assets/videos/demo_sokoban_2way.mp4?v=3",
+      title: "Warehouse-Sokoban (Fixed Isometric) · Baseline (1.00×) vs Ours Training-Free (3.18× E2E)",
+      layout: "2-Way · 241 Frames",
+      heading: "3.18× Real E2E Speedup (3.63× DiT) · Zero Crate Ghosting",
+      desc: "Baked on an unseen autopilot trajectory, persisted to L2 NVMe, and evaluated on a completely different player trajectory with moved crates and fresh seed. Watch Ours finish 3.18× earlier than Baseline in Real-Time Race Mode while matching 32.06 dB / 0.965 SSIM.",
+      totalFrames: 241,
+      cols: [
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · 1711 ms/12f", cls: "base", x: 0, w: 640 },
+        { name: "2. Ours Training-Free (1-Slot FP8)", speed: 3.18, badge: "3.18× E2E · 538 ms/12f", cls: "tr", x: 644, w: 640 }
+      ],
       metrics: [
         ["1. Baseline", "Official 4-Step (1.00× · 1711 ms)"],
         ["2. Training-Free", "1-Slot FP8 · 3.18× E2E (3.63× DiT)"],
         ["Fidelity", "32.06 dB · SSIM 0.965 · DINO 0.991"],
-        ["3. Universal v6", "Auto-bypass at <=3.5 px (0 extra cost)"]
+        ["3. Universal +", "Auto-bypass at <=3.5 px (0 extra cost)"]
+      ]
+    },
+    jade: {
+      src: "assets/videos/demo_jade_duel_3way.mp4?v=3",
+      title: "Jade-Duel (Unseen Arena) · Baseline vs Training-Free (1.54× 4S) vs 8-World Universal (1.48×, 7sl −46%)",
+      layout: "3-Way · 241 Frames",
+      heading: "Single 8-World Universal Adapter: 3.14× Wider Gate & −46% Slots",
+      desc: "Apples-to-apples pure 4-Step comparison on completely unseen Jade-Duel. Training-Free CWM-CacheOS (Col 2) eliminates pillar shear with 13 FP8 slots (<= 3.5 px, 1.54× pure 4S / 2.31× unified E2E). Our Single 90.6 MB 8-World Universal checkpoint (Col 3, 0% Jade-Duel training data!) widens the gate to <= 11.0 px, cuts slots 46% (13 -> 7 slots, 1.48× DiT), and locks flicker to 1.14×.",
+      totalFrames: 241,
+      cols: [
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · 1897 ms/12f", cls: "base", x: 0, w: 640 },
+        { name: "2. Ours Training-Free (13 Slots)", speed: 1.54, badge: "1.54× 4S (2.31× E2E)", cls: "tf", x: 644, w: 640 },
+        { name: "3. Ours 8-World Universal (7sl −46%)", speed: 1.48, badge: "1.48× DiT · <=11 px", cls: "tr", x: 1288, w: 640 }
+      ],
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
+        ["2. Training-Free", "13 Slots · 1.54× 4S / 2.31× E2E"],
+        ["3. Universal (7sl)", "−46% Slots (<=11px) · 1.48× · FLK 1.14×"],
+        ["Local Defect QC", "CLEAN PASS (DE_CH 20.0 · 0 Halo)"]
+      ]
+    },
+    iron: {
+      src: "assets/videos/demo_iron_colossus_3way.mp4?v=3",
+      title: "Iron-Colossus (Free 6-DoF) · Baseline vs Training-Free Dense Commit (1.67×) vs Trained v5 (1.68× DiT)",
+      layout: "3-Way · 241 Frames",
+      heading: "Zero-Jump Free 6-DoF: Pure 4-Step 1.68× DiT & FLK 1.01×",
+      desc: "Continuous free-camera kaiju arena (exact verified 3-column render). Training-Free Dense Commit (Col 2, 1.67×, FLK 1.22×) eliminates all chunk-boundary jumps. Trained Zero-Warp CacheOS+ (Col 3, unseen world, <= 7.5 px) stays pure 4-Step with 100% cache hit, achieving 1.68× DiT, 1.85 Depth-Edge MAE, 7.0 Chroma P99, and 1.01× worst-tile flicker.",
+      totalFrames: 241,
+      cols: [
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · FLK 1.00×", cls: "base", x: 0, w: 640 },
+        { name: "2. Ours Training-Free (Dense Commit)", speed: 1.67, badge: "1.67× · FLK 1.22×", cls: "tf", x: 644, w: 640 },
+        { name: "3. Ours Trained v5 (Pure 4S, Unseen)", speed: 1.68, badge: "1.68× DiT · FLK 1.01×", cls: "tr", x: 1288, w: 640 }
+      ],
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
+        ["2. Training-Free", "Dense Commit · 1.67× · FLK 1.22×"],
+        ["3. Trained v5", "Unseen · Pure 4S 1.68× DiT · FLK 1.01×"],
+        ["Depth-Edge Error", "1.85 MAE / 7.0 Chroma P99 (0 Jump)"]
+      ]
+    },
+    ember: {
+      src: "assets/videos/demo_ember_den_3way.mp4?v=3",
+      title: "Ember-Den (Dark 1st-Person FPS) · Baseline vs Training-Free (1.67×) vs Trained (1.39× Pure 4S)",
+      layout: "3-Way · 241 Frames",
+      heading: "Exact 1.00× Zero-Flicker & Zero Haze on Unseen Dark FPS",
+      desc: "Fast-panning dark cavern FPS with battle-axe & glowing acid wisps. Training-Free Dense Commit (Col 2, 1.67×, FLK 0.98×) eliminates late-frame haze. Trained Zero-Warp CacheOS+ (Col 3, unseen world, pure 4-Step, <= 7.5 px) delivers 1.39× DiT, exact 1.00× flicker, 2.43 Depth-Edge MAE, 8.5 Chroma P99, and 99.8% native sharpness (9.96 vs 9.98).",
+      totalFrames: 241,
+      cols: [
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · Sharp 9.98", cls: "base", x: 0, w: 640 },
+        { name: "2. Ours Training-Free (Dense Commit)", speed: 1.67, badge: "1.67× · FLK 0.98×", cls: "tf", x: 644, w: 640 },
+        { name: "3. Ours Trained (Pure 4S, Unseen)", speed: 1.39, badge: "1.39× DiT · FLK 1.00×", cls: "tr", x: 1288, w: 640 }
+      ],
+      metrics: [
+        ["1. Baseline", "Official 4-Step (1.00× · Sharp 9.98)"],
+        ["2. Training-Free", "Dense Commit · 1.67× · FLK 0.98×"],
+        ["3. Trained (4S)", "Unseen · Pure 4S 1.39× DiT · FLK 1.00×"],
+        ["Sharpness / QC", "9.96 (99.8% Ref) · 2× Zoom PASS"]
       ]
     },
     vace28b: {
-      src: "assets/videos/vace14b_sokoban.mp4",
-      title: "Cross-Backbone · 28B MoE Wan2.2-VACE (Full 28B vs TeaCache vs Ours)",
-      layout: "3-Way: Full 28B | TeaCache (1.92×) | Ours Training-Free (3.28×)",
-      heading: "3.28× DiT+VACE on 28B Dual-Expert MoE (Zero-Training Generality)",
-      desc: "Exact same zero-training protocol applied to a 28B Dual-Expert MoE (40L DiT + 8L VACE, 12-step CFG=5.0, 14,040 tokens). Beats Official TeaCache in both speed (3.28× vs 1.92×) and structure (+0.22 SSIM, +1.85 dB) while eliminating 276 GB OOM via 0.0 ms async FP8 Pinned RAM streaming.",
+      src: "assets/videos/vace14b_sokoban.mp4?v=3",
+      title: "Cross-Backbone · 28B MoE Wan2.2-VACE (Full 28B vs TeaCache 1.92× vs Ours 3.28×)",
+      layout: "3-Way · 28B Dual-Expert MoE",
+      heading: "3.28× DiT+VACE on 28B Dual-Expert MoE (Beats TeaCache on Speed & SSIM)",
+      desc: "Exact same zero-training protocol applied to a 28B Dual-Expert MoE (40L DiT + 8L VACE, 12-step CFG=5.0, 14,040 tokens). Beats Official TeaCache in both speed (3.28× vs 1.92×) and structure (+0.22 SSIM, +1.85 dB) while cutting peak VRAM 6.0× (276 GB -> 46.3 GB, 0.0 ms DMA stall).",
+      totalFrames: 33,
+      cols: [
+        { name: "1. Full 28B MoE Baseline", speed: 1.00, badge: "1.00× · 276 GB BF16", cls: "base", x: 0, w: 426 },
+        { name: "2. Official TeaCache", speed: 1.92, badge: "1.92× · SSIM 0.624", cls: "tf", x: 427, w: 426 },
+        { name: "3. Ours CWM-CacheOS (FP8)", speed: 3.28, badge: "3.28× DiT · SSIM 0.841", cls: "tr", x: 854, w: 426 }
+      ],
       metrics: [
         ["1. Baseline", "Full 28B MoE (1.00× · 276 GB BF16)"],
-        ["2. TeaCache", "1.92× DiT · 21.93 dB · SSIM 0.624 (Haze)"],
+        ["2. TeaCache", "1.92× DiT · 21.93 dB · SSIM 0.624"],
         ["3. Ours (TF)", "3.28× DiT · 23.78 dB · SSIM 0.841 (+0.22)"],
         ["Async DMA Stall", "0.0 ms (46.3 GB Peak VRAM)"]
       ]
@@ -1113,30 +1297,211 @@
   };
 
   const tabs = document.querySelectorAll('#videoTabs .tab-btn');
+  const modeBtns = document.querySelectorAll('#modeSwitch .mode-btn');
   const vEl = document.getElementById('theatreVideo');
   const sEl = document.getElementById('theatreSrc');
+  const raceStage = document.getElementById('raceStage');
+  const raceCanvas = document.getElementById('raceCanvas');
+  const raceCtx = raceCanvas.getContext('2d');
+  const raceHud = document.getElementById('raceHud');
+  const raceRestartBtn = document.getElementById('raceRestartBtn');
+  const racePauseBtn = document.getElementById('racePauseBtn');
+
+  let currentKey = 'sokoban';
+  let currentMode = 'race';
+  let racePaused = false;
+  let raceVideos = [];
+  let raceRaf = null;
+  let raceDoneTimer = null;
+
+  function teardownRace() {
+    if (raceRaf) { cancelAnimationFrame(raceRaf); raceRaf = null; }
+    if (raceDoneTimer) { clearTimeout(raceDoneTimer); raceDoneTimer = null; }
+    raceVideos.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); });
+    raceVideos = [];
+  }
+
+  function buildRaceHud(d) {
+    raceHud.style.gridTemplateColumns = `repeat(${d.cols.length}, 1fr)`;
+    raceHud.innerHTML = d.cols.map((c, idx) => `
+      <div class="race-col ${c.speed > 1 ? 'is-ours' : ''}" id="rcol-${idx}">
+        <div class="race-col-top">
+          <span class="race-col-name">${c.name}</span>
+          <span class="race-speed-pill ${c.speed > 1 ? 'fast' : ''}">${c.badge}</span>
+        </div>
+        <div class="race-bar-track"><div class="race-bar-fill ${c.cls}" id="rbar-${idx}"></div></div>
+        <div class="race-col-meta">
+          <span id="rframe-${idx}">f0 / ${d.totalFrames}</span>
+          <span id="rstat-${idx}">${c.speed === 1 ? 'Reference 1.00×' : c.speed.toFixed(2) + '× Real-Time Rate'}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function startRace(key) {
+    teardownRace();
+    const d = VIDEOS[key];
+    racePaused = false;
+    racePauseBtn.textContent = '❚❚ Pause';
+    buildRaceHud(d);
+
+    const maxSpeed = Math.max(...d.cols.map(c => c.speed));
+    const pad = 4;
+    const totalW = d.cols.reduce((acc, c) => acc + c.w, 0) + pad * (d.cols.length - 1);
+    const baseH = key === 'vace28b' ? 246 : 404;
+    raceCanvas.width = totalW;
+    raceCanvas.height = baseH;
+
+    let readyCount = 0;
+    raceVideos = d.cols.map((c, idx) => {
+      const v = document.createElement('video');
+      v.src = d.src;
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = 'auto';
+      v.loop = false;
+      // Scale fastest to 1.0x (or 0.65x for ultra-short 2s VACE clip so race is easy to watch!)
+      const topRate = key === 'vace28b' ? 0.55 : 1.0;
+      v.playbackRate = Math.max(0.18, (c.speed / maxSpeed) * topRate);
+      v.addEventListener('loadeddata', () => {
+        readyCount++;
+        if (readyCount === d.cols.length && currentMode === 'race' && currentKey === key) {
+          raceVideos.forEach(rv => { rv.currentTime = 0; rv.play().catch(() => {}); });
+        }
+      }, { once: true });
+      v.load();
+      return v;
+    });
+
+    function drawFrame() {
+      if (currentMode !== 'race' || currentKey !== key) return;
+      raceCtx.fillStyle = '#05070a';
+      raceCtx.fillRect(0, 0, raceCanvas.width, raceCanvas.height);
+
+      let dx = 0;
+      let allEnded = true;
+      d.cols.forEach((c, idx) => {
+        const v = raceVideos[idx];
+        if (v && v.readyState >= 2) {
+          raceCtx.drawImage(v, c.x, 0, c.w, baseH, dx, 0, c.w, baseH);
+          const dur = v.duration || 10;
+          const pct = v.ended ? 100 : Math.min(100, (v.currentTime / dur) * 100);
+          const curF = v.ended ? d.totalFrames : Math.min(d.totalFrames, Math.round((pct / 100) * d.totalFrames));
+          const bar = document.getElementById(`rbar-${idx}`);
+          const frm = document.getElementById(`rframe-${idx}`);
+          const st  = document.getElementById(`rstat-${idx}`);
+          const colEl = document.getElementById(`rcol-${idx}`);
+          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+          if (frm) frm.textContent = `f${curF} / ${d.totalFrames} (${pct.toFixed(0)}%)`;
+          if (v.ended) {
+            if (colEl && c.speed > 1) colEl.classList.add('is-done');
+            if (st) {
+              st.className = c.speed > 1 ? 'race-status-done' : '';
+              st.textContent = c.speed > 1 ? `✓ FINISHED (${c.speed.toFixed(2)}× FASTER!)` : '✓ Baseline Finished';
+            }
+            // Draw crisp finish overlay badge on completed fast column
+            if (c.speed > 1) {
+              raceCtx.fillStyle = 'rgba(6, 78, 59, 0.88)';
+              raceCtx.fillRect(dx + 14, baseH - 48, c.w - 28, 34);
+              raceCtx.strokeStyle = '#34d399';
+              raceCtx.lineWidth = 1.5;
+              raceCtx.strokeRect(dx + 14, baseH - 48, c.w - 28, 34);
+              raceCtx.fillStyle = '#ecfdf5';
+              raceCtx.font = 'bold 15px "JetBrains Mono", monospace';
+              raceCtx.textAlign = 'center';
+              raceCtx.fillText(`✓ FINISHED! ${c.speed.toFixed(2)}× FASTER — WAITING FOR BASELINE`, dx + c.w / 2, baseH - 26);
+            }
+          } else {
+            allEnded = false;
+          }
+        } else {
+          allEnded = false;
+        }
+        dx += c.w + pad;
+      });
+
+      if (allEnded && !raceDoneTimer && !racePaused) {
+        raceDoneTimer = setTimeout(() => {
+          raceDoneTimer = null;
+          if (currentMode === 'race' && currentKey === key && !racePaused) {
+            d.cols.forEach((c, idx) => {
+              const colEl = document.getElementById(`rcol-${idx}`);
+              const st = document.getElementById(`rstat-${idx}`);
+              if (colEl) colEl.classList.remove('is-done');
+              if (st) { st.className = ''; st.textContent = c.speed === 1 ? 'Reference 1.00×' : `${c.speed.toFixed(2)}× Real-Time Rate`; }
+            });
+            raceVideos.forEach(rv => { rv.currentTime = 0; rv.play().catch(() => {}); });
+          }
+        }, 2000);
+      }
+      raceRaf = requestAnimationFrame(drawFrame);
+    }
+    raceRaf = requestAnimationFrame(drawFrame);
+  }
 
   function renderVideo(key) {
+    currentKey = key;
     const d = VIDEOS[key];
     document.getElementById('theatreTitle').textContent = d.title;
-    document.getElementById('theatreLayout').textContent = d.layout;
+    document.getElementById('theatreLayout').textContent =
+      currentMode === 'race' ? `⚡ Speedup Race · ${d.layout}` : `🔍 1:1 Frame Sync · ${d.layout}`;
     document.getElementById('panelHeading').textContent = d.heading;
     document.getElementById('panelDesc').textContent = d.desc;
     document.getElementById('panelMetrics').innerHTML = d.metrics
       .map(([k, v]) => `<div class="metric-chip"><span class="k">${k}</span><span class="v">${v}</span></div>`)
       .join('');
-    if (sEl.getAttribute('src') !== d.src) {
-      sEl.setAttribute('src', d.src);
-      vEl.load();
+
+    if (currentMode === 'race') {
+      vEl.pause();
+      vEl.style.display = 'none';
+      raceStage.style.display = 'block';
+      raceRestartBtn.style.display = 'inline-block';
+      racePauseBtn.style.display = 'inline-block';
+      startRace(key);
+    } else {
+      teardownRace();
+      raceStage.style.display = 'none';
+      raceRestartBtn.style.display = 'none';
+      racePauseBtn.style.display = 'none';
+      vEl.style.display = 'block';
+      if (sEl.getAttribute('src') !== d.src) {
+        sEl.setAttribute('src', d.src);
+        vEl.load();
+      }
       vEl.play().catch(() => {});
     }
   }
+
   tabs.forEach(btn => btn.addEventListener('click', () => {
     tabs.forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     renderVideo(btn.dataset.key);
   }));
-  renderVideo('jade');
+
+  modeBtns.forEach(btn => btn.addEventListener('click', () => {
+    modeBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentMode = btn.dataset.mode;
+    renderVideo(currentKey);
+  }));
+
+  raceRestartBtn.addEventListener('click', () => {
+    if (currentMode === 'race') startRace(currentKey);
+  });
+
+  racePauseBtn.addEventListener('click', () => {
+    if (currentMode !== 'race') return;
+    racePaused = !racePaused;
+    if (racePaused) {
+      raceVideos.forEach(v => v.pause());
+      racePauseBtn.textContent = '▶ Resume';
+    } else {
+      raceVideos.forEach(v => { if (!v.ended) v.play().catch(() => {}); });
+      racePauseBtn.textContent = '❚❚ Pause';
+    }
+  });
+
+  renderVideo('sokoban');
 
   document.getElementById('copyBib').addEventListener('click', () => {
     navigator.clipboard.writeText(document.getElementById('bibText').textContent);
