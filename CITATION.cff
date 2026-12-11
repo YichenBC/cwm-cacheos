@@ -1,12 +1,13 @@
 cff-version: 1.2.0
-title: "CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models"
-message: "If you find CWM-CacheOS or CWM-CacheOS+ useful in your research, please cite the technical paper below."
+title: "RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models"
+message: "If you find RendererOS-Cache or RendererOS-Cache+ useful in your research, please cite our work below."
 type: article
 authors:
   - family-names: "Gong"
     given-names: "Yichen"
     alias: "YichenBC"
 url: "https://yichenbc.github.io/cwm-cacheos/"
+repository-code: "https://github.com/YichenBC/cwm-cacheos"
 date-released: "2026-12-11"
 keywords:
   - code-world-models
@@ -15,12 +16,13 @@ keywords:
   - real-time-neural-rendering
   - fp8-memory-hierarchy
   - 3d-reprojection
+  - dynamic-destruction
 preferred-citation:
   type: article
-  title: "CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models"
+  title: "RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models"
   authors:
     - family-names: "Gong"
       given-names: "Yichen"
       alias: "YichenBC"
   year: 2026
-  url: "https://yichenbc.github.io/cwm-cacheos/"
+  url: "https://renderos.dev"

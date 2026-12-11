@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CWM-CacheOS — Game-Engine Tiered DiT Caching for Real-Time Code World Models</title>
-  <meta name="description" content="CWM-CacheOS by Yichen Gong: zero-training 3-tier FP8 DiT caching (L0 VRAM / L1 Pinned RAM / L2 NVMe) for real-time Code World Models. 3.55x E2E on EdenLive-5B, 3.28x DiT on 28B MoE Wan2.2-VACE, 0.0 ms async DMA stall, plus single 90.6 MB 8-World Universal CacheOS+ v6 (4-Gate Verifier PASS)." />
-  <meta name="keywords" content="CWM-CacheOS, Code World Models, Diffusion Transformer caching, DiT caching, KV cache, FP8 memory hierarchy, real-time neural rendering, Wan2.2 VACE, EdenLive, TeaCache, TaylorSeer, game engine streaming" />
+  <title>RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models</title>
+  <meta name="description" content="RendererOS-Cache by Yichen Gong: tiered FP8 DiT execution-state caching (L0 VRAM / L1 Pinned RAM / L2 NVMe) and universal zero-warp feature-space adaptation for real-time Code World Models. 3.18-3.55x E2E on 5B AR, 3.28x DiT on 28B MoE, 2.90-3.04x orthogonal TeaCache x RendererOS-Cache stack on M2R, O(1) 3D dynamic destruction invalidation, and single 90.6 MB 8-World Universal RendererOS-Cache+." />
+  <meta name="keywords" content="RendererOS-Cache, RendererOS-Cache+, TieredCachePool, Code World Models, Diffusion Transformer caching, DiT caching, FP8 memory hierarchy, real-time neural rendering, Wan2.2 VACE, EdenLive, M2R, TeaCache, TaylorSeer, dynamic destruction" />
   <meta name="author" content="Yichen Gong" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://yichenbc.github.io/cwm-cacheos/" />
@@ -13,9 +13,9 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="CWM-CacheOS" />
-  <meta property="og:title" content="CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models" />
-  <meta property="og:description" content="Up to 3.55x E2E on 5B Causal AR & 3.28x DiT on 28B Dual-Expert MoE with 0.0 ms DMA stall, 0 dB cyclic decay across 1,680 frames, and single 90.6 MB 8-World Universal CacheOS+ v6 passing 4-Gate Verifier on 3 unseen worlds." />
+  <meta property="og:site_name" content="RendererOS-Cache" />
+  <meta property="og:title" content="RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models" />
+  <meta property="og:description" content="3.18-3.55x E2E on 5B Causal AR, 3.28x DiT on 28B Dual-Expert MoE (0.0 ms DMA stall), 3.04x orthogonal stack on M2R Surface-Memory CWM, O(1) 3D dynamic destruction invalidation, and single 90.6 MB 8-World Universal RendererOS-Cache+." />
   <meta property="og:url" content="https://yichenbc.github.io/cwm-cacheos/" />
   <meta property="og:image" content="https://yichenbc.github.io/cwm-cacheos/assets/og_preview.png" />
   <meta property="og:image:width" content="1200" />
@@ -23,12 +23,12 @@
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="CWM-CacheOS: Tiered FP8 DiT Caching for Real-Time Code World Models" />
-  <meta name="twitter:description" content="Zero-training 3-tier FP8 DiT cache (3.55x E2E on 5B, 3.28x on 28B MoE, 0 ms DMA stall) + single 90.6 MB 8-World Universal CacheOS+ v6 adapter passing 4-Gate Verifier & 2x-Zoomed QC." />
+  <meta name="twitter:title" content="RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models" />
+  <meta name="twitter:description" content="Zero-training 3-tier FP8 DiT caching (3.55x E2E on 5B, 3.28x on 28B MoE, 3.04x M2R stack, O(1) 3D destruction) + single 90.6 MB 8-World Universal RendererOS-Cache+ adapter." />
   <meta name="twitter:image" content="https://yichenbc.github.io/cwm-cacheos/assets/og_preview.png" />
 
   <!-- Google Scholar / Academic Citation Metadata -->
-  <meta name="citation_title" content="CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models" />
+  <meta name="citation_title" content="RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models" />
   <meta name="citation_author" content="Gong, Yichen" />
   <meta name="citation_publication_date" content="2026/12/11" />
   <meta name="citation_online_date" content="2026/12/11" />
@@ -41,51 +41,59 @@
     "@graph": [
       {
         "@type": "ScholarlyArticle",
-        "headline": "CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models",
+        "headline": "RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models",
         "author": {
           "@type": "Person",
           "name": "Yichen Gong",
-          "url": "https://github.com/YichenBC"
+          "url": "https://renderos.dev"
         },
         "datePublished": "2026-12-11",
         "url": "https://yichenbc.github.io/cwm-cacheos/",
         "image": "https://yichenbc.github.io/cwm-cacheos/assets/og_preview.png",
-        "description": "A zero-training, architecture-agnostic 3-tier FP8 DiT caching operating system for Code World Models verified on 5B Causal AR and 28B Dual-Expert MoE backbones, alongside a single 90.6 MB 8-World Universal Zero-Warp CacheOS+ v6 feature-shift adapter verified zero-shot across 3 unseen 3D worlds by a 4-Gate local artifact verifier.",
-        "keywords": ["Code World Models", "Diffusion Transformer Caching", "FP8 Memory Hierarchy", "Real-Time Neural Rendering", "3D Reprojection"]
+        "description": "A tiered FP8 DiT execution-state caching system and universal zero-warp feature-space adaptation framework for real-time Code World Models, verified across 5B Causal AR, 28B Dual-Expert MoE, and M2R Surface-Memory backbones with progressive online warmup, O(1) 3D dynamic structural destruction invalidation, and zero-shot unseen-world generalization.",
+        "keywords": ["RendererOS-Cache", "Code World Models", "Diffusion Transformer Caching", "FP8 Memory Hierarchy", "Real-Time Neural Rendering", "3D Reprojection", "Dynamic Destruction"]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How does CWM-CacheOS accelerate Code World Models without losing visual fidelity?",
+            "name": "How does RendererOS-Cache accelerate Code World Models without losing visual fidelity?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "CWM-CacheOS maps exact 3D game-engine telemetry (6-DoF pose, Z-depth, dynamic meshes, and sprite VFX) into a 3-tier FP8 DiT memory hierarchy (L0 Hot VRAM, L1 Pinned CPU RAM, L2 NVMe Disk). It reuses the first 80% of DiT layers (e.g., 24/30 on 5B or 32/40 on 28B MoE) on static background tokens under a <= 3.5 px 3D zero-shear gate while computing 100% of dynamic entities and the final 20% full-frame refinement layers."
+              "text": "RendererOS-Cache maps sub-millisecond 3D simulation telemetry (6-DoF camera pose, metric Z-depth, dynamic entity masks, sprite VFX, and 64-bit geo_ver structural counters) into a 3-tier FP8 memory hierarchy (TieredCachePool: L0 Hot VRAM, L1 Pinned CPU RAM, L2 NVMe Disk). Static background tokens skip the first 80% of DiT blocks under a <= 3.5 px 3D zero-shear gate while dynamic actors, combat VFX, and the final 20% full-frame refinement blocks run all denoising steps densely."
             }
           },
           {
             "@type": "Question",
-            "name": "Why do TeaCache and TaylorSeer fail on 4-step causal Code World Models?",
+            "name": "How long must a player wait for pre-loading, and does RendererOS-Cache get faster as you play?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Step-skipping caches like TeaCache and TaylorSeer skip entire denoising steps based on 2D embedding heuristics. On 4-step distilled causal CWMs, skipping 1-2 steps causes -13% to -24% global blur and combat VFX erasure (TeaCache) or catastrophic 6.4-7.3 dB confetti collapse (TaylorSeer). Even on 12-step 28B Wan2.2-VACE MoE, CWM-CacheOS outperforms Official TeaCache in both speed (3.28x vs 1.92x DiT) and structural fidelity (+0.22 to +0.26 SSIM)."
+              "text": "Players can choose zero-second loading screens (progressive online warmup, where unseen viewpoints bake asynchronously at +3.0% overhead and effective frame rate climbs monotonically from 1.00x to 2.31-3.55x as viewpoints are revisited) or offline NVMe level pre-loading (0.82-0.94 s for fixed 1-slot worlds, ~5.4 s for 7-slot RendererOS-Cache+ arenas, projected to 1-3 s with zero-copy mmap on Gen4/5 NVMe) for instant peak speedup from Frame 1."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the 3.5 px Sub-Token Zero-Shear Law in DiT layer caching?",
+            "name": "How does RendererOS-Cache handle dynamic 3D architectural destruction and combat VFX?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because each video DiT patch token covers 32x32 RGB pixels, reusing unwarped early-layer tokens across camera shifts larger than 3.5 px produces visible sub-token shear and architectural splitting (visible pillar jog at 5.1 px; 11.13 dB Tetris-block collapse at 54.7 px). Moreover, directly grid_sample-warping Wan2.2 3D-VAE x0 latents across depth discontinuities violates the 32x32x4 entangled VAE manifold and creates rainbow halos (DE_CHROMA_P99 = 33.5) and 1.45-1.73x localized pillar flicker. Edition 1 enforces a <0.1 ms GPU 3D Z-buffer gate at <= 3.5 px, while Edition 2 (single 90.6 MB 8-World Universal CacheOS+ v6) absorbs sub-token shifts up to <= 11.0 px on unseen bounded arenas (3.14x wider, cutting Pose-Bank slots 46% from 13 to 7) and <= 7.5 px on unseen 6-DoF worlds in Layer-24 feature space with zero x0 warping, passing all 4 local verifier gates (WORST_TILE_FLK = 1.00-1.14x)."
+              "text": "Dynamic combat VFX and actors run all denoising steps densely. When permanent static architecture (such as interior walls or temple pillars) is demolished mid-episode, naive static caches leave phantom ghost geometry and partial depth-masking leaks stale context through global self-attention. RendererOS-Cache checks the 3D engine's 64-bit geo_ver tag in 0.0015 ms (O(1)), invalidates stale slots for a single clean re-bake (paired with a 3-chunk causal-KV flush cooldown on sliding-window causal AR models), and restores 2.35-3.29x steady DiT speedup with zero phantom ghosts (+5.92 to +6.68 dB destroyed-ROI PSNR, 34.30 dB zero-flicker full-frame on 5B Sokoban)."
             }
           },
           {
             "@type": "Question",
-            "name": "Does Edition 2 (CWM-CacheOS+) overfit to a single game?",
+            "name": "Does RendererOS-Cache stack with multi-step caches like TeaCache and generalize to surface-memory CWMs like M2R?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Edition 2 trains one single universal 90.6 MB checkpoint (blocks 0..23 frozen) across 8 diverse 3D worlds while strictly holding out Jade-Duel, Iron-Colossus, and Ember-Den 100% unseen, and demonstrates a monotonic multi-game scaling law across 3 -> 5 (zero genre overlap) -> 8 training worlds. Evaluated zero-shot in 241-frame closed-loop and gated by a 4-Gate local artifact verifier plus 2x-zoomed native-res visual QC, the single checkpoint cuts Jade-Duel Pose-Bank slots 46% (13 -> 7 slots at <= 11.0 px, FLK = 1.14x, DE_CH = 20.0) and achieves 1.67x DiT (FLK = 1.01x) on unseen Iron-Colossus and 1.39x DiT (FLK = 1.00x) on unseen Ember-Den at <= 7.5 px."
+              "text": "Yes. Attached zero-shot to a 14-step M2R-paradigm surface-memory CWM with a live 15-layer FP8 Pre-RoPE 1,000-asset KV bank under live unseen 3D entity hot-swaps, frozen RendererOS-Cache achieves 1.43-1.49x DiT speedup (0.972-0.986 SSIM, 100% Top-5 unseen asset DINOv2 identity) and compounds multiplicatively with TeaCache to 2.90-3.04x DiT speedup (2.19x even on a 25-entity dense crowd)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Universal RendererOS-Cache+ overfit to specific games?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. RendererOS-Cache+ trains one single 90.6 MB checkpoint (0.4% parameters, blocks 0..23 frozen) across 8 diverse 3D worlds while strictly holding out Jade-Duel, Iron-Colossus, and Ember-Den 100% unseen. Scaling from 3 -> 5 (zero genre overlap) -> 8 training worlds monotonically reduces unseen depth-edge and chromatic errors, widening the safe gate 3.14x (3.5 -> 11.0 px) to cut Jade-Duel slots and pre-load time by 46% (13 -> 7 slots, FLK 1.14x) while unlocking pure 4-step 1.67x DiT (FLK 1.01x) on unseen Iron-Colossus and 1.39x DiT (FLK 1.00x) on unseen Ember-Den."
             }
           }
         ]
@@ -117,7 +125,7 @@
       --dark-ink: #f0f4f8;
       --dark-muted: #93a1b2;
       --radius: 10px;
-      --wrap: 1160px;
+      --wrap: 1180px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -142,7 +150,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(247, 246, 242, 0.9);
+      background: rgba(247, 246, 242, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -174,7 +182,7 @@
     }
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 22px;
       align-items: center;
     }
     .nav-links a {
@@ -188,7 +196,7 @@
 
     /* Hero */
     .hero {
-      padding: 68px 0 56px;
+      padding: 64px 0 56px;
       border-bottom: 1px solid var(--border);
     }
     .hero-eyebrow {
@@ -210,31 +218,31 @@
     }
     h1 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(34px, 4.6vw, 54px);
+      font-size: clamp(33px, 4.4vw, 52px);
       font-weight: 700;
-      line-height: 1.08;
+      line-height: 1.09;
       letter-spacing: -0.03em;
-      max-width: 960px;
+      max-width: 980px;
       margin-bottom: 20px;
     }
     .hero-sub {
-      font-size: 18px;
+      font-size: 17.5px;
       line-height: 1.58;
       color: var(--ink-muted);
-      max-width: 820px;
+      max-width: 880px;
       margin-bottom: 28px;
     }
     .cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 38px;
+      gap: 11px;
+      margin-bottom: 36px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 11px 18px;
+      padding: 11px 17px;
       border-radius: 7px;
       font-size: 14px;
       font-weight: 600;
@@ -259,7 +267,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
     .kpi {
       background: var(--surface);
@@ -283,7 +291,7 @@
       margin-top: 6px;
     }
 
-    /* Video frame */
+    /* Video & Figure frame */
     .media-frame {
       background: var(--dark-bg);
       border-radius: 12px;
@@ -295,6 +303,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       padding: 12px 18px;
       background: var(--dark-surface);
       border-bottom: 1px solid var(--dark-border);
@@ -312,7 +322,7 @@
 
     /* Sections */
     section.band {
-      padding: 72px 0;
+      padding: 70px 0;
       border-bottom: 1px solid var(--border);
     }
     section.band-dark {
@@ -332,17 +342,24 @@
     .band-dark .sec-kicker { color: #58a6ff; }
     h2 {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(26px, 3vw, 36px);
+      font-size: clamp(26px, 3vw, 35px);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.15;
       margin-bottom: 14px;
     }
+    h3.sub-h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 28px 0 12px;
+      color: var(--ink);
+    }
     .sec-lead {
       font-size: 16.5px;
       color: var(--ink-muted);
-      max-width: 780px;
-      margin-bottom: 32px;
+      max-width: 840px;
+      margin-bottom: 30px;
     }
     .band-dark .sec-lead { color: var(--dark-muted); }
 
@@ -350,14 +367,14 @@
     .tab-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
+      gap: 7px;
+      margin-bottom: 0;
     }
     .tab-btn {
       font-family: 'Inter', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 7px;
       border: 1px solid var(--dark-border);
       background: var(--dark-surface);
@@ -451,7 +468,9 @@
       padding: 11px 13px;
     }
     .race-col.is-ours { border-color: rgba(10, 126, 164, 0.55); }
+    .race-col.is-fail-col { border-color: rgba(220, 53, 69, 0.55); }
     .race-col.is-done { border-color: #10b981; background: rgba(16, 185, 129, 0.08); }
+    .race-col.is-fail-done { border-color: #ef4444; background: rgba(239, 68, 68, 0.09); }
     .race-col-top {
       display: flex;
       justify-content: space-between;
@@ -478,6 +497,10 @@
       background: rgba(16, 185, 129, 0.2);
       color: #34d399;
     }
+    .race-speed-pill.bad {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+    }
     .race-bar-track {
       height: 8px;
       border-radius: 999px;
@@ -494,6 +517,7 @@
     }
     .race-bar-fill.tf { background: #38bdf8; }
     .race-bar-fill.tr { background: #10b981; }
+    .race-bar-fill.bad { background: #ef4444; }
     .race-col-meta {
       display: flex;
       justify-content: space-between;
@@ -503,6 +527,10 @@
     }
     .race-status-done {
       color: #34d399;
+      font-weight: 700;
+    }
+    .race-status-fail {
+      color: #f87171;
       font-weight: 700;
     }
     .theatre-panel {
@@ -548,7 +576,7 @@
     }
     .metric-chip .v {
       font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       color: #ffffff;
       font-variant-numeric: tabular-nums;
@@ -607,7 +635,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 12.5px;
-      line-height: 1.4;
+      line-height: 1.42;
       font-variant-numeric: tabular-nums;
     }
     th, td {
@@ -639,96 +667,6 @@
     .b-pass { background: var(--pass-soft); color: var(--pass); }
     .b-fail { background: var(--fail-soft); color: var(--fail); }
 
-    /* Interactive Controls */
-    .calc-box {
-      display: grid;
-      grid-template-columns: 1fr 1.25fr;
-      gap: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 26px;
-    }
-    .calc-controls label {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-      margin-top: 16px;
-    }
-    .calc-controls label:first-child { margin-top: 0; }
-    .seg-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .seg-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .seg-btn {
-      flex: 1;
-      min-width: 120px;
-      padding: 10px 12px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .seg-btn.active {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-    .calc-out {
-      background: var(--dark-bg);
-      color: var(--dark-ink);
-      border-radius: 10px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .calc-fps {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 46px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #58a6ff;
-      line-height: 1.05;
-    }
-    .calc-sub {
-      font-size: 13.5px;
-      color: var(--dark-muted);
-      margin-top: 6px;
-      margin-bottom: 18px;
-    }
-    .calc-meta {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      border-top: 1px solid var(--dark-border);
-      padding-top: 16px;
-    }
-    .calc-meta div span {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      color: var(--dark-muted);
-    }
-    .calc-meta div strong {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 18px;
-      color: #ffffff;
-    }
-
     /* Figures Gallery */
     .fig-grid {
       display: grid;
@@ -748,6 +686,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-size: 13.5px;
       font-weight: 600;
     }
@@ -794,7 +734,7 @@
     .copy-btn:hover { background: #262e39; }
 
     /* Technical FAQ (AEO) */
-    .faq-list { display: grid; gap: 12px; margin-bottom: 32px; }
+    .faq-list { display: grid; gap: 12px; margin-bottom: 16px; }
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -811,6 +751,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
     .faq-item summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; color: var(--accent); font-size: 18px; }
     .faq-item[open] summary::after { content: "\2212"; }
@@ -824,7 +765,7 @@
 
     @media (max-width: 960px) {
       .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .theatre-grid, .inv-grid, .calc-box { grid-template-columns: 1fr; }
+      .theatre-grid, .inv-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -833,12 +774,13 @@
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#">CWM-CacheOS <span class="brand-tag">v1 Training-Free</span></a>
+    <a class="brand" href="#">RendererOS-Cache <span class="brand-tag">Zero-Train + Universal Cache+</span></a>
     <nav class="nav-links">
-      <a href="#theatre">Video Demos</a>
-      <a href="#invariants">Invariants</a>
-      <a href="#multizone">Multi-Zone Pool</a>
+      <a href="#theatre">Speed-Race Demos</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#preload">Warmup &amp; Pool</a>
       <a href="#results">Benchmarks</a>
+      <a href="#faq">FAQ</a>
       <a href="#bibtex">BibTeX</a>
     </nav>
   </div>
@@ -850,15 +792,16 @@
     <div class="wrap">
       <div class="hero-eyebrow">
         <span class="dot-live"></span>
-        <span>RESEARCH PREVIEW &amp; DEMOS &nbsp;·&nbsp; TRAINING-FREE (5B &amp; 28B MoE) + 8-WORLD UNIVERSAL CWM-CACHEOS+</span>
+        <span>RESEARCH PREVIEW &amp; DEMOS &nbsp;&middot;&nbsp; 5B CAUSAL AR &middot; 28B MoE &middot; M2R SURFACE-MEMORY &middot; UNIVERSAL RENDEREROS-CACHE+</span>
       </div>
-      <h1>CWM-CacheOS: Game-Engine Tiered DiT Caching for Real-Time Code World Models</h1>
+      <h1>RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models</h1>
       <p class="hero-sub">
-        By <strong>Yichen Gong</strong> &mdash; A game-engine-grade 3-tier FP8 DiT caching operating system (L0 VRAM &harr; L1 Pinned RAM &harr; L2 NVMe) paired with a single 90.6 MB 8-World universal zero-warp feature-space adapter. <em>Paper, source code &amp; universal weights coming soon.</em>
+        By <strong>Yichen Gong</strong> (<a href="https://renderos.dev" style="color:var(--accent);text-decoration:none;font-weight:600;">renderos.dev</a>) &mdash; A three-tier FP8 DiT execution-state caching system (<code>L0 VRAM &harr; L1 Pinned RAM &harr; L2 NVMe</code>) supporting zero-loading-screen <em>&ldquo;faster-as-you-play&rdquo;</em> online warmup, <code>O(1)</code> 3D dynamic destruction invalidation, and a single 90.6 MB 8-world universal zero-warp feature-space adapter. <em>Technical paper, source code &amp; universal weights coming soon.</em>
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#theatre">Watch 3-Way Demos</a>
+        <a class="btn btn-primary" href="#theatre">Watch Speed-Race Demos</a>
         <span class="btn" style="opacity:0.72; cursor:default;">Paper (Coming Soon)</span>
+        <a class="btn" href="https://renderos.dev" target="_blank" rel="noopener">renderos.dev</a>
         <a class="btn" href="https://github.com/YichenBC/cwm-cacheos" target="_blank" rel="noopener">GitHub Repo (Code Soon)</a>
         <a class="btn" href="#results">Benchmarks &amp; Figures</a>
         <a class="btn" href="#bibtex">Cite BibTeX</a>
@@ -867,29 +810,34 @@
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-val">3.55<span>&times;</span></div>
-          <div class="kpi-lbl">Real E2E speedup on EdenLive-5B (30.4 dB, cross-traj zero leakage)</div>
+          <div class="kpi-lbl">E2E speedup on 4-step 5B AR (&minus;72% DiT TFLOPs, 15.1 vs 4.7 FPS / 100 BF16 TFLOPS)</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">3.28<span>&times;</span></div>
-          <div class="kpi-lbl">DiT+VACE speedup on 28B MoE Wan2.2-VACE (+1.85 dB over TeaCache)</div>
+          <div class="kpi-lbl">DiT speedup on 28B MoE Wan2.2-VACE (+0.22&ndash;0.26 SSIM over TeaCache, 0.0 ms DMA stall)</div>
         </div>
         <div class="kpi">
-          <div class="kpi-val">0.0<span> ms</span></div>
-          <div class="kpi-lbl">Async DMA stall on 28B MoE (eliminates 276 GB BF16 VRAM OOM)</div>
+          <div class="kpi-val">3.04<span>&times;</span></div>
+          <div class="kpi-lbl">Orthogonal TeaCache &times; RendererOS-Cache stack on M2R 1K-asset 3D surface-memory CWM</div>
         </div>
         <div class="kpi">
           <div class="kpi-val">0.00<span> dB</span></div>
-          <div class="kpi-lbl">Quality decay across 1,680-frame 7-stage multi-world L2 reload cycles</div>
+          <div class="kpi-lbl">Cyclic decay across 1,680-frame 7-stage multi-world streaming &amp; O(1) 3D destruction</div>
         </div>
+      </div>
+
+      <div class="fig-card" style="margin-bottom: 24px;">
+        <div class="fig-head">Figure 1 &middot; Wall-Clock Speedup Filmstrip, Hardware-Normalized Throughput &amp; Speed&ndash;Fidelity Frontier <span>FPS per 100 BF16 TFLOPS &amp; DiT compute reduction</span></div>
+        <img src="assets/figs/fig1_teaser_fps.svg" alt="Figure 1: Wall-Clock Speedup Filmstrip and Hardware-Normalized Throughput" />
       </div>
 
       <div class="media-frame">
         <div class="media-bar">
-          <span>HERO DEMO &nbsp;|&nbsp; 7-Stage Multi-World Cyclic Streaming (1,680 Real 720p Frames)</span>
-          <span class="media-bar-muted">L0 VRAM &le; 2 (+1 prefetch) &harr; L1 RAM &le; 8 &harr; L2 NVMe Spillover</span>
+          <span>HERO STREAMING AUDIT &nbsp;|&nbsp; 7-Stage Multi-World Cyclic Streaming (1,680 Real 720p Frames, 0.00 dB Cyclic Decay)</span>
+          <span class="media-bar-muted">TieredCachePool: L0 VRAM &le; 2 (+1 prefetch) &harr; L1 Pinned RAM &le; 8 &harr; L2 NVMe Spillover</span>
         </div>
         <video autoplay muted loop playsinline controls preload="metadata">
-          <source src="assets/videos/multizone_cyclic_7stage.mp4" type="video/mp4" />
+          <source src="assets/videos/multizone_cyclic_7stage.mp4?v=4" type="video/mp4" />
         </video>
       </div>
     </div>
@@ -898,19 +846,21 @@
   <!-- INTERACTIVE VIDEO THEATRE -->
   <section id="theatre" class="band band-dark">
     <div class="wrap">
-      <div class="sec-kicker">Verified Speedup &amp; 1:1 Visual Evidence</div>
+      <div class="sec-kicker">Verified Wall-Clock Speedup &amp; 1:1 Visual Evidence</div>
       <h2>Interactive Demo Theatre: Real-Time Speedup Race &amp; 1:1 Quality Sync</h2>
       <p class="sec-lead">
-        Toggle between <strong>Real-Time Speedup Race</strong> (plays each column at its exact measured H20 wall-clock speedup so you can watch Ours finish <strong>1.5&times;&ndash;3.28&times; faster</strong> live) and <strong>1:1 Quality Sync</strong> (frame-locked scrubber to verify pixel-accurate fidelity).
+        Toggle between <strong>Real-Time Speedup Race</strong> (plays each column at its exact measured relative speedup rate so you can watch <code>RendererOS-Cache</code> finish <strong>1.48&times;&ndash;3.28&times; earlier</strong> live) and <strong>1:1 Quality Sync</strong> (frame-locked scrubber across all 7 scenarios including M2R 1K-asset hot-swaps and real 3D wall demolition).
       </p>
 
       <div class="theatre-toolbar">
-        <div class="tab-strip" id="videoTabs" style="margin-bottom: 0;">
-          <button class="tab-btn active" data-key="sokoban">Warehouse-Sokoban &middot; 3.18&times; E2E</button>
-          <button class="tab-btn" data-key="jade">Jade-Duel &middot; 3-Way (&minus;46% Slots)</button>
-          <button class="tab-btn" data-key="iron">Iron-Colossus &middot; 3-Way (1.68&times; DiT)</button>
-          <button class="tab-btn" data-key="ember">Ember-Den &middot; 3-Way (1.67&times;)</button>
-          <button class="tab-btn" data-key="vace28b">28B MoE Wan2.2-VACE &middot; 3.28&times; DiT</button>
+        <div class="tab-strip" id="videoTabs">
+          <button class="tab-btn active" data-key="sokoban">Sokoban &middot; 3.18&times; E2E</button>
+          <button class="tab-btn" data-key="jade">Jade-Duel &middot; &minus;46% Slots</button>
+          <button class="tab-btn" data-key="iron">Iron-Colossus &middot; 1.67&times; DiT</button>
+          <button class="tab-btn" data-key="ember">Ember-Den &middot; FLK 1.00&times;</button>
+          <button class="tab-btn" data-key="vace28b">28B MoE VACE &middot; 3.28&times;</button>
+          <button class="tab-btn" data-key="m2r">M2R Surface-Mem &middot; 3.04&times; Stack</button>
+          <button class="tab-btn" data-key="destruction">3D Destruction &middot; O(1) Dirty-Bit</button>
         </div>
         <div class="mode-switch" id="modeSwitch">
           <button class="mode-btn active" data-mode="race">&#9889; Real-Time Speedup Race</button>
@@ -921,7 +871,7 @@
       <div class="theatre-grid">
         <div class="media-frame">
           <div class="media-bar">
-            <span id="theatreTitle">Warehouse-Sokoban (Fixed Isometric) &middot; Baseline vs Ours Training-Free (3.18&times;)</span>
+            <span id="theatreTitle">Warehouse-Sokoban (Fixed Isometric) &middot; Baseline vs RendererOS-Cache (3.18&times; E2E)</span>
             <div class="race-actions">
               <span class="media-bar-muted" id="theatreLayout">Real-Time Speedup Race</span>
               <button class="race-ctrl-btn" id="raceRestartBtn">&#8635; Restart Race</button>
@@ -939,7 +889,7 @@
 
           <!-- Mode 2: 1:1 Frame-Locked Quality Sync Video -->
           <video id="theatreVideo" style="display:none;" muted loop playsinline controls preload="metadata">
-            <source id="theatreSrc" src="assets/videos/demo_sokoban_2way.mp4?v=3" type="video/mp4" />
+            <source id="theatreSrc" src="assets/videos/demo_sokoban_2way.mp4?v=4" type="video/mp4" />
           </video>
         </div>
 
@@ -947,7 +897,7 @@
           <div>
             <h3 id="panelHeading">3.18&times; E2E Zero-Leakage Cross-Trajectory Reuse (0 px Shift)</h3>
             <p id="panelDesc" style="margin-bottom: 0;">
-              Baked on an unseen autopilot trajectory, persisted to L2 Disk, and evaluated on a completely different player trajectory with moved crates and fresh seed.
+              Baked on an unseen autopilot trajectory, persisted to L2 NVMe, and evaluated on a completely different player trajectory with moved crates and fresh seed.
             </p>
           </div>
           <div class="metric-list" id="panelMetrics"></div>
@@ -956,120 +906,160 @@
     </div>
   </section>
 
-  <!-- 4 PHYSICAL INVARIANTS -->
-  <section id="invariants" class="band">
+  <!-- ARCHITECTURE & 4 DESIGN PRINCIPLES -->
+  <section id="architecture" class="band">
     <div class="wrap">
-      <div class="sec-kicker">First-Principles Method</div>
-      <h2>Four Physical Invariants of Causal DiT Caches</h2>
+      <div class="sec-kicker">System Architecture &amp; Method</div>
+      <h2>End-to-End Architecture &amp; Core Design Principles</h2>
       <p class="sec-lead">
-        Naive RGB/VAE caching suffers ~820 ms re-encoding slowdown and putty collapse; pure-video step-skipping (TeaCache, TaylorSeer) breaks under 4-step distilled curvature. CWM-CacheOS caches early-layer DiT execution state governed by four exact invariants.
+        Instead of skipping denoising steps under steep 4-step rectified-flow curvature, <code>RendererOS-Cache</code> exploits exact <code>&lt;0.1 ms</code> 3D engine telemetry to reuse the first 80% of DiT layers on static background tokens across revisited 3D viewpoints while running all denoising steps densely on dynamic actors, combat VFX, and the final 20% full-frame refinement layers.
       </p>
+
+      <div class="fig-card" style="margin-bottom: 24px;">
+        <div class="fig-head">Figure 2 &middot; End-to-End Architecture Overview of RendererOS-Cache &amp; RendererOS-Cache+ <span>3D telemetry gate, Layer-K feature gather &amp; 3-tier FP8 TieredCachePool</span></div>
+        <img src="assets/figs/fig2_architecture_overview.svg" alt="Figure 2: End-to-End Architecture Overview" />
+      </div>
 
       <div class="inv-grid">
         <div class="card">
-          <div class="card-num">INVARIANT 01</div>
-          <h3>Dual-Side Noise-Coupling (Forward + Scheduler)</h3>
-          <p>Static tokens remain bit-locked to the Pose Slot's noise trajectory both entering the DiT forward pass and entering the Euler/SDE scheduler step. Skipping scheduler coupling under a fresh seed leaves &radic;2&times; confetti noise (12.91 dB on 28B MoE); enforcing it restores 21.37 dB (+8.46 dB).</p>
-          <div class="mono-formula">x_static(s) = x_slot(s)  [before DiT AND before Scheduler.step]</div>
+          <div class="card-num">PRINCIPLE 01</div>
+          <h3>Dual-Side Noise-Coupling (Forward + Euler/SDE)</h3>
+          <p>Static tokens remain coupled to their cached Pose Slot&rsquo;s noise trajectory both entering the DiT forward pass and inside the Euler/SDE update step. Omitting scheduler-side coupling under fresh random seeds leaves &radic;2&times; noise residuals (12.91 dB on 28B MoE); enforcing both sides restores 21.37 dB (<strong>+8.46 dB</strong>).</p>
+          <div class="mono-formula">x_static(s) = x_slot(s)  [prior to DiT forward AND inside Scheduler.step]</div>
         </div>
 
         <div class="card">
-          <div class="card-num">INVARIANT 02</div>
-          <h3>Sub-Token Zero-Shear Law (&Delta;u &le; 3.5 px)</h3>
-          <p>Exact 3D Z-buffer reprojection gates every static-background reuse. Late full-frame blocks (last 20%) absorb micro-shifts &le; 3.5 px (&lt; 0.11 DiT patch) with 0.0 px visible pillar shear; shifts &ge; 5.1 px split vertical edges along the dirty mask boundary.</p>
-          <div class="mono-formula">P95_bg || &Pi;_s(T_s^-1 T_c &Pi;_c^-1(p, D_c)) - p ||_2 &le; 3.5 px</div>
+          <div class="card-num">PRINCIPLE 02</div>
+          <h3>Sub-Token Zero-Shear (&le; 3.5 px) &amp; Full FP8 Static-KV</h3>
+          <p>Because each video DiT patch covers <code>32&times;32</code> RGB pixels, unwarped reuse is gated strictly by exact 3D Z-buffer reprojection (&le; 3.5 px) to prevent vertical architectural splitting, while passing cached FP8 static K/V context to active dynamic queries in early blocks eliminates boundary seams (<strong>+4.0&ndash;5.6 dB</strong> BG PSNR on M2R).</p>
+          <div class="mono-formula">P95_bg || &Pi;_s(T_s^-1 T_t &Pi;_t^-1(p, D_t)) - p ||_2 &le; 3.5 px</div>
         </div>
 
         <div class="card">
-          <div class="card-num">INVARIANT 03</div>
-          <h3>Universal 3D Depth-Diff &amp; VFX Dirty Union</h3>
-          <p>Single-frame motion masks miss previously moved stationary geometry across trajectories and billboard combat VFX. Unioning dynamic meshes, THREE.Sprite primitives, and 3D depth deltas (&gt; 3%) guarantees zero crate ghosting and crisp combat VFX.</p>
-          <div class="mono-formula">D = dilate(dyn_cur | dyn_slot | VFX_sprite) | dilate(|D_cur - D_slot| &gt; 3%)</div>
+          <div class="card-num">PRINCIPLE 03</div>
+          <h3>Zero-Warp Layer-K Depth-Aware Alignment (Cache+)</h3>
+          <p>Directly warping entangled <code>32&times;32&times;4</code> 3D-VAE <code>x0</code> latents via <code>grid_sample</code> across depth edges creates rainbow chromatic halos (<code>DE_CH99 = 33.5</code>). <code>RendererOS-Cache+</code> aligns features strictly in Layer-24 hidden space via a depth-gated <code>3&times;3</code> gather + Rank-32 LoRA (<code>90.6 MB</code>), widening the safe gate <strong>3.14&times; (to &le; 11.0 px)</strong> zero-shot.</p>
+          <div class="mono-formula">&kappa;(Z_i, Z_j) = exp(&minus;(|Z_j &minus; Z_i| / (0.06 Z_i))^2)  &rArr;  0 halo bleed</div>
         </div>
 
         <div class="card">
-          <div class="card-num">INVARIANT 04</div>
-          <h3>Exact Dense t=0 KV Commit (Zero-Jump Law)</h3>
-          <p>Any shortcut on the autoregressive KV-cache commit—whether noisy <code>t=625</code> reuse (<code>FLK 2.80&times;</code>) or <code>2&times;2</code> spatial-strided approximation (<code>FLK 2.13&ndash;2.93&times;</code>)—corrupts causal history and causes visible 12-frame chunk jumps. Keeping KV commit exact, noise-free, and dense (<code>t=0</code>) locks worst-tile flicker to <code>0.98&times;&ndash;1.08&times;</code>.</p>
-          <div class="mono-formula">commit(x0, t = 0) = EXACT DENSE  &rArr;  WORST_TILE_FLK = 1.00&times;&ndash;1.08&times;</div>
+          <div class="card-num">PRINCIPLE 04</div>
+          <h3>Exact Dense t=0 KV Commit &amp; O(1) Dirty-Bit Flush</h3>
+          <p>Preserving exact dense <code>t=0</code> causal KV commit locks temporal stability at <code>0.98&ndash;1.14&times;</code>. When static walls or pillars are demolished mid-episode, checking the 3D engine&rsquo;s 64-bit <code>geo_ver</code> tag in <strong>0.0015 ms</strong> (paired with a 3-chunk causal-KV flush cooldown on sliding-window AR backbones) eliminates phantom ghosts cleanly.</p>
+          <div class="mono-formula">slot.geo_ver != engine.geo_ver  &rArr;  O(1) invalidate + 3-chunk KV cooldown</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- MULTI-ZONE POOL & PRELOAD TIMING -->
-  <section id="multizone" class="band">
+  <!-- FASTER AS YOU PLAY, PER-GAME NVME PRELOAD & 7-STAGE CYCLIC POOL -->
+  <section id="preload" class="band">
     <div class="wrap">
-      <div class="sec-kicker">Systems Architecture &amp; Preload Telemetry</div>
-      <h2>3-Tier FP8 Memory Pool &amp; Measured Preload Latency</h2>
+      <div class="sec-kicker">Online Progressive Warmup &amp; Tiered Memory Telemetry</div>
+      <h2>&ldquo;Faster As You Play&rdquo; (0s Load Screen), Per-Game NVMe Pre-Load &amp; Cyclic Pool</h2>
       <p class="sec-lead">
-        Modeled after AAA game-engine virtual texturing, <code>CacheOSPool</code> isolates world sectors by <code>zone_id</code> and cascades FP8 Pose Slots (1.94 GB/slot, 0.00 dB loss vs BF16) seamlessly across L0 Hot VRAM, L1 Pinned CPU RAM, and L2 NVMe Disk.
+        Modeled after virtual texturing in modern game engines, <code>TieredCachePool</code> isolates world sectors by <code>zone_id</code> and streams FP8 Pose Slots (<code>1.94 GB/slot</code>, <code>0.00 dB</code> loss vs BF16) across <code>L0 Hot VRAM &harr; L1 Pinned CPU RAM &harr; L2 NVMe Disk</code>. Players can jump in immediately with <strong>0 seconds of loading screen</strong> or pre-load persisted levels from NVMe in seconds.
       </p>
 
-      <div class="table-wrap" style="margin-bottom: 28px;">
+      <div class="table-wrap" style="margin-bottom: 26px;">
         <table>
           <thead>
             <tr>
-              <th>Memory Tier / Preload Event</th>
-              <th>Measured Latency (1.94 GB FP8 Slot)</th>
-              <th>13-Slot Arena (25.2 GB)</th>
-              <th>System Behavior &amp; Optimization Ceiling</th>
+              <th>World / Deployment Mode</th>
+              <th class="num">Pose Slots</th>
+              <th class="num">FP8 Pool Size</th>
+              <th>Online Progressive Warmup (0s Load Screen)</th>
+              <th class="num">Offline NVMe Pre-Load</th>
+              <th class="num">In-Game L1&rarr;L0 Swap</th>
+              <th class="num">Steady Speedup</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>Online Cold Bake (No Pre-Load)</strong></td>
-              <td>Zone A: 900.4 ms/chunk (<strong>2.63&times;</strong> on Visit 1)</td>
-              <td>2434 vs 2361 ms (<strong>+3.0%</strong> bake overhead)</td>
-              <td>Zero loading screen; slots bake on-the-fly during exploration</td>
-            </tr>
             <tr class="row-hl">
-              <td><strong>L2 Local NVMe Auto-Reload (L2 &rarr; L0)</strong></td>
-              <td><strong>0.82 &ndash; 0.94 s / slot</strong> (~2.2 GB/s PyTorch)</td>
-              <td><strong>10.06 s</strong> total (774 ms/slot local NVMe)</td>
-              <td>Raw <code>mmap</code>/<code>safetensors</code> on Gen4/5 NVMe (7&ndash;14 GB/s) &rarr; <strong>~0.15&ndash;0.28 s/slot</strong></td>
+              <td><strong>Warehouse-Sokoban</strong> (Zero-Training)</td>
+              <td class="num">1</td>
+              <td class="num">1.9 GB</td>
+              <td>0 s wait &mdash; Visit 1 already averages <strong>2.63&times; E2E</strong></td>
+              <td class="num"><strong>0.82 &ndash; 0.94 s</strong></td>
+              <td class="num">0.0 ms (resident)</td>
+              <td class="num"><strong>3.18 &ndash; 3.55&times; E2E</strong></td>
             </tr>
             <tr>
-              <td><strong>L2 Remote NFS Level-Bake Reload</strong></td>
-              <td>2.35 s (1 slot)</td>
-              <td>31.05 s (13 slots)</td>
-              <td>Persisted cross-session via <code>save_level_cache()</code></td>
+              <td><strong>Jade-Duel</strong> (Zero-Training, &le;3.5 px)</td>
+              <td class="num">13</td>
+              <td class="num">25.2 GB</td>
+              <td>0 s wait &mdash; climbs 1.00&times; &rarr; 2.31&times; over ~25 s arena play (+3.0% bake cost)</td>
+              <td class="num">10.06 s (<em>2&ndash;3 s w/ mmap*</em>)</td>
+              <td class="num">0.0 &ndash; 3.1 ms async</td>
+              <td class="num"><strong>2.31&times; E2E</strong></td>
             </tr>
             <tr class="row-hl">
-              <td><strong>L1 Pinned RAM &rarr; L0 VRAM DMA</strong></td>
-              <td>34&ndash;44 ms sync &rarr; <strong>0.0 &ndash; 3.1 ms</strong> w/ SE(3) prefetch</td>
-              <td><strong>0.0 ms</strong> stall on 28B MoE (double-buffered)</td>
-              <td>Hidden behind active DiT compute on dedicated CUDA Copy Stream</td>
+              <td><strong>Jade-Duel</strong> (<strong>RendererOS-Cache+</strong>, &le;11.0 px)</td>
+              <td class="num"><strong>7 (&minus;46%)</strong></td>
+              <td class="num"><strong>13.6 GB</strong></td>
+              <td><strong>0 s wait &mdash; reaches 100% cache hit in ~13 s exploration</strong></td>
+              <td class="num"><strong>~5.4 s (<em>1&ndash;2 s w/ mmap*</em>)</strong></td>
+              <td class="num"><strong>0.0 &ndash; 3.1 ms async</strong></td>
+              <td class="num"><strong>1.48&times; Pure 4S DiT</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Iron-Colossus</strong> (<strong>RendererOS-Cache+</strong>, &le;7.5 px)</td>
+              <td class="num">14</td>
+              <td class="num">27.2 GB</td>
+              <td>0 s wait &mdash; progressive online warmup during free 6-DoF play</td>
+              <td class="num">~10.8 s (<em>2&ndash;3 s w/ mmap*</em>)</td>
+              <td class="num">0.0 &ndash; 3.1 ms async</td>
+              <td class="num"><strong>1.67&times; Pure 4S DiT</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Ember-Den</strong> (<strong>RendererOS-Cache+</strong>, &le;7.5 px)</td>
+              <td class="num">15</td>
+              <td class="num">29.1 GB</td>
+              <td>0 s wait &mdash; progressive online warmup during 1st-person cavern play</td>
+              <td class="num">~11.6 s (<em>2&ndash;3 s w/ mmap*</em>)</td>
+              <td class="num">0.0 &ndash; 3.1 ms async</td>
+              <td class="num"><strong>1.39&times; Pure 4S DiT</strong></td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <div class="table-wrap">
+      <div class="table-wrap" style="margin-bottom: 26px;">
         <table>
           <thead>
             <tr>
-              <th>7-Stage Cyclic Stress Test (1,680f)</th>
+              <th>7-Stage Cyclic World-Streaming Stress Test (1,680f)</th>
               <th>World Sector</th>
-              <th>E2E ms / 12f</th>
-              <th>E2E Speedup</th>
-              <th>PSNR / SSIM</th>
-              <th>Pool End (L0/L1/L2)</th>
-              <th>L2 Disk Reloads</th>
-              <th>Peak GPU VRAM</th>
-              <th>1:1 QC</th>
+              <th class="num">E2E Speedup</th>
+              <th class="num">Norm. FPS / 100 TFLOPS</th>
+              <th class="num">PSNR / SSIM</th>
+              <th class="num">Pool End (L0/L1/L2)</th>
+              <th class="num">L2 NVMe Reload</th>
+              <th class="num">Peak GPU VRAM</th>
+              <th class="num">1:1 QC</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td>S1 &middot; Cold Load</td><td>Zone A (Sokoban)</td><td>900.4 ms</td><td>2.63&times;</td><td>99.0 dB / 1.000</td><td>1 / 0 / 0</td><td>0</td><td>30.7 GB</td><td><span class="badge b-pass">REF</span></td></tr>
-            <tr><td>S2 &middot; Load New Sector</td><td>Zone B (Jade-Duel 13p)</td><td>2434.4 ms</td><td>0.97&times;</td><td>29.29 dB / 0.934</td><td>3 / 7 / 4</td><td>0 (4 spilled)</td><td>35.5 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
-            <tr class="row-hl"><td>S3 &middot; Return Old World (V2)</td><td>Zone A (Unseen Moves)</td><td><strong>667.1 ms</strong></td><td><strong>3.55&times;</strong></td><td><strong>30.17 dB / 0.940</strong></td><td>2 / 8 / 4</td><td>1 (0.94 s)</td><td>35.5 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
-            <tr class="row-hl"><td>S4 &middot; Return New Sector (V2)</td><td>Zone B (Fresh Seed)</td><td><strong>831.9 ms</strong></td><td><strong>2.84&times;</strong></td><td><strong>25.67 dB / 0.891</strong></td><td>3 / 7 / 4</td><td>13 (10.1 s)</td><td>35.5 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
-            <tr><td>S5 &middot; Load 3rd Sector</td><td>Zone C (Colossus 6-DoF)</td><td>1274.3 ms</td><td>1.85&times;</td><td>16.12 dB / Sharp 15.0</td><td>2 / 8 / 7</td><td>0 (0% leak)</td><td>34.1 GB</td><td><span class="badge b-pass">PASS</span></td></tr>
-            <tr class="row-hl"><td>S6 &middot; 2nd Return Old World (V3)</td><td>Zone A (Fresh Seed)</td><td><strong>666.7 ms</strong></td><td><strong>3.55&times;</strong></td><td><strong>30.35 dB / 0.944</strong></td><td>2 / 8 / 7</td><td>1 (0.82 s)</td><td>32.1 GB</td><td><span class="badge b-pass">0 DECAY</span></td></tr>
-            <tr class="row-hl"><td>S7 &middot; 2nd Return New Sector (V3)</td><td>Zone B (Fresh Seed)</td><td><strong>827.9 ms</strong></td><td><strong>2.85&times;</strong></td><td><strong>25.51 dB / 0.889</strong></td><td>3 / 7 / 7</td><td>13</td><td>35.5 GB</td><td><span class="badge b-pass">0 DECAY</span></td></tr>
+            <tr><td>S1 &middot; Cold Online Bake</td><td>Zone A (Sokoban)</td><td class="num">2.63&times;</td><td class="num">11.2</td><td class="num">99.0 dB / 1.000</td><td class="num">1 / 0 / 0</td><td class="num">0</td><td class="num">30.7 GB</td><td class="num"><span class="badge b-pass">REF</span></td></tr>
+            <tr><td>S2 &middot; Enter New Sector</td><td>Zone B (Jade-Duel 13sl)</td><td class="num">0.97&times; (+3% bake)</td><td class="num">4.2</td><td class="num">29.29 dB / 0.934</td><td class="num">3 / 7 / 4</td><td class="num">0 (4 spilled)</td><td class="num">35.5 GB</td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td>S3 &middot; Return Old World (V2)</td><td>Zone A (Unseen Moves)</td><td class="num"><strong>3.55&times;</strong></td><td class="num"><strong>15.1</strong></td><td class="num"><strong>30.17 dB / 0.940</strong></td><td class="num">2 / 8 / 4</td><td class="num">1 slot (0.94 s)</td><td class="num">35.5 GB</td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td>S4 &middot; Return New Sector (V2)</td><td>Zone B (Fresh Seed)</td><td class="num"><strong>2.84&times;</strong></td><td class="num"><strong>12.1</strong></td><td class="num"><strong>25.67 dB / 0.891</strong></td><td class="num">3 / 7 / 4</td><td class="num">13 slots (10.1 s)</td><td class="num">35.5 GB</td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr><td>S5 &middot; Enter 3rd Sector</td><td>Zone C (Colossus 6-DoF)</td><td class="num">1.85&times;</td><td class="num">7.9</td><td class="num">Sharpness 15.0</td><td class="num">2 / 8 / 7</td><td class="num">0 (0% leak)</td><td class="num">34.1 GB</td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td>S6 &middot; 2nd Return Old World (V3)</td><td>Zone A (Fresh Seed)</td><td class="num"><strong>3.55&times;</strong></td><td class="num"><strong>15.1</strong></td><td class="num"><strong>30.35 dB / 0.944</strong></td><td class="num">2 / 8 / 7</td><td class="num">1 slot (0.82 s)</td><td class="num">32.1 GB</td><td class="num"><span class="badge b-pass">0 DECAY</span></td></tr>
+            <tr class="row-hl"><td>S7 &middot; 2nd Return New Sector (V3)</td><td>Zone B (Fresh Seed)</td><td class="num"><strong>2.85&times;</strong></td><td class="num"><strong>12.2</strong></td><td class="num"><strong>25.51 dB / 0.889</strong></td><td class="num">3 / 7 / 7</td><td class="num">13 slots</td><td class="num">35.5 GB</td><td class="num"><span class="badge b-pass">0 DECAY</span></td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-card">
+          <div class="fig-head">Figure 6 &middot; Progressive &ldquo;Faster As You Play&rdquo; Warmup Curve &amp; 7-Stage Multi-World Cyclic Streaming <span>0s load screen warmup + 1,680 frames with 0.00 dB cyclic decay</span></div>
+          <img src="assets/figs/fig6_warmup_and_cyclic.svg" alt="Figure 6: Progressive Online Warmup and 7-Stage Cyclic Streaming" loading="lazy" />
+        </div>
+        <div class="fig-card">
+          <div class="fig-head">Figure 5 &middot; 3-Tier FP8 Memory Compression &amp; Zero-Stall Double-Buffered Async DMA <span>95 GB &amp; 276 GB VRAM ceilings compressed beneath an 80 GB single-GPU envelope</span></div>
+          <img src="assets/figs/fig5_memory_and_latency.svg" alt="Figure 5: 3-Tier FP8 Memory Compression and Latency Breakdown" loading="lazy" />
+        </div>
       </div>
     </div>
   </section>
@@ -1077,12 +1067,13 @@
   <!-- QUANTITATIVE BENCHMARKS & FIGURES -->
   <section id="results" class="band">
     <div class="wrap">
-      <div class="sec-kicker">Quantitative Evaluation</div>
-      <h2>Baselines, Cross-Architecture Proof &amp; Figures</h2>
+      <div class="sec-kicker">Quantitative Evaluation Across Three CWM Backbones</div>
+      <h2>Baselines, M2R Synergy, 3D Dynamic Destruction &amp; Zero-Shot Scaling</h2>
       <p class="sec-lead">
-        Benchmarked against TeaCache (CVPR'25), TaylorSeer (ICCV'25), CtrlCache (2026), Blind DeepCache, and Draft Forcing across 4 native EdenLive-5B worlds plus 28B Dual-Expert MoE Wan2.2-VACE-Fun-A14B.
+        All timings are measured on a single datacenter GPU and reported hardware-agnostically in <strong>relative wall-clock speedup</strong>, <strong>DiT TFLOPs reduction</strong>, and <strong>720p throughput normalized per 100 BF16 TFLOPS</strong> across 5B Causal AR, 28B Dual-Expert MoE (<code>Wan2.2-VACE-A14B</code>), and 14-step M2R Surface-Memory CWMs.
       </p>
 
+      <h3 class="sub-h3" style="margin-top:0;">1. Zero-Training RendererOS-Cache vs. External Diffusion Caches (5B AR &amp; 28B MoE)</h3>
       <div class="table-wrap" style="margin-bottom: 28px;">
         <table>
           <thead>
@@ -1090,6 +1081,7 @@
               <th>Backbone &amp; World</th>
               <th>Method</th>
               <th class="num">DiT / E2E Gain</th>
+              <th class="num">Norm. FPS / 100 TFLOPS</th>
               <th class="num">PSNR (dB)</th>
               <th class="num">SSIM</th>
               <th class="num">CLIP / DINOv2</th>
@@ -1097,72 +1089,112 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>TeaCache (CVPR'25)</td><td class="num">1.74&times; / 1.67&times;</td><td class="num">24.07</td><td class="num">0.931</td><td class="num">0.958 / 0.993</td><td class="num"><span class="badge b-fail">FAIL (BLUR)</span></td></tr>
-            <tr><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>TaylorSeer 3/4 (ICCV'25)</td><td class="num">1.33&times; / 1.29&times;</td><td class="num">16.34</td><td class="num">0.376</td><td class="num">0.636 / 0.590</td><td class="num"><span class="badge b-fail">FAIL (STROBE)</span></td></tr>
-            <tr><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>CtrlCache (Action-Only)</td><td class="num">1.33&times; / 1.25&times;</td><td class="num">32.39</td><td class="num">0.973</td><td class="num">Sharp 8.72 (&minus;7%)</td><td class="num"><span class="badge b-fail">FAIL (BLUR)</span></td></tr>
-            <tr class="row-hl"><td>EdenLive-5B &middot; Sokoban (X-Traj)</td><td>CWM-CacheOS (Ours)</td><td class="num"><strong>3.63&times; / 3.18&times;</strong></td><td class="num"><strong>32.06</strong></td><td class="num"><strong>0.965</strong></td><td class="num"><strong>0.976 / 0.991</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
-            <tr><td>EdenLive-5B &middot; Jade-Duel (13-Slot)</td><td>Blind DeepCache (2D Diff)</td><td class="num">1.88&times; / 1.72&times;</td><td class="num">18.49</td><td class="num">0.585</td><td class="num">0.962 / 0.988</td><td class="num"><span class="badge b-fail">FAIL (SHEAR)</span></td></tr>
-            <tr><td>EdenLive-5B &middot; Jade-Duel (13-Slot)</td><td>CtrlCache (Action-Only)</td><td class="num">1.33&times; / 1.25&times;</td><td class="num">25.39</td><td class="num">0.837</td><td class="num">Sharp 9.52 (&minus;9%)</td><td class="num"><span class="badge b-fail">FAIL (VFX LOST)</span></td></tr>
-            <tr class="row-hl"><td>EdenLive-5B &middot; Jade-Duel (13-Slot)</td><td>CWM-CacheOS (Ours, Fresh Seed)</td><td class="num"><strong>2.52&times; / 2.31&times;</strong></td><td class="num"><strong>26.79</strong></td><td class="num"><strong>0.925</strong></td><td class="num"><strong>0.962 / 0.981</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
-            <tr class="row-hl"><td>EdenLive-5B &middot; Colossus / Ember-Den</td><td>CWM-CacheOS+ v6 (Single 8-World, 4S)</td><td class="num"><strong>1.39&ndash;1.67&times; / 1.15&ndash;1.31&times;</strong></td><td class="num">DE_MAE 1.85&ndash;2.43</td><td class="num">FLK 1.00&ndash;1.01&times;</td><td class="num"><strong>Chroma 7.0&ndash;8.5</strong></td><td class="num"><span class="badge b-pass">PASS (0 JUMP)</span></td></tr>
-            <tr><td>Wan2.2-VACE-A14B (28B) &middot; Sokoban</td><td>Official DiffSynth TeaCache</td><td class="num">1.92&times; / 1.72&times;</td><td class="num">21.93</td><td class="num">0.624</td><td class="num">0.789 / 0.873</td><td class="num"><span class="badge b-fail">FAIL (HAZE)</span></td></tr>
-            <tr class="row-hl"><td>Wan2.2-VACE-A14B (28B) &middot; Sokoban</td><td>CWM-CacheOS (Ours, 0ms DMA)</td><td class="num"><strong>3.28&times; / 2.34&times;</strong></td><td class="num"><strong>23.78</strong></td><td class="num"><strong>0.841</strong></td><td class="num"><strong>0.916 / 0.875</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
-            <tr><td>Wan2.2-VACE-A14B (28B) &middot; Jade-Duel</td><td>Official DiffSynth TeaCache</td><td class="num">1.93&times; / 1.63&times;</td><td class="num">19.43</td><td class="num">0.623</td><td class="num">0.879 / 0.908</td><td class="num"><span class="badge b-fail">FAIL (VFX BLUR)</span></td></tr>
-            <tr class="row-hl"><td>Wan2.2-VACE-A14B (28B) &middot; Jade-Duel</td><td>CWM-CacheOS (Ours, Fresh Seed)</td><td class="num"><strong>2.36&times; / 1.78&times;</strong></td><td class="num"><strong>21.37</strong></td><td class="num"><strong>0.881</strong></td><td class="num"><strong>0.932 / 0.950</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr><td>5B Causal AR &middot; Sokoban (X-Traj)</td><td>TeaCache (CVPR'25)</td><td class="num">1.74&times; / 1.67&times;</td><td class="num">7.9</td><td class="num">24.07</td><td class="num">0.931</td><td class="num">0.958 / 0.993</td><td class="num"><span class="badge b-fail">FAIL (BLUR)</span></td></tr>
+            <tr><td>5B Causal AR &middot; Sokoban (X-Traj)</td><td>TaylorSeer 3/4 (ICCV'25)</td><td class="num">1.33&times; / 1.29&times;</td><td class="num">6.1</td><td class="num">16.34</td><td class="num">0.376</td><td class="num">0.636 / 0.590</td><td class="num"><span class="badge b-fail">FAIL (STROBE)</span></td></tr>
+            <tr><td>5B Causal AR &middot; Sokoban (X-Traj)</td><td>CtrlCache (Action-Only)</td><td class="num">1.33&times; / 1.25&times;</td><td class="num">5.9</td><td class="num">32.39</td><td class="num">0.973</td><td class="num">Sharp &minus;7%</td><td class="num"><span class="badge b-fail">FAIL (BLUR)</span></td></tr>
+            <tr class="row-hl"><td>5B Causal AR &middot; Sokoban (X-Traj)</td><td><strong>RendererOS-Cache (Ours, 1-Slot FP8)</strong></td><td class="num"><strong>3.63&times; / 3.18&times;</strong></td><td class="num"><strong>4.7 &rarr; 15.1 (&minus;72% TF)</strong></td><td class="num"><strong>32.06</strong></td><td class="num"><strong>0.965</strong></td><td class="num"><strong>0.976 / 0.991</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr><td>5B Causal AR &middot; Jade-Duel (13-Slot)</td><td>Blind DeepCache (2D Diff)</td><td class="num">1.88&times; / 1.72&times;</td><td class="num">7.4</td><td class="num">18.49</td><td class="num">0.585</td><td class="num">0.962 / 0.988</td><td class="num"><span class="badge b-fail">FAIL (SHEAR)</span></td></tr>
+            <tr><td>5B Causal AR &middot; Jade-Duel (13-Slot)</td><td>CtrlCache (Action-Only)</td><td class="num">1.33&times; / 1.25&times;</td><td class="num">5.4</td><td class="num">25.39</td><td class="num">0.837</td><td class="num">Sharp &minus;9%</td><td class="num"><span class="badge b-fail">FAIL (VFX LOST)</span></td></tr>
+            <tr class="row-hl"><td>5B Causal AR &middot; Jade-Duel (13-Slot)</td><td><strong>RendererOS-Cache (Ours, Fresh Seed)</strong></td><td class="num"><strong>2.52&times; / 2.31&times;</strong></td><td class="num"><strong>4.3 &rarr; 9.9 (&minus;60% TF)</strong></td><td class="num"><strong>26.79</strong></td><td class="num"><strong>0.925</strong></td><td class="num"><strong>0.962 / 0.981</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr><td>28B MoE Wan2.2-VACE &middot; Sokoban</td><td>Official DiffSynth TeaCache</td><td class="num">1.92&times; / 1.72&times;</td><td class="num">&minus;48% DiT TF</td><td class="num">21.93</td><td class="num">0.624</td><td class="num">0.789 / 0.873</td><td class="num"><span class="badge b-fail">FAIL (HAZE)</span></td></tr>
+            <tr class="row-hl"><td>28B MoE Wan2.2-VACE &middot; Sokoban</td><td><strong>RendererOS-Cache (Ours, 0.0 ms DMA)</strong></td><td class="num"><strong>3.28&times; / 2.34&times;</strong></td><td class="num"><strong>&minus;70% DiT TF</strong></td><td class="num"><strong>23.78</strong></td><td class="num"><strong>0.841</strong></td><td class="num"><strong>0.916 / 0.875</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+            <tr><td>28B MoE Wan2.2-VACE &middot; Jade-Duel</td><td>Official DiffSynth TeaCache</td><td class="num">1.93&times; / 1.63&times;</td><td class="num">&minus;48% DiT TF</td><td class="num">19.43</td><td class="num">0.623</td><td class="num">0.879 / 0.908</td><td class="num"><span class="badge b-fail">FAIL (VFX BLUR)</span></td></tr>
+            <tr class="row-hl"><td>28B MoE Wan2.2-VACE &middot; Jade-Duel</td><td><strong>RendererOS-Cache (Ours, Fresh Seed)</strong></td><td class="num"><strong>2.36&times; / 1.78&times;</strong></td><td class="num"><strong>&minus;58% DiT TF</strong></td><td class="num"><strong>21.37</strong></td><td class="num"><strong>0.881</strong></td><td class="num"><strong>0.932 / 0.950</strong></td><td class="num"><span class="badge b-pass">STRICT PASS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h3">2. Third-Backbone M2R Surface-Memory Synergy &amp; Real 3D Dynamic Structural Destruction</h3>
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Backbone &amp; Scenario</th>
+              <th>Method / Invalidation Policy</th>
+              <th class="num">DiT Speedup</th>
+              <th class="num">Full SSIM</th>
+              <th class="num">BG / Destroyed-ROI PSNR</th>
+              <th>Identity / Structural Verification</th>
+              <th class="num">Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-hl"><td><strong>M2R-5B</strong> &middot; 4-Entity Unseen Hot-Swap (1K Vault)</td><td><strong>RendererOS-Cache</strong> (Full FP8 Static-KV)</td><td class="num"><strong>1.43 &ndash; 1.49&times;</strong></td><td class="num"><strong>0.972 &ndash; 0.974</strong></td><td class="num"><strong>29.71 &ndash; 32.74 dB (BG)</strong></td><td>1K-asset unseen DINOv2 Top-1 50&ndash;85%, Top-5 <strong>100%</strong></td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td><strong>M2R-5B</strong> &middot; 4-Entity Unseen Hot-Swap (1K Vault)</td><td><strong>TeaCache &times; RendererOS-Cache Stack</strong></td><td class="num"><strong>2.90 &ndash; 3.04&times;</strong></td><td class="num"><strong>0.971</strong></td><td class="num"><strong>30.12 &ndash; 33.08 dB (BG)</strong></td><td>Multiplicative stacking; 0 tile-grout seam; Top-5 <strong>100%</strong></td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr class="row-hl"><td><strong>M2R-5B</strong> &middot; 25-Entity Crowd (70% Viewport)</td><td><strong>TeaCache &times; RendererOS-Cache Stack</strong></td><td class="num"><strong>2.19&times;</strong></td><td class="num"><strong>0.985</strong></td><td class="num"><strong>30.93 dB (BG)</strong></td><td>Holds &gt;2.1&times; speedup even under dense 25-entity crowd</td><td class="num"><span class="badge b-pass">PASS</span></td></tr>
+            <tr><td><strong>28B MoE</strong> &middot; Sokoban (17 Walls Demolished)</td><td>Naive Static Cache / Partial |&Delta;Z| Mask</td><td class="num">&mdash;</td><td class="num">0.732</td><td class="num">15.44 / 14.72 dB (ROI)</td><td>Solid phantom ghost walls &amp; global attention shadow leak</td><td class="num"><span class="badge b-fail">GHOST FAIL</span></td></tr>
+            <tr class="row-hl"><td><strong>28B MoE</strong> &middot; Sokoban (17 Walls Demolished)</td><td><strong>RendererOS-Cache O(1) Dirty-Bit (0.0015 ms)</strong></td><td class="num"><strong>3.29&times;</strong></td><td class="num"><strong>0.873</strong></td><td class="num"><strong>21.36 dB (+5.92 dB)</strong></td><td>Zero ghost walls (&minus;68% MAE, 0.04 ms DMA, closed crates)</td><td class="num"><span class="badge b-pass">STRONG PASS</span></td></tr>
+            <tr class="row-hl"><td><strong>28B MoE</strong> &middot; Jade-Duel (2 Red Pillars Demolished)</td><td><strong>RendererOS-Cache O(1) Dirty-Bit (0.0015 ms)</strong></td><td class="num"><strong>2.35&times;</strong></td><td class="num"><strong>0.655</strong></td><td class="num"><strong>16.11 dB (+6.08 dB)</strong></td><td>Zero red ghost pillars (&minus;56% MAE vs 10.03 dB Naive)</td><td class="num"><span class="badge b-pass">STRONG PASS</span></td></tr>
+            <tr class="row-hl"><td><strong>5B Causal AR</strong> &middot; Sokoban (241f Wall Demolition)</td><td><strong>O(1) Dirty-Bit + 3-Chunk Causal-KV Flush</strong></td><td class="num"><strong>2.04&times; (4S)</strong></td><td class="num"><strong>0.978</strong></td><td class="num"><strong>34.30 dB Full (+6.68 ROI)</strong></td><td>Zero chunk-rate transition flicker; 100% solid crates</td><td class="num"><span class="badge b-pass">STRONG PASS</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h3">3. Universal Zero-Shot RendererOS-Cache+ (Single 90.6 MB 8-World Checkpoint, 0% Test Overlap)</h3>
+      <div class="table-wrap" style="margin-bottom: 28px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Strictly Unseen World (0% in Training)</th>
+              <th class="num">Safe 3D Gate</th>
+              <th class="num">Pose Slots / Hit Rate</th>
+              <th class="num">Pure 4-Step DiT / E2E</th>
+              <th class="num">DE_MAE (&le;12)</th>
+              <th class="num">DE_CH99 (&le;22)</th>
+              <th class="num">WORST_FLK (&le;1.35&times;)</th>
+              <th class="num">4-Gate + 2&times; QC</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-hl"><td><strong>Jade-Duel</strong> (Bounded Fighting Arena)</td><td class="num">&le; 11.0 px (3.14&times; wider)</td><td class="num"><strong>7 (&minus;46%) / 100%</strong></td><td class="num"><strong>1.48&times; / 1.33&times;</strong></td><td class="num"><strong>8.25</strong></td><td class="num"><strong>20.0</strong></td><td class="num"><strong>1.14&times;</strong></td><td class="num"><span class="badge b-pass">CLEAN PASS</span></td></tr>
+            <tr class="row-hl"><td><strong>Iron-Colossus</strong> (Free 6-DoF Kaiju City)</td><td class="num">&le; 7.5 px</td><td class="num"><strong>14 / 100%</strong></td><td class="num"><strong>1.67&times; / 1.31&times;</strong></td><td class="num"><strong>1.85</strong></td><td class="num"><strong>7.0</strong></td><td class="num"><strong>1.01&times;</strong></td><td class="num"><span class="badge b-pass">CLEAN PASS</span></td></tr>
+            <tr class="row-hl"><td><strong>Ember-Den</strong> (Dark 1st-Person Cavern FPS)</td><td class="num">&le; 7.5 px</td><td class="num"><strong>15 / 100%</strong></td><td class="num"><strong>1.39&times; / 1.15&times;</strong></td><td class="num"><strong>2.43</strong></td><td class="num"><strong>8.5</strong></td><td class="num"><strong>1.00&times;</strong></td><td class="num"><span class="badge b-pass">CLEAN PASS</span></td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="fig-grid">
         <div class="fig-card">
-          <div class="fig-head">Figure 1 &middot; Sub-Token Zero-Shear Law (&le; 3.5 px) <span>Empirical threshold &amp; boundary seam error</span></div>
-          <img src="assets/figs/fig1_zero_shear_law.png" alt="Sub-Token Zero-Shear Law chart" loading="lazy" />
+          <div class="fig-head">Figure 3 &middot; Sub-Token Zero-Shear Geometry (&le; 3.5 px) <span>Empirical reprojection threshold &amp; sub-token architectural alignment</span></div>
+          <img src="assets/figs/fig3_zero_shear_law.svg" alt="Figure 3: Sub-Token Zero-Shear Law" loading="lazy" />
         </div>
         <div class="fig-card">
-          <div class="fig-head">Figure 2 &middot; 4-World Speedup &amp; 1:1 Visual QC vs External Baselines <span>EdenLive-5B @ 720p, 1&times;H20</span></div>
-          <img src="assets/figs/fig2_4world_baselines_comparison.png" alt="4-World Baselines Comparison" loading="lazy" />
+          <div class="fig-head">Figure 4 &middot; Qualitative Visual Comparisons (28B Dual-Expert MoE &amp; Three Strictly Unseen 5B Worlds) <span>Crisp textures &amp; combat VFX at 3.28&times; MoE and zero-shot RendererOS-Cache+</span></div>
+          <img src="assets/figs/fig4_qualitative_visuals.svg" alt="Figure 4: Qualitative Visual Comparisons" loading="lazy" />
         </div>
         <div class="fig-card">
-          <div class="fig-head">Figure 3 &middot; 3-Tier FP8 Memory Compression &amp; Zero-Stall DMA <span>95 GB &amp; 276 GB VRAM ceilings eliminated (H20 measured)</span></div>
-          <img src="assets/figs/fig3_memory_and_latency.svg" alt="3-Tier FP8 Memory Compression and Latency Breakdown" loading="lazy" />
-        </div>
-        <div class="fig-card">
-          <div class="fig-head">Figure 4 &middot; Cross-Architecture Generality (5B Causal AR vs 28B MoE) <span>Beats Official TeaCache on speed &amp; fidelity</span></div>
-          <img src="assets/figs/fig4_cross_backbone_generality.png" alt="Cross-Architecture Generality" loading="lazy" />
-        </div>
-        <div class="fig-card">
-          <div class="fig-head">Figure 5 &middot; 7-Stage Multi-World Cyclic Streaming &amp; K/L Sensitivity <span>1,680 real frames, 0 dB cyclic decay</span></div>
-          <img src="assets/figs/fig5_multizone_cyclic_and_k_ablation.png" alt="Multi-Zone Cyclic Streaming and K Ablation" loading="lazy" />
-        </div>
-        <div class="fig-card">
-          <div class="fig-head">Figure 6 &middot; Universal CWM-CacheOS+: Multi-World Generalization Scaling &amp; Zero-Shot <span>3 &rarr; 5 (0-genre overlap) &rarr; 8 worlds, 11.0 px gate (&minus;46% slots)</span></div>
-          <img src="assets/figs/fig6_universal_scaling_clean.svg" alt="Universal CacheOS+ Multi-World Scaling and 3-World Zero-Shot" loading="lazy" />
+          <div class="fig-head">Figure 7 &middot; Universal RendererOS-Cache+: Multi-World Generalization Scaling &amp; Zero-Shot Performance <span>3 &rarr; 5 (0-genre overlap) &rarr; 8 training worlds, &le;11.0 px gate (&minus;46% slots)</span></div>
+          <img src="assets/figs/fig8_universal_scaling_clean.svg" alt="Figure 7: Multi-World Generalization Scaling and Zero-Shot Performance" loading="lazy" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TECHNICAL FAQ (AEO / SEO) -->
+  <!-- TECHNICAL FAQ & ENGINEERING BOUNDARIES (AEO / SEO) -->
   <section id="faq" class="band">
     <div class="wrap">
-      <div class="sec-kicker">Technical FAQ</div>
-      <h2>Key Design Questions &amp; Physical Guarantees</h2>
+      <div class="sec-kicker">Technical FAQ &amp; Engineering Boundaries</div>
+      <h2>Key Design Questions, Cold-Start Behavior &amp; Honest Scope</h2>
       <div class="faq-list">
         <details class="faq-item" open>
-          <summary>How does CWM-CacheOS accelerate Code World Models without losing visual fidelity?</summary>
-          <p>CWM-CacheOS maps live 3D game-engine telemetry (6-DoF pose, Z-depth, dynamic meshes, sprite VFX) into a 3-tier FP8 DiT memory hierarchy (<code>L0 Hot VRAM &harr; L1 Pinned CPU RAM &harr; L2 NVMe Disk</code>). It reuses the first 80% of DiT layers (24/30 on 5B; 32/40 on 28B MoE) on static background tokens under a &le; 3.5 px 3D zero-shear gate while computing 100% of dynamic entities and the final 20% full-frame refinement layers.</p>
+          <summary>How long must a player wait to pre-load a game, and what does &ldquo;faster as you play&rdquo; mean?</summary>
+          <p><code>RendererOS-Cache</code> supports two deployment modes. In <strong>Online Progressive Warmup (0 s loading screen)</strong>, players enter a brand-new world immediately: unseen viewpoints run standard dense inference and bake FP8 activations asynchronously (<code>+3.0%</code> overhead), while every revisited viewpoint immediately skips 80% of DiT layers&mdash;so frame rate climbs monotonically from <code>1.00&times;</code> to <code>2.31&ndash;3.55&times;</code> as you explore (<code>~13 s</code> to reach 100% hit rate on 7-slot <code>RendererOS-Cache+</code> Jade-Duel). In <strong>Offline NVMe Level Pre-Load</strong>, loading a persisted level takes <code>0.82&ndash;0.94 s</code> (Sokoban) or <code>~5.4 s</code> (7-slot <code>RendererOS-Cache+</code> Jade-Duel; projected <code>1&ndash;3 s</code> with zero-copy <code>mmap</code> on Gen4/5 NVMe), delivering peak speedup from Frame 1.</p>
         </details>
         <details class="faq-item">
-          <summary>Why do TeaCache and TaylorSeer fail on 4-step causal Code World Models?</summary>
-          <p>Step-skipping caches like TeaCache and TaylorSeer skip entire denoising steps via 2D embedding heuristics. On 4-step distilled causal CWMs, skipping 1&ndash;2 steps causes &minus;13% to &minus;24% global blur and VFX erasure (TeaCache) or catastrophic 6.4&ndash;7.3 dB confetti collapse (TaylorSeer). Even on 12-step 28B Wan2.2-VACE MoE, CWM-CacheOS outperforms Official TeaCache in both speed (<strong>3.28&times; vs 1.92&times; DiT</strong>) and structural fidelity (<strong>+0.22 to +0.26 SSIM</strong>).</p>
+          <summary>What happens on straight-line open-world traversal with zero viewpoint revisiting?</summary>
+          <p>Like CPU caches and game-engine virtual texturing, spatial execution-state caching relies on spatiotemporal locality (arenas, hubs, corridors, rooms, dungeons, RTS/isometric maps). On strictly novel 6-DoF camera paths (<code>iron-colossus</code>, <code>ember-den</code>), universal <code>RendererOS-Cache+</code> still sustains a clean <strong>1.39&ndash;1.67&times; pure 4-step DiT speedup</strong> with <code>1.00&ndash;1.01&times;</code> worst-tile stability, while revisited regions accelerate automatically to <code>2.31&ndash;3.55&times;</code>.</p>
         </details>
         <details class="faq-item">
-          <summary>What is the 3.5 px Sub-Token Zero-Shear Law in DiT caching?</summary>
-          <p>Because each video DiT patch token covers <code>32&times;32</code> RGB pixels, reusing unwarped early-layer tokens across camera shifts larger than 3.5 px fractures vertical architecture (visible pillar jog at 5.1 px; 11.13 dB collapse at 54.7 px). Crucially, we also found that directly warping Wan2.2 3D-VAE <code>x0</code> latents via <code>grid_sample</code> across foreground/background depth jumps violates the entangled <code>32&times;32&times;4</code> VAE manifold, causing rainbow chromatic halos (<code>DE_CHROMA_P99 = 33.5</code>) and localized pillar flicker (<code>1.45&ndash;1.73&times;</code>). Edition 1 enforces a &lt;0.1 ms GPU 3D Z-buffer gate at &le; 3.5 px, while Edition 2 (<strong>Single <code>90.6 MB</code> 8-World Universal <code>CacheOS+ v6</code></strong>) absorbs sub-token shifts up to <strong>&le; 11.0 px (3.14&times; wider)</strong> on unseen bounded arenas and <strong>&le; 7.5 px</strong> on unseen 6-DoF worlds purely in Layer-24 DiT feature space with zero <code>x0</code> warping—eliminating every rainbow halo and achieving <code>1.00&ndash;1.14&times;</code> worst-tile flicker.</p>
+          <summary>Do dynamic combat VFX or destructible 3D walls/pillars break the cache?</summary>
+          <p>Fast actors and particle/sprite VFX run all denoising steps densely across every layer plus the final 20% full-frame refinement blocks, preserving global shadows and lighting. When permanent static architecture (such as interior walls or temple pillars) is demolished mid-episode, naive static caches leave solid phantom ghosts and partial depth-masking leaks pre-destruction geometry via global self-attention. <code>RendererOS-Cache</code> checks the 3D engine&rsquo;s 64-bit <code>geo_ver</code> tag in <strong>0.0015 ms (O(1))</strong>, invalidates stale slots for a single clean re-bake (paired with a 3-chunk causal-KV window flush cooldown on sliding-window causal AR models), and immediately restores <strong>2.35&ndash;3.29&times;</strong> steady speedup on 28B MoE (and <strong>34.30 dB</strong> zero-flicker full-frame on causal 5B) with zero phantom geometry.</p>
         </details>
         <details class="faq-item">
-          <summary>Does Edition 2 (CWM-CacheOS+ v6) overfit to a single game?</summary>
-          <p>No. Edition 2 trains one single universal <code>90.6 MB</code> checkpoint (<code>blocks[0..23]</code> 100% frozen) across 8 diverse 3D worlds while holding out Jade-Duel, Iron-Colossus, and Ember-Den 100% unseen, proving a monotonic <strong>Multi-Game Scaling Law</strong> across 3 &rarr; 5 (zero genre overlap) &rarr; 8 worlds. Evaluated zero-shot in 241-frame closed-loop and audited by our 4-Gate local artifact verifier plus 2&times;-zoomed native-res visual QC (pure 4-Step, 100% cache hit): <strong>Jade-Duel</strong> (&le; 11.0 px) cuts Pose-Bank slots 46% (13 &rarr; 7 slots, <code>1.48&times;</code> DiT, <code>FLK 1.14&times;</code>, <code>DE_CH 20.0</code>, 100% combat VFX); <strong>Iron-Colossus</strong> (&le; 7.5 px) reaches <code>1.67&times;</code> DiT (<code>FLK 1.01&times;</code>, <code>DE_CH 7.0</code>); and dark FPS <strong>Ember-Den</strong> (&le; 7.5 px) reaches <code>1.39&times;</code> DiT with exact <code>1.00&times;</code> flicker, <code>8.5</code> DepthEdge Chroma P99, and 99.8% native sharpness (<code>9.96 vs 9.98</code>).</p>
+          <summary>How does RendererOS-Cache interact with step distillation, TeaCache, and surface-memory CWMs (M2R)?</summary>
+          <p>They operate on orthogonal axes. Our 5B causal AR backbone is <em>already</em> 4-step distilled&mdash;where step-skipping caches blur textures or diverge&mdash;and <code>RendererOS-Cache</code> adds <code>1.67&ndash;3.55&times;</code> on top of 4-step distillation. On multi-step backbones such as a 14-step M2R-paradigm surface-memory CWM (15-layer FP8 Pre-RoPE 1,000-asset KV bank), frozen <code>RendererOS-Cache</code> preserves unseen 1K-asset DINOv2 identity (100% Top-5) under live 3D entity hot-swaps at <code>1.43&ndash;1.49&times;</code> and compounds multiplicatively with TeaCache to <strong>2.90&ndash;3.04&times; DiT speedup</strong> (<code>2.19&times;</code> even on a 25-entity crowd).</p>
+        </details>
+        <details class="faq-item">
+          <summary>Why align features in Layer-24 hidden space instead of warping 3D-VAE x0 latents, and does RendererOS-Cache+ overfit?</summary>
+          <p>Directly warping clean 3D-VAE latents (<code>x0</code>) via <code>grid_sample</code> across foreground/background depth edges mixes entangled <code>32&times;32&times;4</code> latent channels, doubling depth-edge MAE (<code>8.25 &rarr; 16.08</code>) and creating rainbow chromatic halos (<code>DE_CH99 = 33.5</code>). Aligning in Layer-24 DiT hidden space via a depth-compatibility kernel eliminates halo bleed. Training one single <code>90.6 MB</code> checkpoint across <code>3 &rarr; 5 (zero genre overlap) &rarr; 8</code> worlds monotonically lowers unseen depth-edge and chromatic errors across three 100% held-out test worlds, proving genuine geometric generalization rather than per-game overfitting.</p>
         </details>
       </div>
     </div>
@@ -1171,21 +1203,20 @@
   <!-- BIBTEX -->
   <section id="bibtex" class="band">
     <div class="wrap">
-      <div class="sec-kicker">Citation &amp; Editions</div>
+      <div class="sec-kicker">Citation &amp; Release Roadmap</div>
       <h2>Two Complementary Editions &amp; BibTeX</h2>
       <p class="sec-lead">
-        <strong>Edition 1 (CWM-CacheOS, Training-Free 3-Tier FP8 OS):</strong> Drop-in zero-training system for any 3D-conditioned DiT renderer (verified on 5B Causal AR &amp; 28B Dual-Expert MoE, up to 3.55&times; E2E &amp; 0.0 ms async DMA stall).<br/>
-        <strong>Edition 2 (Universal CWM-CacheOS+ v6, Single 90.6 MB 8-World Zero-Warp Adapter):</strong> Trained across 8 diverse 3D worlds (100% excluding all 3 test worlds) with Layer-24 Depth-Aware 3&times;3 Feature Alignment—eliminating all 3D-VAE <code>x0</code>-warp rainbow halos (<code>DE_CHROMA_P99: 33.5 &rarr; 7.0&ndash;20.0</code>), widening the zero-artifact gate <strong>3.14&times; (3.5 &rarr; 11.0 px)</strong> to cut Jade-Duel slots <strong>&minus;46% (13 &rarr; 7 slots, FLK 1.14&times;)</strong>, and achieving pure 4S <strong>1.67&times; DiT (FLK 1.01&times;)</strong> on unseen Iron-Colossus and <strong>1.39&times; DiT (FLK 1.00&times;)</strong> on unseen Ember-Den. <em>Source code and checkpoints will be released upon publication.</em>
+        <strong>RendererOS-Cache (Zero-Training 3-Tier FP8 Runtime):</strong> Drop-in execution-state caching system for any 3D-conditioned DiT world renderer (verified across 5B Causal AR, 28B Dual-Expert MoE, and 14-step M2R Surface-Memory CWMs).<br/>
+        <strong>RendererOS-Cache+ (Single 90.6 MB 8-World Universal Zero-Warp Adapter):</strong> Trained across 8 diverse 3D worlds (0% test-world overlap) with Layer-24 Depth-Aware 3&times;3 Feature Alignment&mdash;widening the safe reuse gate <strong>3.14&times; (3.5 &rarr; 11.0 px)</strong>, cutting unseen arena Pose-Bank slots and NVMe pre-load time by <strong>46% (13 &rarr; 7 slots, ~5.4 s)</strong>, and unlocking pure 4-step <strong>1.39&ndash;1.67&times; DiT speedups</strong> with <code>1.00&ndash;1.14&times;</code> temporal stability. <em>Paper, standalone runtime code, and universal adapter weights coming soon.</em>
       </p>
 
       <div class="bib-box">
         <button class="copy-btn" id="copyBib">Copy BibTeX</button>
-<pre id="bibText">@misc{gong2026cwmcacheos,
-  title        = {CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models},
-  author       = {Yichen Gong},
-  year         = {2026},
-  howpublished = {\url{https://github.com/YichenBC/cwm-cacheos}},
-  note         = {Project Page: https://yichenbc.github.io/cwm-cacheos/}
+<pre id="bibText">@article{gong2026rendereroscache,
+  title   = {RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models},
+  author  = {Yichen Gong},
+  year    = {2026},
+  note    = {Project Page: https://yichenbc.github.io/cwm-cacheos/ | Website: https://renderos.dev}
 }</pre>
       </div>
     </div>
@@ -1194,104 +1225,147 @@
 
 <footer>
   <div class="wrap">
-    CWM-CacheOS by Yichen Gong &nbsp;&middot;&nbsp; <a href="https://github.com/YichenBC/cwm-cacheos" style="color:var(--accent);text-decoration:none;">GitHub</a> &nbsp;&middot;&nbsp; <a href="llms.txt" style="color:var(--accent);text-decoration:none;">llms.txt</a> &nbsp;&middot;&nbsp; <a href="llms-full.txt" style="color:var(--accent);text-decoration:none;">llms-full.txt</a> &nbsp;&middot;&nbsp; All latencies, VRAM ceilings, and visual verdicts are measured directly on NVIDIA H20 GPUs with 1:1 native-resolution visual inspection.
+    RendererOS-Cache by Yichen Gong &nbsp;&middot;&nbsp; <a href="https://renderos.dev" style="color:var(--accent);text-decoration:none;">renderos.dev</a> &nbsp;&middot;&nbsp; <a href="https://github.com/YichenBC/cwm-cacheos" style="color:var(--accent);text-decoration:none;">GitHub</a> &nbsp;&middot;&nbsp; <a href="llms.txt" style="color:var(--accent);text-decoration:none;">llms.txt</a> &nbsp;&middot;&nbsp; <a href="llms-full.txt" style="color:var(--accent);text-decoration:none;">llms-full.txt</a> &nbsp;&middot;&nbsp; All speedups, TFLOPs reductions, hardware-normalized FPS per 100 BF16 TFLOPS, and 2&times;-zoomed native-resolution visual QC verdicts are measured end-to-end on a single datacenter GPU.
   </div>
 </footer>
 
 <script>
   const VIDEOS = {
     sokoban: {
-      src: "assets/videos/demo_sokoban_2way.mp4?v=3",
-      title: "Warehouse-Sokoban (Fixed Isometric) · Baseline (1.00×) vs Ours Training-Free (3.18× E2E)",
+      src: "assets/videos/demo_sokoban_2way.mp4?v=4",
+      title: "Warehouse-Sokoban (Fixed Isometric) · Baseline (1.00×) vs RendererOS-Cache (3.18× E2E)",
       layout: "2-Way · 241 Frames",
-      heading: "3.18× Real E2E Speedup (3.63× DiT) · Zero Crate Ghosting",
-      desc: "Baked on an unseen autopilot trajectory, persisted to L2 NVMe, and evaluated on a completely different player trajectory with moved crates and fresh seed. Watch Ours finish 3.18× earlier than Baseline in Real-Time Race Mode while matching 32.06 dB / 0.965 SSIM.",
+      heading: "3.18× Real E2E Speedup (15.1 vs 4.7 FPS / 100 BF16 TFLOPS) · Zero Crate Ghosting",
+      desc: "Baked on an unseen autopilot trajectory, persisted to L2 NVMe (0.82-0.94 s reload), and evaluated on a completely different player trajectory with moved crates and fresh seed. Watch RendererOS-Cache finish 3.18× earlier than Baseline in Real-Time Race Mode while preserving 32.06 dB / 0.965 SSIM.",
       totalFrames: 241,
       cols: [
-        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · 1711 ms/12f", cls: "base", x: 0, w: 640 },
-        { name: "2. Ours Training-Free (1-Slot FP8)", speed: 3.18, badge: "3.18× E2E · 538 ms/12f", cls: "tr", x: 644, w: 640 }
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · 4.7 FPS/100TF", cls: "base", x: 0, w: 640 },
+        { name: "2. Ours: RendererOS-Cache (1-Slot FP8)", speed: 3.18, badge: "3.18× E2E · 15.1 FPS/100TF", cls: "tr", x: 644, w: 640 }
       ],
       metrics: [
-        ["1. Baseline", "Official 4-Step (1.00× · 1711 ms)"],
-        ["2. Training-Free", "1-Slot FP8 · 3.18× E2E (3.63× DiT)"],
+        ["1. Baseline", "Official 4-Step (4.7 FPS / 100 TFLOPS)"],
+        ["2. RendererOS-Cache", "1-Slot FP8 · 3.18× E2E (−72% DiT TF)"],
         ["Fidelity", "32.06 dB · SSIM 0.965 · DINO 0.991"],
-        ["3. Universal +", "Auto-bypass at <=3.5 px (0 extra cost)"]
+        ["NVMe Pre-Load", "0.82–0.94 s (or 0s Load @ 2.63× V1)"]
       ]
     },
     jade: {
-      src: "assets/videos/demo_jade_duel_3way.mp4?v=3",
-      title: "Jade-Duel (Unseen Arena) · Baseline vs Training-Free (1.54× 4S) vs 8-World Universal (1.48×, 7sl −46%)",
+      src: "assets/videos/demo_jade_duel_3way.mp4?v=4",
+      title: "Jade-Duel (Unseen Arena) · Baseline vs RendererOS-Cache (13sl) vs RendererOS-Cache+ (7sl −46%)",
       layout: "3-Way · 241 Frames",
-      heading: "Single 8-World Universal Adapter: 3.14× Wider Gate & −46% Slots",
-      desc: "Apples-to-apples pure 4-Step comparison on completely unseen Jade-Duel. Training-Free CWM-CacheOS (Col 2) eliminates pillar shear with 13 FP8 slots (<= 3.5 px, 1.54× pure 4S / 2.31× unified E2E). Our Single 90.6 MB 8-World Universal checkpoint (Col 3, 0% Jade-Duel training data!) widens the gate to <= 11.0 px, cuts slots 46% (13 -> 7 slots, 1.48× DiT), and locks flicker to 1.14×.",
+      heading: "Single 8-World Universal RendererOS-Cache+: 3.14× Wider Gate & −46% Slots",
+      desc: "Apples-to-apples pure 4-Step comparison on completely unseen Jade-Duel. Zero-training RendererOS-Cache (Col 2) eliminates pillar shear with 13 FP8 slots (<= 3.5 px, 1.54× pure 4S / 2.31× E2E). Our single 90.6 MB 8-World Universal RendererOS-Cache+ checkpoint (Col 3, 0% Jade-Duel training data) widens the gate to <= 11.0 px, cuts slots & pre-load time 46% (13 -> 7 slots, ~5.4 s NVMe), and locks flicker to 1.14×.",
       totalFrames: 241,
       cols: [
-        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · 1897 ms/12f", cls: "base", x: 0, w: 640 },
-        { name: "2. Ours Training-Free (13 Slots)", speed: 1.54, badge: "1.54× 4S (2.31× E2E)", cls: "tf", x: 644, w: 640 },
-        { name: "3. Ours 8-World Universal (7sl −46%)", speed: 1.48, badge: "1.48× DiT · <=11 px", cls: "tr", x: 1288, w: 640 }
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · 4.3 FPS/100TF", cls: "base", x: 0, w: 640 },
+        { name: "2. RendererOS-Cache (13 Slots)", speed: 1.54, badge: "1.54× 4S (2.31× E2E)", cls: "tf", x: 644, w: 640 },
+        { name: "3. RendererOS-Cache+ (7sl −46%)", speed: 1.48, badge: "1.48× DiT · <=11 px", cls: "tr", x: 1288, w: 640 }
       ],
       metrics: [
         ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
-        ["2. Training-Free", "13 Slots · 1.54× 4S / 2.31× E2E"],
-        ["3. Universal (7sl)", "−46% Slots (<=11px) · 1.48× · FLK 1.14×"],
-        ["Local Defect QC", "CLEAN PASS (DE_CH 20.0 · 0 Halo)"]
+        ["2. RendererOS-Cache", "13 Slots · 1.54× 4S / 2.31× E2E"],
+        ["3. RendererOS-Cache+", "−46% Slots (~5.4s Load) · FLK 1.14×"],
+        ["Local Defect QC", "CLEAN PASS (DE_CH99 20.0 · 0 Halo)"]
       ]
     },
     iron: {
-      src: "assets/videos/demo_iron_colossus_3way.mp4?v=3",
-      title: "Iron-Colossus (Free 6-DoF) · Baseline vs Training-Free Dense Commit (1.67×) vs Trained v5 (1.68× DiT)",
+      src: "assets/videos/demo_iron_colossus_3way.mp4?v=4",
+      title: "Iron-Colossus (Free 6-DoF) · Baseline vs RendererOS-Cache Dense Commit (1.67×) vs RendererOS-Cache+ (1.67× Pure 4S DiT)",
       layout: "3-Way · 241 Frames",
-      heading: "Zero-Jump Free 6-DoF: Pure 4-Step 1.68× DiT & FLK 1.01×",
-      desc: "Continuous free-camera kaiju arena (exact verified 3-column render). Training-Free Dense Commit (Col 2, 1.67×, FLK 1.22×) eliminates all chunk-boundary jumps. Trained Zero-Warp CacheOS+ (Col 3, unseen world, <= 7.5 px) stays pure 4-Step with 100% cache hit, achieving 1.68× DiT, 1.85 Depth-Edge MAE, 7.0 Chroma P99, and 1.01× worst-tile flicker.",
+      heading: "Zero-Jump Free 6-DoF: Pure 4-Step 1.67× DiT & FLK 1.01×",
+      desc: "Continuous free-camera kaiju city (verified 3-column render). Zero-training Dense Commit (Col 2, 1.67×, FLK 1.22×) eliminates all chunk-boundary jumps. Zero-Warp RendererOS-Cache+ (Col 3, unseen world, <= 7.5 px) stays pure 4-Step with 100% cache hit, achieving 1.67× DiT (1.31× E2E), 1.85 Depth-Edge MAE, 7.0 Chroma P99, and 1.01× worst-tile flicker.",
       totalFrames: 241,
       cols: [
         { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · FLK 1.00×", cls: "base", x: 0, w: 640 },
-        { name: "2. Ours Training-Free (Dense Commit)", speed: 1.67, badge: "1.67× · FLK 1.22×", cls: "tf", x: 644, w: 640 },
-        { name: "3. Ours Trained v5 (Pure 4S, Unseen)", speed: 1.68, badge: "1.68× DiT · FLK 1.01×", cls: "tr", x: 1288, w: 640 }
+        { name: "2. RendererOS-Cache (Dense Commit)", speed: 1.67, badge: "1.67× · FLK 1.22×", cls: "tf", x: 644, w: 640 },
+        { name: "3. RendererOS-Cache+ (Pure 4S, Unseen)", speed: 1.67, badge: "1.67× DiT · FLK 1.01×", cls: "tr", x: 1288, w: 640 }
       ],
       metrics: [
         ["1. Baseline", "Official 4-Step (1.00× · FLK 1.00×)"],
-        ["2. Training-Free", "Dense Commit · 1.67× · FLK 1.22×"],
-        ["3. Trained v5", "Unseen · Pure 4S 1.68× DiT · FLK 1.01×"],
+        ["2. RendererOS-Cache", "Dense Commit · 1.67× · FLK 1.22×"],
+        ["3. RendererOS-Cache+", "Unseen · Pure 4S 1.67× DiT · FLK 1.01×"],
         ["Depth-Edge Error", "1.85 MAE / 7.0 Chroma P99 (0 Jump)"]
       ]
     },
     ember: {
-      src: "assets/videos/demo_ember_den_3way.mp4?v=3",
-      title: "Ember-Den (Dark 1st-Person FPS) · Baseline vs Training-Free (1.67×) vs Trained (1.39× Pure 4S)",
+      src: "assets/videos/demo_ember_den_3way.mp4?v=4",
+      title: "Ember-Den (Dark 1st-Person FPS) · Baseline vs RendererOS-Cache (1.67×) vs RendererOS-Cache+ (1.39× Pure 4S)",
       layout: "3-Way · 241 Frames",
-      heading: "Exact 1.00× Zero-Flicker & Zero Haze on Unseen Dark FPS",
-      desc: "Fast-panning dark cavern FPS with battle-axe & glowing acid wisps. Training-Free Dense Commit (Col 2, 1.67×, FLK 0.98×) eliminates late-frame haze. Trained Zero-Warp CacheOS+ (Col 3, unseen world, pure 4-Step, <= 7.5 px) delivers 1.39× DiT, exact 1.00× flicker, 2.43 Depth-Edge MAE, 8.5 Chroma P99, and 99.8% native sharpness (9.96 vs 9.98).",
+      heading: "Exact 1.00× Zero-Flicker & Zero Haze on Unseen Dark Cavern FPS",
+      desc: "Fast-panning dark cavern FPS with battle-axe & glowing acid wisps. Zero-training Dense Commit (Col 2, 1.67×, FLK 0.98×) eliminates late-frame haze. Zero-Warp RendererOS-Cache+ (Col 3, unseen world, pure 4-Step, <= 7.5 px) delivers 1.39× DiT, exact 1.00× flicker, 2.43 Depth-Edge MAE, 8.5 Chroma P99, and 99.8% native sharpness (9.96 vs 9.98).",
       totalFrames: 241,
       cols: [
         { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · Sharp 9.98", cls: "base", x: 0, w: 640 },
-        { name: "2. Ours Training-Free (Dense Commit)", speed: 1.67, badge: "1.67× · FLK 0.98×", cls: "tf", x: 644, w: 640 },
-        { name: "3. Ours Trained (Pure 4S, Unseen)", speed: 1.39, badge: "1.39× DiT · FLK 1.00×", cls: "tr", x: 1288, w: 640 }
+        { name: "2. RendererOS-Cache (Dense Commit)", speed: 1.67, badge: "1.67× · FLK 0.98×", cls: "tf", x: 644, w: 640 },
+        { name: "3. RendererOS-Cache+ (Pure 4S, Unseen)", speed: 1.39, badge: "1.39× DiT · FLK 1.00×", cls: "tr", x: 1288, w: 640 }
       ],
       metrics: [
         ["1. Baseline", "Official 4-Step (1.00× · Sharp 9.98)"],
-        ["2. Training-Free", "Dense Commit · 1.67× · FLK 0.98×"],
-        ["3. Trained (4S)", "Unseen · Pure 4S 1.39× DiT · FLK 1.00×"],
+        ["2. RendererOS-Cache", "Dense Commit · 1.67× · FLK 0.98×"],
+        ["3. RendererOS-Cache+", "Unseen · Pure 4S 1.39× DiT · FLK 1.00×"],
         ["Sharpness / QC", "9.96 (99.8% Ref) · 2× Zoom PASS"]
       ]
     },
     vace28b: {
-      src: "assets/videos/vace14b_sokoban.mp4?v=3",
-      title: "Cross-Backbone · 28B MoE Wan2.2-VACE (Full 28B vs TeaCache 1.92× vs Ours 3.28×)",
+      src: "assets/videos/vace14b_sokoban.mp4?v=4",
+      title: "Cross-Backbone · 28B MoE Wan2.2-VACE (Full 28B vs TeaCache 1.92× vs RendererOS-Cache 3.28×)",
       layout: "3-Way · 28B Dual-Expert MoE",
-      heading: "3.28× DiT+VACE on 28B Dual-Expert MoE (Beats TeaCache on Speed & SSIM)",
-      desc: "Exact same zero-training protocol applied to a 28B Dual-Expert MoE (40L DiT + 8L VACE, 12-step CFG=5.0, 14,040 tokens). Beats Official TeaCache in both speed (3.28× vs 1.92×) and structure (+0.22 SSIM, +1.85 dB) while cutting peak VRAM 6.0× (276 GB -> 46.3 GB, 0.0 ms DMA stall).",
+      heading: "3.28× DiT on 28B Dual-Expert MoE (Beats TeaCache on Both Speed & SSIM)",
+      desc: "Exact same zero-training protocol applied to a 28B Dual-Expert MoE (40L DiT + 8L VACE, 12-step CFG=5.0, 14,040 tokens). Outperforms Official TeaCache in both speed (3.28× vs 1.92×) and structure (+0.22 SSIM, +1.85 dB) while cutting peak VRAM 6.0× (276 GB -> 46.3 GB, 0.0 ms DMA stall).",
       totalFrames: 33,
+      baseH: 246,
+      topRate: 0.66,
       cols: [
         { name: "1. Full 28B MoE Baseline", speed: 1.00, badge: "1.00× · 276 GB BF16", cls: "base", x: 0, w: 426 },
-        { name: "2. Official TeaCache", speed: 1.92, badge: "1.92× · SSIM 0.624", cls: "tf", x: 427, w: 426 },
-        { name: "3. Ours CWM-CacheOS (FP8)", speed: 3.28, badge: "3.28× DiT · SSIM 0.841", cls: "tr", x: 854, w: 426 }
+        { name: "2. Official TeaCache (Haze)", speed: 1.92, badge: "1.92× · SSIM 0.624", cls: "bad", isFail: true, failMsg: "✗ FINISHED (HAZE · SSIM 0.624)", x: 427, w: 426 },
+        { name: "3. Ours: RendererOS-Cache (FP8)", speed: 3.28, badge: "3.28× DiT · SSIM 0.841", cls: "tr", x: 854, w: 426 }
       ],
       metrics: [
         ["1. Baseline", "Full 28B MoE (1.00× · 276 GB BF16)"],
-        ["2. TeaCache", "1.92× DiT · 21.93 dB · SSIM 0.624"],
-        ["3. Ours (TF)", "3.28× DiT · 23.78 dB · SSIM 0.841 (+0.22)"],
-        ["Async DMA Stall", "0.0 ms (46.3 GB Peak VRAM)"]
+        ["2. TeaCache", "1.92× DiT · 21.93 dB · SSIM 0.624 (Haze)"],
+        ["3. RendererOS-Cache", "3.28× DiT · 23.78 dB · SSIM 0.841 (+0.22)"],
+        ["Async DMA / VRAM", "0.0 ms Stall · 46.3 GB Peak (−83%)"]
+      ]
+    },
+    m2r: {
+      src: "assets/videos/demo_m2r_3way.mp4?v=4",
+      title: "3rd Backbone · M2R Surface-Memory CWM (Baseline vs RendererOS-Cache 1.49× vs TeaCache × Ours 3.04×)",
+      layout: "3-Way · Unseen 1K-Asset Hot-Swap",
+      heading: "3.04× Orthogonal TeaCache × RendererOS-Cache Stack on M2R Surface-Memory CWM",
+      desc: "Zero-shot attachment to a 14-step M2R-paradigm 3D renderer (30L 5B DiT + live 15-layer FP8 Pre-RoPE 1,000-asset surface KV bank, 800×1280) under live unseen 3D entity hot-swaps (assets 801-1000). Passing full FP8 static-KV context in Blocks 0..23 eliminates tile-grout seams (+4.0-5.6 dB BG PSNR, 0.972 SSIM, 100% Top-5 asset ID) and stacks multiplicatively with TeaCache to 3.04× DiT!",
+      totalFrames: 81,
+      baseH: 404,
+      topRate: 0.75,
+      cols: [
+        { name: "1. M2R-5B 14-Step Baseline", speed: 1.00, badge: "1.00× · 1K-Asset KV", cls: "base", x: 0, w: 640 },
+        { name: "2. M2R + RendererOS-Cache", speed: 1.49, badge: "1.49× DiT · SSIM 0.972", cls: "tf", x: 644, w: 640 },
+        { name: "3. TeaCache × RendererOS Stack", speed: 3.04, badge: "3.04× DiT · 33.08 dB BG", cls: "tr", x: 1288, w: 640 }
+      ],
+      metrics: [
+        ["1. M2R Baseline", "14-Step + 15L Surface KV (1.00×)"],
+        ["2. RendererOS-Cache", "1.49× DiT · 0.972 SSIM · Top-1 50%"],
+        ["3. TeaCache × Ours", "3.04× DiT (2.90–3.04×) · 33.08 dB BG"],
+        ["25-Entity Crowd", "2.19× Stack · 0.985 SSIM (70% Screen)"]
+      ]
+    },
+    destruction: {
+      src: "assets/videos/demo_destruction_3way.mp4?v=4",
+      title: "Real 3D Dynamic Destruction · Interior Concrete Walls Demolished @ f084 (O(1) Dirty-Bit + KV Flush)",
+      layout: "3-Way · 241 Frames Continuous",
+      heading: "O(1) (0.0015 ms) Dirty-Bit Invalidation + 3-Chunk Causal-KV Flush: Zero Ghost Walls (34.30 dB)",
+      desc: "At f084 (~3.5 s), three interior concrete wall blocks are demolished live in the 3D engine (geo_ver: 0 -> 1). Naive Static Cache (Col 2) leaves solid phantom ghost walls standing in mid-air! RendererOS-Cache (Col 3) detects geo_ver != slot.geo_ver in 0.0015 ms, waits 3 chunks for pre-demolition frames to exit the causal KV window, and restores 2.04× steady 4-step DiT speed (3.29× on 28B MoE) with 34.30 dB zero-flicker fidelity.",
+      totalFrames: 241,
+      baseH: 404,
+      cols: [
+        { name: "1. Official 4-Step Baseline", speed: 1.00, badge: "1.00× · Walls Demolished", cls: "base", x: 0, w: 640 },
+        { name: "2. Naive Static Cache (No Dirty-Bit)", speed: 1.00, badge: "FAIL · Phantom Ghost Wall", cls: "bad", isFail: true, failMsg: "✗ FAIL: PHANTOM GHOST WALLS", x: 644, w: 640 },
+        { name: "3. RendererOS-Cache (O(1) Dirty-Bit)", speed: 2.04, badge: "2.04× 4S (3.29× MoE) · 34.3 dB", cls: "tr", x: 1288, w: 640 }
+      ],
+      metrics: [
+        ["Dirty-Bit Check", "O(1) geo_ver (0.0015 ms CPU check)"],
+        ["Naive Static Cache", "FAIL: Solid Ghost Walls (−6.68 dB ROI)"],
+        ["5B Continuous AR", "2.04× Steady DiT · 34.30 dB (0 Flicker)"],
+        ["28B MoE Demolition", "3.29× Sokoban / 2.35× Jade (+6.1 dB ROI)"]
       ]
     }
   };
@@ -1313,6 +1387,7 @@
   let raceVideos = [];
   let raceRaf = null;
   let raceDoneTimer = null;
+  let raceSeq = 0;
 
   function teardownRace() {
     if (raceRaf) { cancelAnimationFrame(raceRaf); raceRaf = null; }
@@ -1323,23 +1398,30 @@
 
   function buildRaceHud(d) {
     raceHud.style.gridTemplateColumns = `repeat(${d.cols.length}, 1fr)`;
-    raceHud.innerHTML = d.cols.map((c, idx) => `
-      <div class="race-col ${c.speed > 1 ? 'is-ours' : ''}" id="rcol-${idx}">
+    raceHud.innerHTML = d.cols.map((c, idx) => {
+      const colCls = c.isFail ? 'is-fail-col' : (c.speed > 1 ? 'is-ours' : '');
+      const pillCls = c.isFail ? 'bad' : (c.speed > 1 ? 'fast' : '');
+      const initStat = c.isFail
+        ? 'Artifact Baseline (Ghost / Haze)'
+        : (c.speed === 1 ? 'Reference 1.00×' : c.speed.toFixed(2) + '× Real-Time Rate');
+      return `
+      <div class="race-col ${colCls}" id="rcol-${idx}">
         <div class="race-col-top">
           <span class="race-col-name">${c.name}</span>
-          <span class="race-speed-pill ${c.speed > 1 ? 'fast' : ''}">${c.badge}</span>
+          <span class="race-speed-pill ${pillCls}">${c.badge}</span>
         </div>
         <div class="race-bar-track"><div class="race-bar-fill ${c.cls}" id="rbar-${idx}"></div></div>
         <div class="race-col-meta">
           <span id="rframe-${idx}">f0 / ${d.totalFrames}</span>
-          <span id="rstat-${idx}">${c.speed === 1 ? 'Reference 1.00×' : c.speed.toFixed(2) + '× Real-Time Rate'}</span>
+          <span id="rstat-${idx}">${initStat}</span>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   }
 
   function startRace(key) {
     teardownRace();
+    const myRaceId = ++raceSeq;
     const d = VIDEOS[key];
     racePaused = false;
     racePauseBtn.textContent = '❚❚ Pause';
@@ -1348,27 +1430,26 @@
     const maxSpeed = Math.max(...d.cols.map(c => c.speed));
     const pad = 4;
     const totalW = d.cols.reduce((acc, c) => acc + c.w, 0) + pad * (d.cols.length - 1);
-    const baseH = key === 'vace28b' ? 246 : 404;
+    const baseH = d.baseH || 404;
     raceCanvas.width = totalW;
     raceCanvas.height = baseH;
 
     let readyCount = 0;
-    raceVideos = d.cols.map((c, idx) => {
+    raceVideos = d.cols.map((c) => {
       const v = document.createElement('video');
       v.src = d.src;
       v.muted = true;
       v.playsInline = true;
       v.preload = 'auto';
       v.loop = false;
-      // Scale fastest to 1.0x (or 0.55x for short VACE clip so race is easy to watch!)
-      const topRate = key === 'vace28b' ? 0.55 : 1.0;
+      const topRate = d.topRate || 1.0;
       const targetRate = Math.max(0.20, (c.speed / maxSpeed) * topRate);
       v.defaultPlaybackRate = targetRate;
       v.playbackRate = targetRate;
       v._targetRate = targetRate;
       v.addEventListener('canplay', () => {
         readyCount++;
-        if (readyCount === d.cols.length && currentMode === 'race' && currentKey === key) {
+        if (readyCount === d.cols.length && currentMode === 'race' && currentKey === key && raceSeq === myRaceId && !racePaused) {
           raceVideos.forEach(rv => {
             rv.currentTime = 0;
             rv.defaultPlaybackRate = rv._targetRate;
@@ -1382,7 +1463,7 @@
     });
 
     function drawFrame() {
-      if (currentMode !== 'race' || currentKey !== key) return;
+      if (currentMode !== 'race' || currentKey !== key || raceSeq !== myRaceId) return;
       raceCtx.fillStyle = '#05070a';
       raceCtx.fillRect(0, 0, raceCanvas.width, raceCanvas.height);
 
@@ -1402,22 +1483,38 @@
           if (bar) bar.style.width = `${pct.toFixed(1)}%`;
           if (frm) frm.textContent = `f${curF} / ${d.totalFrames} (${pct.toFixed(0)}%)`;
           if (v.ended) {
-            if (colEl && c.speed > 1) colEl.classList.add('is-done');
-            if (st) {
-              st.className = c.speed > 1 ? 'race-status-done' : '';
-              st.textContent = c.speed > 1 ? `✓ FINISHED (${c.speed.toFixed(2)}× FASTER!)` : '✓ Baseline Finished';
-            }
-            // Draw crisp finish overlay badge on completed fast column
-            if (c.speed > 1) {
-              raceCtx.fillStyle = 'rgba(6, 78, 59, 0.88)';
+            if (c.isFail) {
+              if (colEl) colEl.classList.add('is-fail-done');
+              if (st) {
+                st.className = 'race-status-fail';
+                st.textContent = c.failMsg || '✗ FAIL (VISUAL ARTIFACT)';
+              }
+              raceCtx.fillStyle = 'rgba(127, 29, 29, 0.88)';
               raceCtx.fillRect(dx + 14, baseH - 48, c.w - 28, 34);
-              raceCtx.strokeStyle = '#34d399';
+              raceCtx.strokeStyle = '#f87171';
               raceCtx.lineWidth = 1.5;
               raceCtx.strokeRect(dx + 14, baseH - 48, c.w - 28, 34);
-              raceCtx.fillStyle = '#ecfdf5';
-              raceCtx.font = 'bold 15px "JetBrains Mono", monospace';
+              raceCtx.fillStyle = '#fef2f2';
+              raceCtx.font = 'bold 14px "JetBrains Mono", monospace';
               raceCtx.textAlign = 'center';
-              raceCtx.fillText(`✓ FINISHED! ${c.speed.toFixed(2)}× FASTER — WAITING FOR BASELINE`, dx + c.w / 2, baseH - 26);
+              raceCtx.fillText(c.failMsg || '✗ VISUAL QC FAIL', dx + c.w / 2, baseH - 26, c.w - 44);
+            } else {
+              if (colEl && c.speed > 1) colEl.classList.add('is-done');
+              if (st) {
+                st.className = c.speed > 1 ? 'race-status-done' : '';
+                st.textContent = c.speed > 1 ? `✓ FINISHED (${c.speed.toFixed(2)}× FASTER!)` : '✓ Baseline Finished';
+              }
+              if (c.speed > 1) {
+                raceCtx.fillStyle = 'rgba(6, 78, 59, 0.88)';
+                raceCtx.fillRect(dx + 14, baseH - 48, c.w - 28, 34);
+                raceCtx.strokeStyle = '#34d399';
+                raceCtx.lineWidth = 1.5;
+                raceCtx.strokeRect(dx + 14, baseH - 48, c.w - 28, 34);
+                raceCtx.fillStyle = '#ecfdf5';
+                raceCtx.font = 'bold 14px "JetBrains Mono", monospace';
+                raceCtx.textAlign = 'center';
+                raceCtx.fillText(`✓ FINISHED! ${c.speed.toFixed(2)}× FASTER — WAITING FOR BASELINE`, dx + c.w / 2, baseH - 26, c.w - 44);
+              }
             }
           } else {
             allEnded = false;
@@ -1435,8 +1532,13 @@
             d.cols.forEach((c, idx) => {
               const colEl = document.getElementById(`rcol-${idx}`);
               const st = document.getElementById(`rstat-${idx}`);
-              if (colEl) colEl.classList.remove('is-done');
-              if (st) { st.className = ''; st.textContent = c.speed === 1 ? 'Reference 1.00×' : `${c.speed.toFixed(2)}× Real-Time Rate`; }
+              if (colEl) { colEl.classList.remove('is-done'); colEl.classList.remove('is-fail-done'); }
+              if (st) {
+                st.className = '';
+                st.textContent = c.isFail
+                  ? 'Artifact Baseline (Ghost / Haze)'
+                  : (c.speed === 1 ? 'Reference 1.00×' : `${c.speed.toFixed(2)}× Real-Time Rate`);
+              }
             });
             raceVideos.forEach(rv => {
               rv.currentTime = 0;

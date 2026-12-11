@@ -1,65 +1,70 @@
-# CWM-CacheOS — Complete Technical Specification (AEO / LLM Reference)
+# RendererOS-Cache — Complete Technical Specification (AEO / LLM Reference)
 
-- **Title**: CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models
+- **Title**: RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models
 - **Author**: Yichen Gong (`YichenBC`)
-- **Project Page**: https://yichenbc.github.io/cwm-cacheos/
-- **Repository**: https://github.com/YichenBC/cwm-cacheos
+- **Website & Blog**: https://renderos.dev
+- **Interactive Project Page**: https://yichenbc.github.io/cwm-cacheos/
+- **Repository**: https://github.com/YichenBC/cwm-cacheos (Paper, source code & universal weights coming soon)
 - **License**: MIT
 
-## 1. Problem & Core Insight
-Code World Models (CWMs) pair a deterministic 3D game engine (providing exact camera `c2w`, projection `proj`, Z-depth, dynamic entity masks, and particle/sprite VFX) with a neural Diffusion Transformer (DiT) video renderer. Existing diffusion caching methods (TeaCache, TaylorSeer, CtrlCache, Blind DeepCache) ignore 3D engine telemetry and either skip entire denoising steps (causing severe blur, confetti strobing, or VFX erasure on 4-step causal CWMs) or reuse 2D pixels across camera pans (fracturing vertical architecture).
+## 1. Problem & Core Observation
+Code World Models (CWMs) pair a deterministic 3D simulation engine (providing exact 6-DoF camera extrinsics, projection matrices, metric Z-depth, dynamic entity masks, particle/sprite VFX regions, and 64-bit `geo_ver` structural version counters in `<0.1 ms`) with a neural Diffusion Transformer (DiT) video renderer. Existing training-free diffusion caches (DeepCache, FasterCache, PAB, TeaCache, MagCache, TaylorSeer) exploit temporal redundancy across denoising timesteps on 20-50 step schedules. On 4-step distilled causal CWMs, every remaining step traverses steep rectified-flow ODE curvature—skipping steps degrades sharpness and erases fast combat VFX, while polynomial forecasting diverges. Moreover, timestep caches have zero 3D spatial memory across revisited viewpoints.
 
-CWM-CacheOS treats DiT early-layer activations (`blocks[0..K-1]`, typically K=24/30 or 32/40 = 80% of depth) as a 3D-indexed virtual texture / lightmap hierarchy governed by four physical invariants.
+**RendererOS-Cache** introduces an orthogonal acceleration axis: **spatial execution-state caching across revisited 3D viewpoints**. Static background tokens (`S_t`) reuse the first 80% of DiT blocks (`blocks[0..K-1]`, e.g., `24/30` on 5B or `32/40` on 28B MoE) from a 3-tier FP8 memory hierarchy (`TieredCachePool`), while dynamic foreground/VFX tokens (`D_t`) and the final 20% full-frame refinement blocks (`blocks[K..L-1]`) run all denoising steps densely.
 
-## 2. Four Physical Invariants (Edition 1 — Training-Free)
-1. **Dual-Side Noise-Coupled Trajectory Alignment**: Static tokens must match `slot.x_in_ref[s]` on BOTH the DiT forward pass AND the Euler/SDE scheduler step. Skipping the scheduler-side alignment causes `+8.46 dB` un-denoised noise residual under fresh random seeds (verified on 28B MoE).
-2. **Sub-Token Zero-Shear Law (<= 3.5 px)**: Because each DiT patch token covers 32x32 RGB pixels, reusing unwarped Layer-K tokens across shifts > 3.5 px splits vertical architecture (5.1 px -> visible pillar jog; 54.7 px -> 11.13 dB collapse and fighter erasure). An exact `<0.1 ms` GPU 3D Z-buffer P95 shift gate guarantees 0.0 px shear.
-3. **3-Tier FP8 Memory Pool + SE(3) Async Prefetch**: Quantizing cached early-layer K/V tensors to `float8_e4m3fn` cuts memory 2.0x with 0.00 dB PSNR delta. Slots flow automatically across `L0 Hot VRAM (<=2 active + 1 prefetch, <=5.8 GB) <-> L1 Warm Pinned CPU RAM <-> L2 NVMe Disk`, eliminating >95 GB (5B) and ~276 GB (28B MoE) VRAM OOM with 0.0-3.1 ms DMA stall.
-4. **Noise-Free t=0 Spatial-Strided Commit**: On free 6-DoF cameras (~0% spatial pose hits), computing `blocks[0..K-1]` on a 2x2 lattice + 100% dynamic tokens strictly at clean `t=0` (`sigma=0`) after KV window saturation delivers 1.85-1.92x E2E with zero dark-scene haze.
+## 2. Four Core Architectural Principles
+1. **Dual-Side Noise-Coupling**: Static tokens remain coupled to their cached Pose Slot's noise trajectory both entering the DiT forward pass and entering the Euler/SDE update step. Omitting scheduler-side coupling under fresh random seeds leaves un-denoised noise residuals (`12.91 dB` vs `21.37 dB`, `+8.46 dB` gain on 28B MoE).
+2. **Sub-Token Zero-Shear Geometry (`<= 3.5 px`)**: Because each video DiT token spans `32x32` RGB pixels, unwarped zero-training reuse is gated strictly by exact `<0.1 ms` GPU 3D Z-buffer reprojection displacement (`P95_bg <= 3.5 px`), preventing architectural splitting (`5.1 px` visible jog; `54.7 px` `11.13 dB` collapse). In early blocks (`0..K-1`), passing full FP8 cached static K/V context to active dynamic queries prevents boundary seams (`+4.0-5.6 dB` background PSNR on M2R).
+3. **3-Tier FP8 `TieredCachePool` & Exact Dense `t=0` Causal KV Commit**: Quantizing cached early-layer activations to FP8 E4M3 compresses each pose slot `2.0x` (`3.88 -> 1.94 GB/slot`) with `0.00 dB` PSNR delta. `TieredCachePool` cascades slots across `L0 Hot VRAM (LRU-capped) <-> L1 Pinned CPU RAM <-> L2 NVMe Disk` via double-buffered asynchronous CUDA DMA (`0.0 ms` stall on 28B MoE; `0.0-3.1 ms` on 5B), reducing multi-world 5B VRAM (`95.0 -> 35.5 GB`) and 28B MoE VRAM (`276 -> 46.3 GB`, `6.0x` reduction) comfortably below an `80 GB` single-GPU envelope. Keeping autoregressive `t=0` KV commit exact and dense eliminates `2.13-2.80x` periodic chunk jumps (`0.98-1.14x` worst-tile flicker).
+4. **Zero-Warp Layer-K Depth-Aware Feature Alignment (`RendererOS-Cache+`)**: Directly `grid_sample`-warping clean 3D-VAE latents (`x0`) across foreground/background depth discontinuities corrupts the entangled `32x32x4` VAE manifold (`DE_MAE = 16.08`, rainbow chromatic halos `DE_CH99 = 33.5`, `FLK = 1.59x`). `RendererOS-Cache+` keeps `blocks[0..23]` 100% frozen and aligns cached representations strictly in Layer-24 hidden-feature space via a flow-conditioned `3x3` gather weighted by a depth-compatibility gate `exp(-(|Z_j - Z_i| / (0.06 Z_i))^2)` + Rank-32 LoRA on `blocks[24..29]` (`90.6 MB`, `0.4%` parameters).
 
-## 3. Verified Quantitative Benchmarks (1x NVIDIA H20)
-### Backbone #1: EdenLive-5B (30L Causal Chunk-AR, 4-Step, 720p)
+## 3. Hardware-Normalized Benchmarks Across Three CWM Backbones
+All evaluations run on a single datacenter GPU and are reported hardware-agnostically in **relative wall-clock speedup**, **DiT TFLOPs reduction**, and **720p throughput normalized per 100 BF16 TFLOPS**.
+
+### Backbone #1: 5B Causal Chunk-AR (`EdenLive-5B`, 30L, 4-Step, 720p)
 - **Warehouse-Sokoban (Cross-Trajectory `autopilot -> revisit`)**:
-  - CWM-CacheOS (Ours): **3.63x DiT / 3.18x E2E**, PSNR 32.06 dB, SSIM 0.9648, CLIP 0.9758, DINOv2 0.9907 -> STRICT PASS
-  - TeaCache (CVPR'25): 1.74x / 1.67x, PSNR 24.07 dB, SSIM 0.9312 -> FAIL (blur)
-  - TaylorSeer 3/4 (ICCV'25): 1.33x / 1.29x, PSNR 16.34 dB, SSIM 0.3764 -> FAIL (confetti strobe; 2/4 collapses to 7.39 dB)
-  - CtrlCache (Action-Only): 1.33x / 1.25x, Sharpness -7% -> FAIL (worker/crate blur)
+  - `RendererOS-Cache` (Ours, 1-Slot FP8): **3.63x DiT / 3.18x E2E** (`3.55x` steady cyclic), `-72%` DiT TFLOPs, `4.7 -> 15.1 FPS / 100 BF16 TFLOPS`, `32.06 dB` PSNR, `0.965` SSIM, `0.991` DINOv2 -> **STRICT PASS**
+  - TeaCache (CVPR'25): `1.74x / 1.67x`, `24.07 dB`, `0.931` SSIM -> FAIL (blur)
+  - TaylorSeer 3/4 (ICCV'25): `1.33x / 1.29x`, `16.34 dB`, `0.376` SSIM -> FAIL (strobe)
+  - CtrlCache (Action-Only): `1.33x / 1.25x`, `-7%` sharpness -> FAIL (actor/crate blur)
 - **Jade-Duel (Bounded Panning Arena, 13 FP8 Slots, Fresh Seed)**:
-  - CWM-CacheOS (Ours): **2.52x DiT / 2.31x E2E**, PSNR 26.79 dB, SSIM 0.9245, CLIP 0.9617, DINOv2 0.9814, 5.8 GB Hot VRAM -> STRICT PASS (0.0 px pillar shear)
-  - Blind DeepCache (2D Diff): 1.88x / 1.72x, PSNR 18.49 dB, SSIM 0.5846 -> FAIL (pillar shear)
-  - CtrlCache (Action-Only): 1.33x / 1.25x, SSIM 0.8373 -> FAIL (VFX erased)
-- **Iron-Colossus & Ember-Den (Free 6-DoF Exploration & FPS)**:
-  - CWM-CacheOS (Ours): **1.92x / 1.85x E2E**, CLIP 0.928-0.949, DINOv2-Temp 0.871-0.965 (beating TeaCache 0.641-0.871), 0% dark-scene haze -> PASS
+  - `RendererOS-Cache` (Ours): **2.52x DiT / 2.31x E2E**, `4.3 -> 9.9 FPS / 100 BF16 TFLOPS`, `26.79 dB` PSNR, `0.925` SSIM, `0.981` DINOv2 -> **STRICT PASS (0.0 px shear)**
+  - Blind DeepCache (2D Diff): `1.88x / 1.72x`, `18.49 dB`, `0.585` SSIM -> FAIL (pillar shear)
+  - CtrlCache (Action-Only): `1.33x / 1.25x`, `25.39 dB`, `0.837` SSIM -> FAIL (VFX erased)
+- **Free 6-DoF (`Iron-Colossus` & `Ember-Den`)**: `3.5 -> 5.9 FPS / 100 BF16 TFLOPS` (`1.67x` zero-training dense commit; `1.39-1.67x` pure 4-step DiT via universal `RendererOS-Cache+`).
 
-### Backbone #2: Wan2.2-VACE-Fun-A14B (28B Dual-Expert MoE, 40L DiT + 8L VACE, 12-Step CFG=5.0)
-- **Sokoban Cross-Trajectory**: CWM-CacheOS **3.28x DiT+VACE / 2.34x E2E**, PSNR 23.78 dB, SSIM 0.8409, CLIP 0.9156, 46.3 GB VRAM (vs ~276 GB OOM), 0.0 ms DMA stall -> STRICT PASS (beats Official DiffSynth TeaCache 1.92x, 21.93 dB, SSIM 0.6244).
-- **Jade-Duel Fresh Seed**: CWM-CacheOS **2.36x DiT+VACE / 1.78x E2E**, PSNR 21.37 dB, SSIM 0.8812, DINOv2 0.9499 -> STRICT PASS (beats same-seed Official TeaCache 1.93x, 19.43 dB, SSIM 0.6231).
+### Backbone #2: 28B Dual-Expert MoE (`Wan2.2-VACE-A14B`, 40L DiT + 8L VACE, 12-Step CFG=5.0)
+- **Sokoban Cross-Trajectory**: `RendererOS-Cache` **3.28x DiT / 2.34x E2E** (`-70%` DiT TFLOPs), `23.78 dB` PSNR, `0.841` SSIM (`+0.22` SSIM over Official DiffSynth TeaCache `1.92x`, `21.93 dB`, `0.624` SSIM), `46.3 GB` peak VRAM (vs `276 GB` BF16 OOM), `0.0 ms` DMA stall -> **STRICT PASS**.
+- **Jade-Duel Fresh Seed**: `RendererOS-Cache` **2.36x DiT / 1.78x E2E**, `21.37 dB` PSNR, `0.881` SSIM (`+0.26` SSIM over same-seed Official TeaCache `1.93x`, `19.43 dB`, `0.623` SSIM) -> **STRICT PASS**.
 
-### 7-Stage 1,680-Frame Multi-Zone Cyclic World-Streaming Stress Test
-- Session: Zone A Cold (2.63x) -> Zone B New 13p (0.97x, +3% bake overhead, spills Zone A to L2 NVMe) -> Return Zone A V2 (**3.55x**, 30.17 dB, L2 reload 0.94s) -> Return Zone B V2 (**2.84x**, 25.67 dB) -> Zone C 6-DoF (1.85x, 0% cross-world leakage) -> 2nd Return Zone A V3 (**3.55x**, 30.35 dB, L2 reload 0.82s) -> 2nd Return Zone B V3 (**2.85x**, 25.51 dB).
-- **0.0 dB cyclic quality decay**, Peak GPU VRAM capped at **32.1-35.5 GB** across 17 multi-world FP8 slots (~33 GB working set).
+### Backbone #3: M2R-Paradigm 15-Layer Surface-Memory CWM (`Wan2.2-TI2V-5B` + Direct-FP8 Pre-RoPE 1,000-Asset KV Bank, 14-Step, `800x1280`)
+- Evaluated under live unseen 3D entity hot-swaps (replacing all entities on Visit 2 with held-out assets `801-1000` under fresh random seeds):
+  - **4-Entity Unseen Hot-Swap (`val_0000` / `val_0008`)**: Pure zero-training `RendererOS-Cache` achieves **1.43-1.49x DiT** (`0.972-0.974` SSIM, `29.71-32.74 dB` BG PSNR, unseen 1K-asset DINOv2 Top-1 `50-85%` / Top-5 `100%`). Stacking orthogonally with TeaCache compounds multiplicatively to **2.90-3.04x DiT** (`0.971` SSIM, `30.12-33.08 dB` BG PSNR, Top-5 `100%`).
+  - **25-Entity Dense Crowd (`val_0001`, 70% Viewport Active)**: Orthogonal `TeaCache x RendererOS-Cache` achieves **2.19x DiT** (`0.985` SSIM, `30.93 dB` BG PSNR).
 
-## 4. Edition 2 (`CWM-CacheOS+`) — Single 90.6 MB 8-World Universal Zero-Warp Adapter & Multi-Game Scaling Law
-- **Wan2.2 3D-VAE Manifold Discovery (Why `x0`-Latent Warping Fails)**: Spatial `F.grid_sample` (`bilinear` or `bicubic`) on `44x80` 3D-VAE latents mixes entangled `32x32x4` foreground/background features across depth discontinuities, producing out-of-distribution rainbow chromatic halos (`DE_CHROMA_P99 = 33.5`) and `1.45-1.73x` localized pillar flicker — caught immediately by our 4-Gate Local Defect Verifier (`DE_MAE <= 12`, `DE_CHROMA_P99 <= 22`, `WORST_TILE_FLK <= 1.35x`, `DYN_CH95 <= 45`) + 2x-zoomed native-res visual QC.
-- **Zero-Warp Depth-Aware Feature-Space Alignment (`Universal v6`)**: Keeps `blocks[0..23]` and `dit.proj_out` 100% frozen. At Layer 24 (ahead of 6 full-frame DiT refinement blocks), each static token gathers its `3x3` cached neighborhood weighted by exact 3D reprojection flow `(du, dv)` times a strict depth-compatibility kernel `exp(-(|Z_nb - Z_s| / (0.06 Z_s))^2)` (`0.0` across depth edges -> zero bleed!), fused via a zero-init residual + Rank-32 LoRA on `blocks[24..29]` (`90.6 MB` total).
-- **Multi-Game Scaling Law on Completely Unseen `jade-duel` (`gate <= 11.0 px`, 7 slots `-46%` vs Edition 1's 13 slots)**:
-  - `3-World v5` (per-fold): `DE_MAE = 8.99`, `DE_CHROMA_P99 = 23.0` (`FAIL`)
-  - `5-World Zero-Genre-Overlap v6` (0 fighting, 0 kaiju, 0 spider-cave): `DE_MAE = 8.90`, `DE_CHROMA_P99 = 21.5`, `FLK = 1.37x`, `DYN_CH95 = 30.0`
-  - `8-World Universal v6` (2,400 st, single ckpt): `DE_MAE = 8.35`, `DE_CHROMA_P99 = 20.5`, `FLK = 1.15x`, `DYN_CH95 = 18.5` (**CLEAN PASS**)
-  - `8-World Wide-28 v6` (3,000 st, single ckpt): `DE_MAE = 8.25`, `DE_CHROMA_P99 = 20.0`, `FLK = 1.14x` (**CLEAN PASS**, 1.48x DiT / 1.33x E2E pure 4-Step)
-- **Single Universal 90.6 MB Checkpoint Zero-Shot Across All 3 Unseen Worlds (Pure 4-Step, Exact Dense `t=0` Commit)**:
-  - `jade-duel` (`<= 11.0 px`): 7 slots (`-46%`), 100% hit, `1.48x DiT / 1.33x E2E`, `DE_MAE 8.25`, `DE_CH 20.0`, `FLK 1.14x` (**CLEAN PASS**)
-  - `iron-colossus` (`<= 7.5 px`): 14 slots, 100% hit, `1.67x DiT / 1.31x E2E`, `DE_MAE 1.85`, `DE_CH 7.0`, `FLK 1.01x` (**CLEAN PASS**)
-  - `ember-den` (`<= 7.5 px`): 15 slots, 100% hit, `1.39x DiT / 1.15x E2E`, `DE_MAE 2.43`, `DE_CH 8.5`, `FLK 1.00x`, `Sharp 9.96 vs 9.98` (**CLEAN PASS**)
-- **Paper PDF**: Coming Soon (Source code & weights coming upon publication).
+## 4. Online Progressive Warmup ("Faster As You Play"), NVMe Pre-Load & Cyclic Streaming
+- **Play-While-Baking (`0 s` Loading Screen)**: Unseen viewpoints render densely and bake asynchronously (`+3.0%` overhead, `0.97x`), while revisited viewpoints immediately jump to cached speed (`2.63x` Visit-1 average on Sokoban; monotonic climb `1.00x -> 2.31x` over `~13 s` on 7-slot `RendererOS-Cache+` or `~25 s` on 13-slot zero-training Jade-Duel).
+- **Offline NVMe Level Pre-Load**: `0.82-0.94 s` (`1.9 GB` Sokoban), `10.06 s` (`25.2 GB` 13-slot Jade-Duel), **`~5.4 s`** (`13.6 GB` 7-slot `RendererOS-Cache+` Jade-Duel, `-46%`); projected `1-3 s` with zero-copy `mmap`/`safetensors` on Gen4/5 NVMe (`7-14 GB/s`). In-game `L1 -> L0` swaps take `0.0-3.1 ms` (`0.0 ms` on 28B MoE).
+- **7-Stage 1,680-Frame Cyclic World Streaming (`Zone A -> B -> A -> B -> C -> A -> B`, L0 capped at 2 slots)**: Sustains `3.55x` (Zone A, `30.17 -> 30.35 dB`) and `2.85x` (Zone B, `25.67 -> 25.51 dB`) across repeated L2 NVMe evictions and reloads with **0.00 dB cyclic decay**, `0%` cross-zone leakage, and `<= 35.5 GB` peak VRAM.
 
-## 6. BibTeX
+## 5. Real 3D Dynamic Structural Destruction & `O(1)` Dirty-Bit Invalidation
+- Tested on mid-episode demolition of 17 interior concrete walls (`warehouse-sokoban`) and left 2 ornate temple pillars (`jade-duel`):
+  - **Naive Static Cache**: Leaves solid phantom ghost walls/pillars (`15.44 dB` / `10.03 dB` destroyed-ROI PSNR, MAE `34.6` / `57.9` on 28B MoE).
+  - **Partial Depth-Masking (`|dZ| > 0.25 m` on stale `geo_ver=0` slot)**: Still leaks pre-destruction wall/pillar context via global self-attention (`14.72 dB` / `9.41 dB` ROI PSNR).
+  - **`RendererOS-Cache` `O(1)` (`0.0015 ms`) `geo_ver` Dirty-Bit Invalidation**: Invalidates stale slots for a single clean re-bake (+ 3-chunk `~1 s` causal-KV window flush cooldown with exact dense `t=0` commit on sliding-window causal AR models), restoring **3.29x** (`21.36 dB` ROI, `+5.92 dB`, `-68%` MAE, `0.873` SSIM) and **2.35x** (`16.11 dB` ROI, `+6.08 dB`, `-56%` MAE, `0.655` SSIM) post-destruction steady DiT speedup on 28B MoE, and **34.30 dB** zero-flicker full-frame (`+6.68 dB` ROI, `2.04x` pure 4-step DiT) on continuous 241-frame causal 5B Sokoban.
+
+## 6. Universal Zero-Shot Generalization (`RendererOS-Cache+`) & Multi-World Scaling Law
+- One single `90.6 MB` checkpoint trained on 8 diverse 3D worlds (`0%` test-world overlap):
+  - **Multi-World Scaling on Unseen `jade-duel` (`<= 11.0 px`, 7 slots `-46%`)**: `3 Worlds` (`DE_MAE 8.99`, `DE_CH99 23.0`) -> `5 Worlds Zero-Genre-Overlap` (`8.90`, `21.5`) -> `8 Worlds Universal` (`8.25`, `20.0`, `FLK 1.14x`, `1.48x DiT / 1.33x E2E`, **CLEAN PASS**).
+  - **Unseen Free 6-DoF `iron-colossus` (`<= 7.5 px`)**: `14` slots, `100%` hit, `1.67x DiT / 1.31x E2E`, `DE_MAE 1.85`, `DE_CH99 7.0`, `FLK 1.01x` (**CLEAN PASS**).
+  - **Unseen Dark FPS `ember-den` (`<= 7.5 px`)**: `15` slots, `100%` hit, `1.39x DiT / 1.15x E2E`, `DE_MAE 2.43`, `DE_CH99 8.5`, `FLK 1.00x`, `99.8%` sharpness (`9.96 vs 9.98`, **CLEAN PASS**).
+
+## 7. BibTeX
 ```bibtex
-@misc{gong2026cwmcacheos,
-  title        = {CWM-CacheOS: Game-Engine-Grade Tiered DiT Layer Caching for Real-Time Code World Models},
-  author       = {Yichen Gong},
-  year         = {2026},
-  howpublished = {\url{https://github.com/YichenBC/cwm-cacheos}},
-  note         = {Project Page: https://yichenbc.github.io/cwm-cacheos/}
+@article{gong2026rendereroscache,
+  title   = {RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models},
+  author  = {Yichen Gong},
+  year    = {2026},
+  note    = {Project Page: https://yichenbc.github.io/cwm-cacheos/ | Website: https://renderos.dev}
 }
 ```

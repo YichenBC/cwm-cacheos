@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect width="640" height="270" fill="#ffffff"/>
+
+  <!-- Left Panel (a): 3D Reprojection Shift (px) vs Architectural Quality (PSNR) -->
+  <text x="172" y="18" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">(a) 5B Causal AR: Sub-Token Shear Law</text>
+  <line x1="48" y1="32" x2="48" y2="210" stroke="#334155" stroke-width="1.1"/>
+  <line x1="48" y1="210" x2="310" y2="210" stroke="#334155" stroke-width="1.1"/>
+
+  <!-- Safe zone tint <= 3.5 px (x=48 to x=86) -->
+  <rect x="48" y="32" width="42" height="178" fill="#ecfdf5" opacity="0.85"/>
+  <line x1="90" y1="32" x2="90" y2="210" stroke="#059669" stroke-width="1.3" stroke-dasharray="4,2"/>
+  <text x="95" y="45" font-size="8.2" font-weight="700" fill="#047857">3.5 px Zero-Shear Gate</text>
+
+  <g stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="0.9">
+    <line x1="48" y1="165.5" x2="310" y2="165.5"/>
+    <line x1="48" y1="121.0" x2="310" y2="121.0"/>
+    <line x1="48" y1="76.5"  x2="310" y2="76.5"/>
+  </g>
+  <g font-size="8.6" fill="#475569" text-anchor="end">
+    <text x="42" y="213">10</text>
+    <text x="42" y="168">17</text>
+    <text x="42" y="124">24</text>
+    <text x="42" y="80">31</text>
+  </g>
+  <text x="14" y="121" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a" transform="rotate(-90 14 121)">PSNR (dB ↑)</text>
+
+  <!-- X-axis ticks (log-like spacing for readability: 0, 2.9, 3.5, 5.1, 26, 54.7 px) -->
+  <g font-size="8.2" fill="#475569" text-anchor="middle">
+    <text x="56"  y="224">0</text>
+    <text x="82"  y="224">2.9</text>
+    <text x="128" y="224">5.1</text>
+    <text x="206" y="224">26</text>
+    <text x="292" y="224">54.7</text>
+  </g>
+  <text x="179" y="240" text-anchor="middle" font-size="9.0" font-weight="700" fill="#0f172a">3D Reprojection Shift ||δₜ||₂ (RGB px)</text>
+
+  <!-- Curve: (0px, 32.1dB -> y=69), (2.9px, 26.8dB -> y=103), (5.1px, 23.1dB -> y=126), (26px, 18.1dB -> y=158), (54.7px, 11.1dB -> y=203) -->
+  <polyline points="56,69 82,103 128,126 206,158 292,203" fill="none" stroke="#0a7ea4" stroke-width="2.2"/>
+  <circle cx="56"  cy="69"  r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="82"  cy="103" r="4.2" fill="#059669" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="128" cy="126" r="4.0" fill="#f59e0b" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="206" cy="158" r="4.0" fill="#ef4444" stroke="#ffffff" stroke-width="1.2"/>
+  <circle cx="292" cy="203" r="4.2" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+
+  <!-- Clean non-overlapping callouts ABOVE/RIGHT of curve! -->
+  <text x="95"  y="65"  font-size="8.0" font-weight="700" fill="#065f46">32.1 dB (0 px)</text>
+  <text x="135" y="116" font-size="8.0" font-weight="700" fill="#b45309">5.1 px: pillar jog</text>
+  <text x="212" y="147" font-size="8.0" font-weight="700" fill="#dc2626">26 px: pillar split</text>
+  <text x="268" y="205" text-anchor="end" font-size="7.9" font-weight="700" fill="#991b1b">54.7 px: 11.1 dB</text>
+
+  <!-- Vertical separator -->
+  <line x1="330" y1="12" x2="330" y2="258" stroke="#e2e8f0" stroke-width="1.1"/>
+
+  <!-- Right Panel (b): Cross-Architecture Gate Validation (28B MoE Jade-Duel) -->
+  <text x="486" y="18" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0f172a">(b) 28B MoE: Gate Enforcement Proof</text>
+  <line x1="376" y1="32" x2="376" y2="210" stroke="#334155" stroke-width="1.1"/>
+  <line x1="376" y1="210" x2="622" y2="210" stroke="#334155" stroke-width="1.1"/>
+  <g stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="0.9">
+    <line x1="376" y1="150.7" x2="622" y2="150.7"/>
+    <line x1="376" y1="91.3"  x2="622" y2="91.3"/>
+    <line x1="376" y1="32.0"  x2="622" y2="32.0"/>
+  </g>
+  <g font-size="8.6" fill="#475569" text-anchor="end">
+    <text x="370" y="213">0</text>
+    <text x="370" y="154">10</text>
+    <text x="370" y="95">20</text>
+    <text x="370" y="36">30</text>
+  </g>
+  <text x="346" y="121" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a" transform="rotate(-90 346 121)">PSNR (dB ↑)</text>
+
+  <!-- Bar 1: Ungated 54.7px (11.13 dB -> h=66.0, y=144.0) -->
+  <rect x="404" y="144.0" width="66" height="66.0" fill="#fca5a5" stroke="#dc2626" stroke-width="1" rx="2"/>
+  <text x="437" y="137" text-anchor="middle" font-size="9.0" font-weight="700" fill="#991b1b">11.13 dB</text>
+  <text x="437" y="175" text-anchor="middle" font-size="7.8" font-weight="700" fill="#7f1d1d">SSIM 0.41</text>
+  <text x="437" y="225" text-anchor="middle" font-size="8.4" font-weight="700" fill="#334155">Ungated Reuse</text>
+  <text x="437" y="237" text-anchor="middle" font-size="7.8" fill="#dc2626">(54.7 px shift)</text>
+
+  <!-- Bar 2: RendererOS-Cache <=2.9px FP8 (21.37 dB -> h=126.8, y=83.2) -->
+  <rect x="520" y="83.2" width="66" height="126.8" fill="#0a7ea4" stroke="#065a75" stroke-width="1" rx="2"/>
+  <text x="553" y="76" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0a7ea4">21.37 dB</text>
+  <text x="553" y="114" text-anchor="middle" font-size="8.0" font-weight="700" fill="#ffffff">SSIM 0.881</text>
+  <text x="553" y="129" text-anchor="middle" font-size="7.8" font-weight="700" fill="#a7f3d0">+10.24 dB</text>
+  <text x="553" y="225" text-anchor="middle" font-size="8.4" font-weight="700" fill="#0f172a">RendererOS-Cache</text>
+  <text x="553" y="237" text-anchor="middle" font-size="7.8" fill="#059669">(≤2.9 px, FP8)</text>
+
+  <!-- Subtle bottom caption strip -->
+  <text x="320" y="261" text-anchor="middle" font-size="7.9" fill="#475569">0.11× patch-width boundary (3.5 px of 32×32 DiT patch) holds identically across 5B AR &amp; 28B Dual-Expert MoE.</text>
+</svg>

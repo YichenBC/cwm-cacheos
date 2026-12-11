@@ -33,17 +33,17 @@
   <text x="336" y="289" text-anchor="middle" font-size="10.8" font-weight="600" fill="#0f172a">28B Dual-Expert MoE</text>
   <text x="336" y="303" text-anchor="middle" font-size="9.5" fill="#64748b">(40L DiT + 8L VACE, 6.0× Less)</text>
 
-  <!-- 96 GB Single-H20 VRAM ceiling drawn cleanly ON TOP, label placed in legend! -->
-  <line x1="68" y1="198" x2="435" y2="198" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <!-- 80 GB Single-GPU VRAM ceiling drawn cleanly ON TOP, label placed in legend! -->
+  <line x1="68" y1="210" x2="435" y2="210" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,3"/>
 
-  <!-- Panel (a) Legend (includes Single H20 96 GB Limit — zero occlusion!) -->
+  <!-- Panel (a) Legend (includes 80 GB Single-GPU Ceiling — zero occlusion!) -->
   <rect x="78" y="50" width="192" height="62" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" rx="3"/>
   <rect x="88" y="59" width="12" height="10" fill="#94a3b8" stroke="#475569" stroke-width="0.8"/>
   <text x="106" y="68" font-size="9.8" fill="#334155">Uncompressed BF16 Cache</text>
   <rect x="88" y="77" width="12" height="10" fill="#0a7ea4" stroke="#065a75" stroke-width="0.8"/>
-  <text x="106" y="86" font-size="9.8" fill="#0f172a" font-weight="600">CWM-CacheOS 3-Tier FP8</text>
+  <text x="106" y="86" font-size="9.8" fill="#0f172a" font-weight="600">RendererOS-Cache FP8</text>
   <line x1="88" y1="100" x2="100" y2="100" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3,2"/>
-  <text x="106" y="103" font-size="9.8" fill="#dc2626" font-weight="600">Single H20 VRAM (96 GB)</text>
+  <text x="106" y="103" font-size="9.8" fill="#dc2626" font-weight="600">80 GB Single-GPU Ceiling</text>
 
   <!-- Panel (b): End-to-End Relative Wall-Clock Breakdown -->
   <text x="735" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">(b) Relative Chunk Compute &amp; Zero-Stall DMA</text>

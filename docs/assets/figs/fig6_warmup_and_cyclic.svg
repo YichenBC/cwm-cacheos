@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 335" width="1000" height="335" font-family="Helvetica Neue, Arial, sans-serif">
+  <rect width="1000" height="335" fill="#ffffff"/>
+
+  <!-- PANEL (a): Online Progressive Warmup ("Faster As You Play" — 0s Loading Screen) -->
+  <text x="248" y="21" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f172a">(a) Online Progressive Warmup ("Faster As You Play")</text>
+  <line x1="60" y1="42" x2="60" y2="256" stroke="#334155" stroke-width="1.2"/>
+  <line x1="60" y1="256" x2="462" y2="256" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Y-axis: 0.5x to 4.0x (214px / 3.5 = 61.14 px/x) -->
+  <g stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1">
+    <line x1="60" y1="225.4" x2="462" y2="225.4"/>
+    <line x1="60" y1="164.3" x2="462" y2="164.3"/>
+    <line x1="60" y1="103.1" x2="462" y2="103.1"/>
+    <line x1="60" y1="42.0"  x2="462" y2="42.0"/>
+  </g>
+  <!-- 1.0x Baseline reference -->
+  <line x1="60" y1="225.4" x2="462" y2="225.4" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="458" y="220" text-anchor="end" font-size="8.6" font-weight="600" fill="#64748b">Dense Baseline (1.00×)</text>
+
+  <g font-size="9.6" fill="#475569" text-anchor="end">
+    <text x="53" y="229">1.0×</text>
+    <text x="53" y="168">2.0×</text>
+    <text x="53" y="107">3.0×</text>
+    <text x="53" y="46">4.0×</text>
+  </g>
+  <text x="17" y="149" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0f172a" transform="rotate(-90 17 149)">Effective E2E Speedup (↑)</text>
+
+  <!-- X-axis: Arena Exploration Coverage 0% -> 25% -> 50% -> 75% -> 100% -> Revisit -->
+  <g font-size="9.2" fill="#475569" text-anchor="middle">
+    <text x="72"  y="272">0%</text>
+    <text x="148" y="272">25%</text>
+    <text x="224" y="272">50%</text>
+    <text x="300" y="272">75%</text>
+    <text x="376" y="272">100%</text>
+    <text x="446" y="272">Revisit</text>
+  </g>
+  <text x="261" y="288" text-anchor="middle" font-size="10.0" font-weight="700" fill="#0f172a">World Viewpoint Coverage (0 s Loading Screen)</text>
+
+  <!-- Curve 1: Fixed World (Sokoban: 0% -> 0.97x, 25% -> 2.63x, 50%..100% -> 3.18x, Revisit -> 3.55x) -->
+  <!-- y = 256 - (val - 0.5)*61.14 -->
+  <polyline points="72,227.3 148,125.8 224,92.1 300,92.1 376,92.1 446,69.5" fill="none" stroke="#0a7ea4" stroke-width="2.5"/>
+  <circle cx="72"  cy="227.3" r="4.2" fill="#0a7ea4"/>
+  <circle cx="148" cy="125.8" r="4.2" fill="#0a7ea4"/>
+  <circle cx="224" cy="92.1"  r="4.2" fill="#0a7ea4"/>
+  <circle cx="376" cy="92.1"  r="4.2" fill="#0a7ea4"/>
+  <circle cx="446" cy="69.5"  r="4.8" fill="#0a7ea4" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="148" y="116" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0a7ea4">2.63×</text>
+  <text x="300" y="83"  text-anchor="middle" font-size="8.6" font-weight="700" fill="#0a7ea4">3.18× Steady</text>
+  <text x="444" y="59"  text-anchor="end"    font-size="9.0" font-weight="700" fill="#0a7ea4">3.55×</text>
+
+  <!-- Curve 2: Bounded Arena (Jade-Duel: 0% -> 0.97x, 25% -> 1.18x, 50% -> 1.48x, 75% -> 1.86x, 100% -> 2.31x, Revisit -> 2.85x) -->
+  <polyline points="72,227.3 148,214.4 224,196.1 300,172.8 376,145.3 446,112.3" fill="none" stroke="#10b981" stroke-width="2.5" stroke-dasharray="6,2.5"/>
+  <circle cx="72"  cy="227.3" r="4.0" fill="#10b981"/>
+  <circle cx="148" cy="214.4" r="4.0" fill="#10b981"/>
+  <circle cx="224" cy="196.1" r="4.0" fill="#10b981"/>
+  <circle cx="300" cy="172.8" r="4.0" fill="#10b981"/>
+  <circle cx="376" cy="145.3" r="4.2" fill="#10b981"/>
+  <circle cx="446" cy="112.3" r="4.8" fill="#10b981" stroke="#ffffff" stroke-width="1.3"/>
+  <text x="376" y="136" text-anchor="middle" font-size="8.6" font-weight="700" fill="#047857">2.31×</text>
+  <text x="444" y="102" text-anchor="end"    font-size="9.0" font-weight="700" fill="#047857">2.85×</text>
+  <text x="328" y="207" text-anchor="middle" font-size="8.1" font-weight="600" fill="#047857">7 slots (~13s) / 13 slots (~25s)</text>
+
+  <!-- Panel (a) Legend -->
+  <rect x="74" y="302" width="376" height="22" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+  <line x1="84" y1="313" x2="106" y2="313" stroke="#0a7ea4" stroke-width="2.4"/>
+  <text x="112" y="317" font-size="8.8" font-weight="700" fill="#0f172a">Sokoban (1 Slot)</text>
+  <line x1="216" y1="313" x2="238" y2="313" stroke="#10b981" stroke-width="2.4" stroke-dasharray="5,2"/>
+  <text x="244" y="317" font-size="8.8" font-weight="700" fill="#0f172a">Jade-Duel Arena (Online Bake)</text>
+
+  <!-- Vertical separator -->
+  <line x1="490" y1="14" x2="490" y2="324" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <!-- PANEL (b): 7-Stage Multi-World Cyclic Streaming (1,680 Frames, 0.00 dB Decay) -->
+  <text x="746" y="21" text-anchor="middle" font-size="12.4" font-weight="700" fill="#0f172a">(b) 7-Stage Multi-World Cyclic Streaming (1,680f, 0.00 dB Decay)</text>
+  <line x1="546" y1="42" x2="546" y2="256" stroke="#334155" stroke-width="1.2"/>
+  <line x1="546" y1="256" x2="976" y2="256" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Y-axis: 0 to 4.0x (214px / 4.0 = 53.5 px/x) -->
+  <g stroke="#e2e8f0" stroke-dasharray="3,3" stroke-width="1">
+    <line x1="546" y1="202.5" x2="976" y2="202.5"/>
+    <line x1="546" y1="149.0" x2="976" y2="149.0"/>
+    <line x1="546" y1="95.5"  x2="976" y2="95.5"/>
+    <line x1="546" y1="42.0"  x2="976" y2="42.0"/>
+  </g>
+  <line x1="546" y1="202.5" x2="976" y2="202.5" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4,3"/>
+  <g font-size="9.6" fill="#475569" text-anchor="end">
+    <text x="539" y="260">0×</text>
+    <text x="539" y="206">1×</text>
+    <text x="539" y="153">2×</text>
+    <text x="539" y="99">3×</text>
+    <text x="539" y="46">4×</text>
+  </g>
+  <text x="510" y="149" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0f172a" transform="rotate(-90 510 149)">E2E Speedup (↑)</text>
+
+  <!-- 7 Stage Bars: S1(2.63), S2(0.97), S3(3.55), S4(2.84), S5(1.85), S6(3.55), S7(2.85) -->
+  <!-- x centers: 578, 636, 694, 752, 810, 868, 926; width 38 -->
+  <!-- S1: Zone A Cold (2.63x -> h=140.7, y=115.3) -->
+  <rect x="559" y="115.3" width="38" height="140.7" fill="#38bdf8" stroke="#0284c7" stroke-width="0.9" rx="2"/>
+  <text x="578" y="109" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0369a1">2.63×</text>
+  <text x="578" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S1</text>
+  <text x="578" y="282" text-anchor="middle" font-size="7.6" fill="#64748b">Z-A Cold</text>
+
+  <!-- S2: Zone B Bake (0.97x -> h=51.9, y=204.1) -->
+  <rect x="617" y="204.1" width="38" height="51.9" fill="#94a3b8" stroke="#475569" stroke-width="0.9" rx="2"/>
+  <text x="636" y="198" text-anchor="middle" font-size="8.8" font-weight="700" fill="#475569">0.97×</text>
+  <text x="636" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S2</text>
+  <text x="636" y="282" text-anchor="middle" font-size="7.6" fill="#64748b">Z-B Bake</text>
+
+  <!-- S3: Zone A V2 (3.55x -> h=189.9, y=66.1) -->
+  <rect x="675" y="66.1" width="38" height="189.9" fill="#0a7ea4" stroke="#065a75" stroke-width="0.9" rx="2"/>
+  <text x="694" y="60" text-anchor="middle" font-size="9.0" font-weight="700" fill="#0a7ea4">3.55×</text>
+  <text x="694" y="81" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">30.2dB</text>
+  <text x="694" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S3</text>
+  <text x="694" y="282" text-anchor="middle" font-size="7.6" fill="#0a7ea4">Z-A V2</text>
+
+  <!-- S4: Zone B V2 (2.84x -> h=151.9, y=104.1) -->
+  <rect x="733" y="104.1" width="38" height="151.9" fill="#10b981" stroke="#047857" stroke-width="0.9" rx="2"/>
+  <text x="752" y="98" text-anchor="middle" font-size="9.0" font-weight="700" fill="#047857">2.84×</text>
+  <text x="752" y="119" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">25.7dB</text>
+  <text x="752" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S4</text>
+  <text x="752" y="282" text-anchor="middle" font-size="7.6" fill="#047857">Z-B V2</text>
+
+  <!-- S5: Zone C 6-DoF (1.85x -> h=99.0, y=157.0) -->
+  <rect x="791" y="157.0" width="38" height="99.0" fill="#6366f1" stroke="#4338ca" stroke-width="0.9" rx="2"/>
+  <text x="810" y="151" text-anchor="middle" font-size="8.8" font-weight="700" fill="#4338ca">1.85×</text>
+  <text x="810" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S5</text>
+  <text x="810" y="282" text-anchor="middle" font-size="7.6" fill="#4338ca">Z-C New</text>
+
+  <!-- S6: Zone A V3 (3.55x -> h=189.9, y=66.1) — ZERO LEGEND OVERLAP! -->
+  <rect x="849" y="66.1" width="38" height="189.9" fill="#0a7ea4" stroke="#065a75" stroke-width="0.9" rx="2"/>
+  <text x="868" y="60" text-anchor="middle" font-size="9.0" font-weight="700" fill="#0a7ea4">3.55×</text>
+  <text x="868" y="81" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">30.4dB</text>
+  <text x="868" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S6</text>
+  <text x="868" y="282" text-anchor="middle" font-size="7.6" fill="#0a7ea4">Z-A V3</text>
+
+  <!-- S7: Zone B V3 (2.85x -> h=152.5, y=103.5) -->
+  <rect x="907" y="103.5" width="38" height="152.5" fill="#10b981" stroke="#047857" stroke-width="0.9" rx="2"/>
+  <text x="926" y="97" text-anchor="middle" font-size="9.0" font-weight="700" fill="#047857">2.85×</text>
+  <text x="926" y="118" text-anchor="middle" font-size="7.5" font-weight="700" fill="#ffffff">25.5dB</text>
+  <text x="926" y="271" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0f172a">S7</text>
+  <text x="926" y="282" text-anchor="middle" font-size="7.6" fill="#047857">Z-B V3</text>
+
+  <!-- Panel (b) Legend cleanly in bottom strip (NEVER touches bars!) -->
+  <rect x="546" y="302" width="430" height="22" fill="#f8fafc" stroke="#e2e8f0" rx="3"/>
+  <rect x="556" y="308" width="10" height="10" fill="#0a7ea4"/>
+  <text x="571" y="316.5" font-size="8.4" font-weight="700" fill="#0f172a">Zone A (Sokoban)</text>
+  <rect x="668" y="308" width="10" height="10" fill="#10b981"/>
+  <text x="683" y="316.5" font-size="8.4" font-weight="700" fill="#0f172a">Zone B (Jade-Duel)</text>
+  <rect x="786" y="308" width="10" height="10" fill="#6366f1"/>
+  <text x="801" y="316.5" font-size="8.4" font-weight="700" fill="#0f172a">Zone C (6-DoF)</text>
+  <text x="968" y="316.5" text-anchor="end" font-size="8.2" font-weight="700" fill="#047857">Peak ≤35.5 GB</text>
+</svg>

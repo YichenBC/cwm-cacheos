@@ -41,7 +41,7 @@
     <text x="246" y="284" font-weight="600">5 Worlds</text>
     <text x="246" y="298" font-size="9.2" fill="#64748b">(0-Genre Overlap)</text>
     <text x="378" y="284" font-weight="700">8 Worlds</text>
-    <text x="378" y="298" font-size="9.2" fill="#0a7ea4" font-weight="600">(Universal CWM-CacheOS+)</text>
+    <text x="378" y="298" font-size="9.2" fill="#0a7ea4" font-weight="600">(Universal RendererOS-Cache+)</text>
   </g>
 
   <!-- DE_MAE curve: 8.99 -> y=265-(1.49*108.5)=103.3; 8.90 -> 113.1; 8.25 -> 183.6 -->
