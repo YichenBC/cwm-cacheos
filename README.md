@@ -1,19 +1,19 @@
 # RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models
 
 <p align="center">
-  <strong>Yichen Gong</strong><br>
-  <a href="https://renderos.dev">renderos.dev</a>
+  <strong>Yichen Gong<sup>*</sup>, Ziyang Zhang<sup>*</sup></strong><br>
+  <em><sup>*</sup>Equal contribution</em> · <a href="https://renderos.dev">renderos.dev</a>
 </p>
 
 <p align="center">
-  <a href="https://yichenbc.github.io/cwm-cacheos/"><img src="https://img.shields.io/badge/Project%20Page-Interactive%20Speed--Race%20Demos-0a7ea4?style=for-the-badge&logo=googlechrome" alt="Project Page"></a>
-  <a href="https://renderos.dev"><img src="https://img.shields.io/badge/Website-renderos.dev-111827?style=for-the-badge&logo=safari" alt="renderos.dev"></a>
+  <a href="https://renderos.dev/blog.html"><img src="https://img.shields.io/badge/Official%20Blog-Interactive%20Speed--Race%20Demos-0a7ea4?style=for-the-badge&logo=safari" alt="Official Blog"></a>
+  <a href="https://renderos.dev"><img src="https://img.shields.io/badge/Website-renderos.dev-111827?style=for-the-badge&logo=googlechrome" alt="renderos.dev"></a>
   <img src="https://img.shields.io/badge/Paper-Coming%20Soon-b31b1b?style=for-the-badge&logo=arxiv" alt="Paper Coming Soon">
   <img src="https://img.shields.io/badge/Code%20%26%20Weights-Coming%20Upon%20Publication-4b5563?style=for-the-badge&logo=github" alt="Code Coming Soon">
 </p>
 
-> **Interactive Real-Time Speedup Race & 1:1 Frame-Locked Demos (`5B Causal AR` · `28B MoE` · `M2R Surface-Memory` · `3D Dynamic Destruction`):**  
-> **[https://yichenbc.github.io/cwm-cacheos/](https://yichenbc.github.io/cwm-cacheos/)** · *Technical paper, runtime package, and universal adapter weights coming soon.*
+> **Official Engineering Blog & Interactive Real-Time Speedup Race (`5B Causal AR` · `28B MoE` · `M2R Surface-Memory` · `3D Dynamic Destruction`):**  
+> **[https://renderos.dev/blog.html](https://renderos.dev/blog.html)** · *Technical paper, runtime package, and universal adapter weights coming soon.*
 
 <p align="center">
   <img src="docs/assets/figs/fig1_teaser_fps.svg" alt="Figure 1: Wall-Clock Speedup Filmstrip, Hardware-Normalized Throughput, and Speed-Fidelity Frontier" width="98%">
@@ -138,15 +138,21 @@ Players can either enter a fresh world with **0 seconds of loading screen** (uns
 
 ## Paper, Code & Weights Status
 
-This repository hosts the **interactive Dual-Mode Speed-Race & 1:1 Quality-Sync video demos** and **pure-vector benchmark figures**. The full **technical paper**, standalone `rendereros_cache` runtime library, and `90.6 MB` universal `RendererOS-Cache+` checkpoint are **coming soon**.
+Interactive **Dual-Mode Speed-Race & 1:1 Quality-Sync video demos** are live on the official RenderOS blog at **[https://renderos.dev/blog.html](https://renderos.dev/blog.html)**. The full **technical paper**, standalone `rendereros_cache` runtime library, and `90.6 MB` universal `RendererOS-Cache+` checkpoint are **coming soon**.
 
 ## Citation
 
 ```bibtex
 @article{gong2026rendereroscache,
   title   = {RendererOS-Cache: Tiered DiT Caching for Real-Time Code World Models},
-  author  = {Yichen Gong},
+  author  = {Gong, Yichen and Zhang, Ziyang},
+  note    = {Equal contribution},
+  journal = {RenderOS Technical Report (renderos.dev)},
   year    = {2026},
-  note    = {Project Page: https://yichenbc.github.io/cwm-cacheos/ | Website: https://renderos.dev}
+  url     = {https://renderos.dev/blog.html}
 }
 ```
+
+## Copyright
+
+© 2026 RenderOS (Yichen Gong & Ziyang Zhang). All rights reserved. Code and model weight licensing terms will be published alongside the upcoming release.

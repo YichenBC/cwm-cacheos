@@ -5,9 +5,10 @@ type: article
 authors:
   - family-names: "Gong"
     given-names: "Yichen"
-    alias: "YichenBC"
-url: "https://yichenbc.github.io/cwm-cacheos/"
-repository-code: "https://github.com/YichenBC/cwm-cacheos"
+  - family-names: "Zhang"
+    given-names: "Ziyang"
+url: "https://renderos.dev/blog.html"
+repository-code: "https://github.com/renderos-ai/rendereros-cache"
 date-released: "2026-12-11"
 keywords:
   - code-world-models
@@ -23,6 +24,7 @@ preferred-citation:
   authors:
     - family-names: "Gong"
       given-names: "Yichen"
-      alias: "YichenBC"
+    - family-names: "Zhang"
+      given-names: "Ziyang"
   year: 2026
-  url: "https://renderos.dev"
+  url: "https://renderos.dev/blog.html"
