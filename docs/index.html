@@ -1360,13 +1360,21 @@
       v.playsInline = true;
       v.preload = 'auto';
       v.loop = false;
-      // Scale fastest to 1.0x (or 0.65x for ultra-short 2s VACE clip so race is easy to watch!)
+      // Scale fastest to 1.0x (or 0.55x for short VACE clip so race is easy to watch!)
       const topRate = key === 'vace28b' ? 0.55 : 1.0;
-      v.playbackRate = Math.max(0.18, (c.speed / maxSpeed) * topRate);
-      v.addEventListener('loadeddata', () => {
+      const targetRate = Math.max(0.20, (c.speed / maxSpeed) * topRate);
+      v.defaultPlaybackRate = targetRate;
+      v.playbackRate = targetRate;
+      v._targetRate = targetRate;
+      v.addEventListener('canplay', () => {
         readyCount++;
         if (readyCount === d.cols.length && currentMode === 'race' && currentKey === key) {
-          raceVideos.forEach(rv => { rv.currentTime = 0; rv.play().catch(() => {}); });
+          raceVideos.forEach(rv => {
+            rv.currentTime = 0;
+            rv.defaultPlaybackRate = rv._targetRate;
+            rv.playbackRate = rv._targetRate;
+            rv.play().catch(() => {});
+          });
         }
       }, { once: true });
       v.load();
@@ -1430,7 +1438,12 @@
               if (colEl) colEl.classList.remove('is-done');
               if (st) { st.className = ''; st.textContent = c.speed === 1 ? 'Reference 1.00×' : `${c.speed.toFixed(2)}× Real-Time Rate`; }
             });
-            raceVideos.forEach(rv => { rv.currentTime = 0; rv.play().catch(() => {}); });
+            raceVideos.forEach(rv => {
+              rv.currentTime = 0;
+              rv.defaultPlaybackRate = rv._targetRate;
+              rv.playbackRate = rv._targetRate;
+              rv.play().catch(() => {});
+            });
           }
         }, 2000);
       }
